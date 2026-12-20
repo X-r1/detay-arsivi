@@ -141,8 +141,8 @@ select{border:1.5px solid var(--line);background:var(--bg);min-height:44px;paddi
 <section class="band" id="isaretler">
   <div class="wrap">
     <h2>Malzeme tarama işaretleri</h2>
-    <p class="intro">Beton türleri, yalıtım, ahşap, seramik, cam, çakıl, toprak ve su yalıtımı (tecrit) taramaları TS 5319 “Teknik resim – Taramalar – Kesit yüzeyinin ve malzemenin gösterilişi” şeklindeki SN işaretlerine göre çizilmiştir. TS 5319 şeklinde bulunmayan tuğla ile sıva ve şap, aynı kaynaktaki BS 1192-3 tablosuna (2.302 ve 2.404) göre; metal, alçıpan, köpük gibi iki şekilde de bulunmayan malzemeler yaygın gösterimle çizilmiştir. λ, ısı iletkenlik hesap değeridir (W/mK).</p>
-    <p class="note" style="margin-top:6px">Kaynak: İTÜ MIM 244 “Mimari Teknik Çizim İlkeleri” ders notunda yeniden basılan TS 5319 (Şekil 3-a) ve BS 1192-3 (Şekil 3-b). Desenler bu düşük çözünürlüklü kopyadan okunmuştur; resmi metinle karşılaştırılması önerilir.</p>
+    <p class="intro">Beton türleri, yalıtım, ahşap, seramik, cam, çakıl, toprak ve su yalıtımı (tecrit) taramaları TS 5319 “Teknik resim – Taramalar – Kesit yüzeyinin ve malzemenin gösterilişi” şeklindeki SN işaretlerine göre çizilmiştir. TS 5319 şeklinde bulunmayan tuğla, sıva ve şap, alçıpan ve levhalar, doğal taş, folyo ve metal sac aynı kaynaktaki BS 1192-3 tablosuna (2.302, 2.404, 2.203, 2.303, 2.201, 2.207) göre çizilmiştir. Çelik profil, PVC doğrama, montaj köpüğü, drenaj levhası ve ızgara iki şekilde de bulunmadığı için yaygın gösterimle çizilmiştir. λ, ısı iletkenlik hesap değeridir (W/mK).</p>
+    <p class="note" style="margin-top:6px">Kaynak: İTÜ MIM 244 “Mimari Teknik Çizim İlkeleri” ders notunda yeniden basılan TS 5319 (Şekil 3-a) ve BS 1192-3 (Şekil 3-b). Desenler bu düşük çözünürlüklü kopyadan okunmuştur. TS 5319:1997 TSE’de hâlâ yürürlüktedir; BS 1192-3:1987 ise yürürlükten kalkmıştır ve burada yalnız TS 5319’da olmayan malzemeler için kullanılmıştır. Güncel uluslararası karşılık ISO 7519:2025’tir (Ek B, “Materials in plan or section”).</p>
     <div class="sw" id="sw"></div>
   </div>
 </section>
@@ -236,12 +236,13 @@ const M={
  sap:{n:'Çimento şapı',p:'sap',l:1.4,bs:'2.404'},
  har:{n:'Yapıştırma harcı',p:'sap',l:.87},
  ser:{n:'Seramik / kaplama',p:'ser',l:1.3,ts:'SN53'},
- alp:{n:'Alçıpan',p:'alp',l:.25},
+ alp:{n:'Alçıpan',p:'alp',l:.25,bs:'2.203'},
  ahs:{n:'Ahşap / OSB',p:'ahs',l:.13,ts:'SN22'},
  mem:{n:'Su yalıtım membranı',p:'mem',l:0,ts:'SN58'},
- fol:{n:'Folyo / keçe',p:'fol',l:0},
+ fol:{n:'Folyo / keçe',p:'fol',l:0,bs:'2.201'},
  cak:{n:'Çakıl',p:'cak',l:null,ts:'SN4'},
- top:{n:'Toprak',p:'top',l:null,ts:'SN1'},
+ top:{n:'Doğal zemin (sağlam zemin)',p:'top',l:null,ts:'SN1'},
+ dlg:{n:'Geri dolgu (yığma zemin)',p:'dlg',l:null,ts:'SN2'},
  drn:{n:'Drenaj levhası',p:'drn',l:null},
  hav:{n:'Hava boşluğu',p:'hav',l:null},
  kir:{n:'Kiremit',p:'kir',l:null,ts:'SN53'},
@@ -249,8 +250,8 @@ const M={
  kop:{n:'Poliüretan montaj köpüğü',p:'kop',l:null},
  pvc:{n:'PVC / yalıtımlı doğrama profili',p:'pvc',l:null},
  cam:{n:'Cam',p:'cam',l:null,ts:'SN51'},
- mer:{n:'Mermer / doğal taş',p:'mer',l:null},
- alu:{n:'Metal (çelik / alüminyum)',p:'alu',l:null},
+ mer:{n:'Mermer / doğal taş',p:'mer',l:null,bs:'2.303'},
+ alu:{n:'Metal sac / ince metal',p:'alu',l:null,bs:'2.207'},
  izg:{n:'Çelik ızgara, galvaniz',p:'izg',l:null},
  cel:{n:'Çelik profil / levha',p:'cel',l:null},
  gov:{n:'Profil gövdesi (görünüş)',p:'hav',l:null},
@@ -258,7 +259,7 @@ const M={
  kyn:{n:'Kaynak',p:'mem',l:null},
  dtg:{n:'Dolu tuğla',p:'tug',l:.68},
  bms:{n:'Bims blok (pomzalı beton)',p:'pom',l:.3,ts:'SN49'},
- cim:{n:'Çimento esaslı levha',p:'alp',l:.35}
+ cim:{n:'Çimento esaslı levha',p:'alp',l:.35,bs:'2.203'}
 };
 // Detaylar. o: h = üstten alta, v = içten dışa. u: Rsi+Rse (yalnız dış kabuk)
 const D=[
@@ -277,7 +278,7 @@ const D=[
  {id:'ds-02',c:'Döşeme',t:'Ara kat, yüzer şap',s:'1:5',o:'h',k:[['ahs',14,'Lamine parke'],['fol',3,'Parke şiltesi'],['sap',50,'Yüzer şap'],['fol',1,'PE ayırıcı folyo'],['tas',20,'Darbe sesi yalıtımı'],['bet',150,'Betonarme döşeme'],['siv',15,'Tavan sıvası']],nt:['Yüzer şap hiçbir noktada duvara veya taşıyıcıya değmemelidir.','Kenar bandı şap üstüne kadar çıkar, süpürgelikten önce kesilir.'],tg:['akustik','darbe sesi','ara kat']},
  {id:'ds-03',c:'Döşeme',t:'Islak hacim döşemesi',s:'1:5',o:'h',k:[['ser',10,'Seramik'],['har',5,'Seramik yapıştırıcı'],['mem',3,'Sürme su yalıtımı, 2 kat'],['sap',40,'Eğim şapı (ort.)'],['bet',150,'Betonarme döşeme'],['siv',15,'Tavan sıvası']],nt:['Duvar-döşeme köşelerine köşe bandı, süzgeçlere manşet uygulanır.','Duş alanında sürme yalıtım duvarda en az 200 cm yükseltilir.'],tg:['banyo','sürme yalıtım','eğim']},
  {id:'ds-04',c:'Döşeme',t:'Asma tavanlı ara kat',s:'1:10',o:'h',k:[['ser',10,'Kaplama'],['sap',50,'Şap'],['bet',150,'Betonarme döşeme'],['hav',200,'Tesisat boşluğu, askı çubukları'],['tas',50,'Akustik taşyünü şilte'],['alp',12.5,'Alçıpan asma tavan']],nt:['Askı aralığı profil üreticisinin tablosuna göre, genelde 100–120 cm.','Revizyon kapakları tesisat vanalarının altına yerleştirilir.'],tg:['asma tavan','tesisat']},
- {id:'bd-01',c:'Bodrum',t:'Bodrum perde duvarı, dış yalıtım',s:'1:10',o:'v',k:[['siv',15,'İç sıva'],['bet',300,'Betonarme perde'],['mem',8,'Astar ve bitümlü membran'],['xps',50],['drn',8,'Kabarcıklı drenaj levhası'],['top',80,'Geri dolgu']],nt:['Perde dibinde filtre keçeye sarılı drenaj borusu, %0,5 eğimle döşenir.','Geri dolgu katmanlar hâlinde, levhaya zarar vermeden sıkıştırılır.'],tg:['bodrum','drenaj','toprak altı']},
+ {id:'bd-01',c:'Bodrum',t:'Bodrum perde duvarı, dış yalıtım',s:'1:10',o:'v',k:[['siv',15,'İç sıva'],['bet',300,'Betonarme perde'],['mem',8,'Astar ve bitümlü membran'],['xps',50],['drn',8,'Kabarcıklı drenaj levhası'],['dlg',80,'Geri dolgu']],nt:['Perde dibinde filtre keçeye sarılı drenaj borusu, %0,5 eğimle döşenir.','Geri dolgu katmanlar hâlinde, levhaya zarar vermeden sıkıştırılır.'],tg:['bodrum','drenaj','toprak altı']},
  {id:'dv-05',c:'Duvar',t:'Çift duvar arası yalıtımlı duvar',s:'1:10',o:'v',u:.17,k:[['siv',20,'İç sıva'],['tug',135,'İç tuğla duvar'],['tas',50,'Taşyünü levha'],['tug',85,'Dış tuğla duvar'],['siv',25,'Dış sıva']],nt:['İki duvar paslanmaz bağlantı elemanlarıyla m²’de en az 4 noktadan birbirine bağlanır.','Döşeme alnında yalıtım kesintiye uğradığı için alın ayrıca yalıtılmalıdır.'],tg:['sandviç duvar','iki kat tuğla']},
  {id:'dv-06',c:'Duvar',t:'Mantolamalı betonarme perde',s:'1:10',o:'v',u:.17,k:[['siv',15,'İç sıva'],['bet',250,'Betonarme perde'],['har',5],['eps',80],['har',5,'File donatılı ince sıva']],nt:['Kalıp yağı ve şerbet artıkları temizlenmeden yapıştırma yapılmaz.','Beton yüzeyde 3 m’de 1 cm’yi aşan düzgünsüzlükler önceden tesviye edilir.'],tg:['perde','mantolama','betonarme']},
  {id:'dv-07',c:'Duvar',t:'İçten yalıtımlı tarihi duvar',s:'1:10',o:'v',u:.17,k:[['alp',12.5,'Alçıpan'],['fol',1,'Değişken difüzyonlu buhar freni'],['tas',50,'Taşyünü, profil arası'],['dtg',380,'Mevcut dolu tuğla duvar'],['siv',25,'Mevcut dış sıva']],nt:['Cephe korunması gerektiğinde uygulanır; yoğuşma riski higrotermal hesapla kontrol edilir.','Buhar freni bindirmeleri ve priz delikleri bantla sızdırmaz yapılır.','Döşeme ve iç duvar birleşimlerinde yalıtım 50 cm dönülerek ısı köprüsü azaltılır.'],tg:['iç yalıtım','restorasyon','buhar freni']},
@@ -294,7 +295,7 @@ const D=[
  {id:'ds-08',c:'Döşeme',t:'Ahşap kirişli ara kat',s:'1:5',o:'h',k:[['ahs',20,'Masif parke'],['ahs',22,'OSB döşeme levhası'],['tas',100,'Taşyünü, kiriş arası'],['hav',100,'Kiriş arası boşluk'],['alp',12.5,'Alçıpan'],['alp',12.5,'Alçıpan']],nt:['Kiriş açıklığı ve sehim statik hesapla kontrol edilir.','Tavan levhaları esnek askılarla asılırsa darbe sesi yalıtımı belirgin artar.'],tg:['ahşap','ara kat','restorasyon']},
  {id:'ds-09',c:'Döşeme',t:'Isıtılmayan bodrum üstü döşeme',s:'1:10',o:'h',u:.34,k:[['ser',10,'Seramik'],['har',5,'Yapıştırıcı'],['sap',50,'Şap'],['bet',150,'Betonarme döşeme'],['har',5,'Yapıştırıcı'],['tas',80,'Taşyünü, tavana dübelli'],['siv',5,'İnce sıva']],nt:['Yalıtım bodrum perdelerinde 50 cm aşağı dönülerek kenar ısı köprüsü azaltılır.','Bodrum tavanındaki tesisat askıları yalıtım öncesi yerleştirilir.'],tg:['bodrum tavanı','ısıtılmayan hacim']},
  {id:'ds-10',c:'Döşeme',t:'Endüstriyel zemin, epoksi kaplama',s:'1:10',o:'h',k:[['mem',3,'Epoksi kaplama'],['bet',150,'Perdahlı beton, hasırlı'],['fol',.2,'PE folyo'],['xps',50],['grb',100,'Grobeton'],['cak',200,'Sıkıştırılmış çakıl'],['top',60,'Doğal zemin']],nt:['Epoksi uygulamasından önce beton nemi %4’ün altına inmelidir.','Rötre derzleri döküm sonrası 24 saat içinde kesilir.'],tg:['endüstriyel','epoksi','zemin']},
- {id:'bd-03',c:'Bodrum',t:'Su geçirimsiz beton bodrum (beyaz küvet)',s:'1:10',o:'v',k:[['siv',15,'İç sıva'],['bet',300,'Su geçirimsiz betonarme perde'],['xps',80,'Perimetre XPS'],['drn',8,'Drenaj levhası'],['top',80,'Geri dolgu']],nt:['Su geçirimsizliği betonun kendisi sağlar; derzlerde su tutucu bant veya enjeksiyon hortumu zorunludur.','Çatlak genişliği sınırı için donatı statik hesapta buna göre düzenlenir.'],tg:['beyaz küvet','bodrum','geçirimsiz beton']},
+ {id:'bd-03',c:'Bodrum',t:'Su geçirimsiz beton bodrum (beyaz küvet)',s:'1:10',o:'v',k:[['siv',15,'İç sıva'],['bet',300,'Su geçirimsiz betonarme perde'],['xps',80,'Perimetre XPS'],['drn',8,'Drenaj levhası'],['dlg',80,'Geri dolgu']],nt:['Su geçirimsizliği betonun kendisi sağlar; derzlerde su tutucu bant veya enjeksiyon hortumu zorunludur.','Çatlak genişliği sınırı için donatı statik hesapta buna göre düzenlenir.'],tg:['beyaz küvet','bodrum','geçirimsiz beton']},
  {id:'dv-15',c:'Duvar',t:'Tuğla iç bölme duvar',s:'1:5',o:'v',k:[['siv',20,'Sıva'],['tug',100,'Yatay delikli tuğla'],['siv',20,'Sıva']],nt:['Bölme duvar ile tavan arasında 10–20 mm esnek derz bırakılarak döşeme sehiminin duvarı çatlatması önlenir.','Farklı malzemelerin birleştiği yerlerde sıvaya file konur.'],tg:['bölme','iç duvar','tuğla']},
  {id:'dv-16',c:'Duvar',t:'Gazbeton bölme duvar',s:'1:5',o:'v',k:[['alc',10,'Alçı sıva'],['gaz',100,'Gazbeton blok'],['alc',10,'Alçı sıva']],nt:['İnce derz yapıştırıcısıyla örülür; ilk sıra çimento harcıyla terazisine alınır.','Islak hacim tarafında alçı yerine çimento esaslı sıva kullanılır.'],tg:['bölme','gazbeton','iç duvar']},
  {id:'dv-17',c:'Duvar',t:'Ankrajlı doğal taş cephe',s:'1:10',o:'v',u:.17,v:true,k:[['siv',20,'İç sıva'],['bet',250,'Betonarme perde'],['tas',80,'Taşyünü, rüzgâr bariyerli'],['hav',30,'Havalandırma boşluğu'],['mer',30,'Doğal taş plaka, paslanmaz ankrajlı']],nt:['Her plaka en az dört paslanmaz ankrajla taşınır; ankrajlar taş kalınlığının ortasına girer.','Plakalar arasında 5–8 mm açık derz bırakılır.'],tg:['doğal taş','giydirme','ankraj']},
@@ -304,7 +305,7 @@ const D=[
  {id:'ds-11',c:'Döşeme',t:'Balkon döşemesi',s:'1:5',o:'h',k:[['ser',10,'Don dayanımlı seramik'],['har',5,'Esnek yapıştırıcı'],['mem',3,'Sürme su yalıtımı, 2 kat'],['sap',40,'Eğim şapı, dışa %1,5'],['bet',150,'Betonarme balkon döşemesi'],['siv',15,'Alt yüz sıvası']],nt:['Sürme yalıtım kapı eşiği altına ve duvarda 15 cm yukarı dönülür.','Balkon ucunda damlalıklı alın profili kullanılır.'],tg:['balkon','sürme yalıtım','dış mekân']},
  {id:'ds-12',c:'Döşeme',t:'Yükseltilmiş döşeme (ofis)',s:'1:10',o:'h',k:[['ahs',8,'Halı karo'],['cim',30,'Kalsiyum sülfat döşeme paneli'],['hav',150,'Ayarlı ayak boşluğu, kablo kanalı'],['sap',50,'Şap, toz bağlayıcılı'],['bet',200,'Betonarme döşeme']],nt:['Ayaklar şapa yapıştırılır; boşluk yüksekliği tesisat yoğunluğuna göre seçilir.','Yangın bölmelerinde boşluk, döşeme altı yangın bariyeriyle kesilir.'],tg:['yükseltilmiş döşeme','ofis','tesisat']},
  {id:'ds-13',c:'Döşeme',t:'Kuru şaplı döşeme',s:'1:5',o:'h',k:[['ahs',14,'Lamine parke'],['alp',25,'Alçı lifli kuru şap levhası'],['tas',20,'Darbe sesi levhası'],['cak',30,'Kuru dolgu granülü'],['bet',150,'Betonarme döşeme'],['siv',15,'Tavan sıvası']],nt:['Islak şaba göre bekleme süresi yoktur; ertesi gün kaplama yapılabilir.','Kuru dolgu tesisat borularını gömmek ve kotu tesviye etmek için kullanılır.'],tg:['kuru şap','renovasyon','hafif']},
- {id:'bd-04',c:'Bodrum',t:'Bodrum perde, bitümlü sürme yalıtım',s:'1:10',o:'v',k:[['siv',15,'İç sıva'],['bet',300,'Betonarme perde'],['mem',4,'Polimer bitümlü kalın sürme, 2 kat'],['xps',60,'Perimetre XPS'],['drn',8,'Drenaj levhası'],['top',80,'Geri dolgu']],nt:['Basınçsız zemin nemi ve sızıntı suyunda uygulanır; basınçlı suda membran veya beyaz küvet tercih edilir.','Kat kalınlığı kuru filmde en az 3–4 mm olacak şekilde kontrol edilir.'],tg:['bodrum','sürme yalıtım','zemin nemi']}
+ {id:'bd-04',c:'Bodrum',t:'Bodrum perde, bitümlü sürme yalıtım',s:'1:10',o:'v',k:[['siv',15,'İç sıva'],['bet',300,'Betonarme perde'],['mem',4,'Polimer bitümlü kalın sürme, 2 kat'],['xps',60,'Perimetre XPS'],['drn',8,'Drenaj levhası'],['dlg',80,'Geri dolgu']],nt:['Basınçsız zemin nemi ve sızıntı suyunda uygulanır; basınçlı suda membran veya beyaz küvet tercih edilir.','Kat kalınlığı kuru filmde en az 3–4 mm olacak şekilde kontrol edilir.'],tg:['bodrum','sürme yalıtım','zemin nemi']}
 ];
 
 const $=i=>document.getElementById(i);
@@ -601,7 +602,7 @@ D.push(
   {m:'xps',r:1,p:Q(308,-800,388,458),n:'Perimetre XPS',at:[348,-300]},
   {m:'drn',r:1,p:Q(388,-800,396,380),n:'Drenaj levhası',at:[392,-200]},
   {m:'grb',p:Q(-600,538,700,638),n:'Grobeton'},
-  {m:'top',r:1,p:Q(396,-800,700,380),n:'Geri dolgu',at:[600,-500]},
+  {m:'dlg',r:1,p:Q(396,-800,700,380),n:'Geri dolgu',at:[600,-500]},
   {m:'cak',p:Q(388,380,700,538),n:'Drenaj çakılı'},
   {m:'pvc',p:C(530,460,48),n:'Drenaj borusu',s:'Filtre keçeli, %0,5 eğimli'}
  ],nt:['Radye altı ve perde dışı membranlar köşede en az 15 cm bindirilir, köşeye takviye şeridi konur.','Çalışma derzindeki su tutucu bant, membrana ek ikinci savunma hattıdır.','Drenaj borusu temel tabanının üstüne gelmeyecek kotta döşenir.'],tg:['bodrum','radye','drenaj','su tutucu bant']}
@@ -861,6 +862,7 @@ D.forEach(d=>{
 
 // Tarama desenleri
 const P={
+ dlg:'<path d="M0 .5H16" stroke-width=".6"/><ellipse cx="8" cy="4" rx="5" ry="1.6" fill="none" stroke-width=".7"/><path d="M3 8.5H13" stroke-width=".7"/>|16|12',
  ins:'<path d="M0 1L6 55L12 1" stroke-width=".9" fill="none"/>|12|56',
  pom:'<path d="M0 7L7 0M-2 2L2-2M5 9L9 5" stroke-width=".7"/>|7|7',
  bet:'<path d="M0 10L10 0M-5 5L5-5M5 15L15 5" stroke-width="1" stroke-dasharray="4.5 2"/><path d="M1.5 6.5L3.5 8.5M6.5 1.5L8.5 3.5" stroke-width=".7"/>|10|10',
@@ -873,10 +875,10 @@ const P={
  siv:'<circle cx="2" cy="3" r=".7" fill="currentColor" stroke="none"/><circle cx="7" cy="7" r=".7" fill="currentColor" stroke="none"/>|9|9',
  sap:'<circle cx="1" cy="1" r=".6" fill="currentColor" stroke="none"/><circle cx="4" cy="4" r=".6" fill="currentColor" stroke="none"/>|6|6',
  ser:'<path d="M0 .5H12" stroke-width=".8"/><rect x="3" y="3" width="6" height="4" fill="currentColor" fill-opacity=".75" stroke="none"/>|12|10',
- alp:'<rect width="10" height="10" fill="currentColor" fill-opacity=".2" stroke="none"/>|10|10',
+ alp:'<path d="M0 0V12" stroke-width=".7"/>|9|12',
  ahs:'<path d="M0 1.5H40M0 4.5H40M0 10H40" stroke-width=".55"/>|40|12',
  mem:'<rect width="5" height="5" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M0 5L5 0M0 0L5 5" stroke-width=".7"/>|5|5',
- fol:'<path d="M0 2H5" stroke-width="1.2"/>|8|4',
+ fol:'<path d="M0 2H8" stroke-width="1.3"/>|8|4',
  cak:'<path d="M0 .5H24" stroke-width=".6"/><path d="M4 4q2-2 4 0t-1 4q-3 1-3-4zM15 6q2-2 4 0t-1 4q-3 1-3-4z" stroke-width=".6" fill="none"/>|24|12',
  top:'<path d="M1 0V5M3.5 0V5" stroke-width=".7"/>|5|12',
  drn:'<path d="M0 6H3V2H7V6H10" stroke-width=".8" fill="none"/>|10|8',
@@ -887,8 +889,8 @@ const P={
  kop:'<circle cx="2" cy="2" r="1.2" fill="none" stroke-width=".5"/><circle cx="5.5" cy="5.5" r=".9" fill="none" stroke-width=".5"/>|7|7',
  pvc:'<rect width="12" height="12" fill="currentColor" fill-opacity=".08" stroke="none"/><rect x="2" y="2" width="8" height="8" fill="none" stroke-width=".5"/>|12|12',
  cam:'<rect width="30" height="16" fill="#4a9fd1" fill-opacity=".18" stroke="none"/><path d="M4 9l3-4M7 9l3-4M10 9l3-4" stroke-width=".7"/>|30|16',
- mer:'<rect width="24" height="24" fill="currentColor" fill-opacity=".1" stroke="none"/><path d="M0 18Q8 10 24 6" stroke-width=".4" fill="none"/>|24|24',
- alu:'<rect width="4" height="4" fill="currentColor" fill-opacity=".6" stroke="none"/>|4|4'
+ mer:'<path d="M0 24L9 15M13 11L24 0M-12 24L-3 15M1 11L12 0M12 24L21 15M25 11L36 0" stroke-width=".7"/>|24|24',
+ alu:'<rect width="4" height="4" fill="currentColor" stroke="none"/>|4|4'
 };
 const pat=(k,v)=>{const[b,w,h]=P[k].split('|');return `<pattern id="p-${k}-${v?'v':'h'}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"${v?' patternTransform="rotate(90)"':''}><g stroke="currentColor">${b}</g></pattern>`};
 const DEFS=Object.keys(P).map(k=>pat(k,0)+pat(k,1)).join('');

@@ -18,6 +18,7 @@ Derleme gerekmez; `index.html` dosyasını tarayıcıda açmak yeterli. GitHub P
 
 - TSE (1997), TS 5319 Teknik resim – Taramalar – Kesit yüzeyinin ve malzemenin gösterilişi
 - BSI (1987), BS 1192-3 Construction drawing practice – Symbols and other graphic conventions
+- Durum (Aralık 2026): TS 5319:1997 TSE'de yürürlükte. BS 1192-3:1987 yürürlükten kalktı; yalnız TS 5319'da olmayan malzemeler için kullanıldı. Güncel uluslararası karşılık ISO 7519:2025 (Ek B).
 - Taramalar, İTÜ MIM 244 “Mimari Teknik Çizim İlkeleri” ders notunda (Dr. Ecem Edis) yeniden basılan şekillerden okunmuştur.
 
 ## Not
