@@ -8,7 +8,9 @@ Mimari detay kütüphanesi: duvar, çatı, döşeme, bodrum, kapı, pencere, mer
 - Arama, kategori, ölçek ve tür süzgeçleri; kalınlık ve U değerine göre sıralama
 - Detay penceresinde katman vurgulama, katman listesini ve çizimin SVG kodunu kopyalama
 - Favoriler (tarayıcıda saklanır)
-- Malzeme taramaları TS 5319 (SN işaretleri) ve BS 1192-3'e göre; lejantta her malzemenin standart kodu ve λ değeri
+- Bölge seçimi: taramalar seçilen ülkenin standardına göre çizilir. Türkiye (TS 5319), Birleşik Krallık (BS 1192-3), Rusya/BDT (ГОСТ 2.306-68), Çin (GB/T 50001-2017), Güney Kore (KS F 1501), Japonya (JIS A 0150), Uluslararası (ISO 128-3 genel tarama) ve ABD (yaygın gösterim)
+- Dil seçimi: Türkçe ve İngilizce, tüm içerik dahil (`en.js`)
+- Lejantta her malzemenin seçili bölgedeki standart kodu ve λ değeri
 
 ## Kullanım
 
@@ -20,6 +22,12 @@ Derleme gerekmez; `index.html` dosyasını tarayıcıda açmak yeterli. GitHub P
 - BSI (1987), BS 1192-3 Construction drawing practice – Symbols and other graphic conventions
 - Durum (Aralık 2026): TS 5319:1997 TSE'de yürürlükte. BS 1192-3:1987 yürürlükten kalktı; yalnız TS 5319'da olmayan malzemeler için kullanıldı. Güncel uluslararası karşılık ISO 7519:2025 (Ek B).
 - Taramalar, İTÜ MIM 244 “Mimari Teknik Çizim İlkeleri” ders notunda (Dr. Ecem Edis) yeniden basılan şekillerden okunmuştur.
+
+- ГОСТ 2.306-68: https://meganorm.ru/Data2/1/4294852/4294852121.htm
+- GB/T 50001-2017 表9.2.1: https://gf.cabr-fire.com/article-45654.htm
+- KS F 1501:2010 부표 4: https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSF1501
+- JIS A 0150 tabanlı 材料構造表示記号 (佐賀県 別記6): https://www.pref.saga.lg.jp/kiji00369014/3_69014_389507_up_y6tvgkpv.pdf
+- ABD için resmî tablolar (NCS, Architectural Graphic Standards) ücretli olduğundan doğrulanamadı; yaygın gösterim kullanıldı. Avustralya (AS 1100.301) ve Almanya (DIN 1356-1) ücretli olduğu için eklenmedi.
 
 ## Not
 

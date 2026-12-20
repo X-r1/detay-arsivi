@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detay arşivi</title>
-<meta name="claude:search" content="Taramalar TS 5319 ve BS 1192-3 işaretlerine göredir. Mimari detay kütüphanesi: duvar, çatı, döşeme, bodrum, kapı, pencere, merdiven ve çelik birleşim detaylarını kategoriye, ölçeğe ve malzemeye göre arayıp süzen bir web sitesi. Her detay, tarama işaretli bir kesit çizimi, numaralı katman listesi, toplam kalınlık ve yaklaşık U değeriyle açılır. Beyaz pafta zemini, siyah çizgi ve kırmızı vurgu ile teknik resim görünümündedir; detay arşivi, CAD detay kataloğu ve malzeme tarama lejantı olarak da bilinir.">
+<meta name="claude:search" content="Bölge seçiciyle taramalar TS 5319, BS 1192-3, GOST 2.306, GB/T 50001, KS F 1501, JIS A 0150, ISO veya ABD gösterimine göre değişir; Türkçe ve İngilizce dil seçeneği vardır. Mimari detay kütüphanesi: duvar, çatı, döşeme, bodrum, kapı, pencere, merdiven ve çelik birleşim detaylarını kategoriye, ölçeğe ve malzemeye göre arayıp süzen bir web sitesi. Her detay, tarama işaretli bir kesit çizimi, numaralı katman listesi, toplam kalınlık ve yaklaşık U değeriyle açılır. Beyaz pafta zemini, siyah çizgi ve kırmızı vurgu ile teknik resim görünümündedir; detay arşivi, CAD detay kataloğu ve malzeme tarama lejantı olarak da bilinir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,11 +36,17 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:
 nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:500;color:var(--mut);padding:8px 0}
 nav a:hover{color:var(--ink)}
+.pick{display:flex;align-items:center;gap:6px}
+.pick label{display:flex;align-items:center;color:var(--mut)}
+.pick select{min-height:40px;font-size:15px;max-width:52vw}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:640px){nav{margin-left:0;width:100%;order:3}.pick{margin-left:auto}}
 </style>
 <header class="band" style="padding-block:0">
   <div class="wrap">
     <a class="logo" href="#arsiv"><svg viewBox="0 0 30 30"><rect x="1" y="1" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 10h28M1 17h28M1 22h28" stroke="currentColor" stroke-width="1.4"/><rect x="1" y="10" width="28" height="7" fill="var(--acc)"/></svg>Detay arşivi</a>
-    <nav><a href="#arsiv">Arşiv</a><a href="#isaretler">Tarama işaretleri</a><a href="#hakkinda">Hakkında</a></nav>
+    <nav><a href="#arsiv" data-en="Archive">Arşiv</a><a href="#isaretler" data-en="Hatching">Tarama işaretleri</a><a href="#hakkinda" data-en="About">Hakkında</a></nav>
+    <div class="pick"><label for="rg"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="sr" data-en="Region">Bölge</span></label><select id="rg" aria-label="Bölge / Region"></select><select id="lng" aria-label="Dil / Language"><option value="tr">TR</option><option value="en">EN</option></select></div>
   </div>
 </header>
 
@@ -72,9 +78,9 @@ nav a:hover{color:var(--ink)}
 <section class="hero band">
   <div class="wrap">
     <div>
-      <h1>Mimari detaylar, katman katman</h1>
-      <p class="lead">Duvar, çatı, döşeme, bodrum, kapı ve pencere detaylarını tarama işaretli kesitleri, katman kalınlıkları ve yaklaşık ısı geçirgenlik değerleriyle bulun.</p>
-      <label class="sbox" for="q"><input id="q" type="search" placeholder="Detay ara: mantolama, XPS, teras…" autocomplete="off"><span aria-hidden="true">⌕</span></label>
+      <h1 data-en="Architectural details, layer by layer">Mimari detaylar, katman katman</h1>
+      <p class="lead" data-en="Find wall, roof, floor, basement, door, window, stair and steel details as hatched sections with layer thicknesses and approximate U-values, drawn to the hatching standard of your region.">Duvar, çatı, döşeme, bodrum, kapı, pencere, merdiven ve çelik detaylarını tarama işaretli kesitleri, katman kalınlıkları ve yaklaşık ısı geçirgenlik değerleriyle, bölgenizin tarama standardına göre bulun.</p>
+      <label class="sbox" for="q"><input id="q" type="search" placeholder="Detay ara: mantolama, XPS, teras…" data-en-ph="Search details: ETICS, XPS, terrace…" autocomplete="off"><span aria-hidden="true">⌕</span></label>
       <div class="stats" id="stats"></div>
     </div>
     <figure class="sheet" style="margin:0">
@@ -112,19 +118,19 @@ select{border:1.5px solid var(--line);background:var(--bg);min-height:44px;paddi
 </style>
 <section class="band" id="arsiv">
   <div class="wrap">
-    <h2>Detay arşivi</h2>
+    <h2 data-en="Detail archive">Detay arşivi</h2>
     <div class="bar">
       <div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
       <div class="ctl">
-        <select id="olc" aria-label="Ölçek"><option value="">Tüm ölçekler</option><option>1:2</option><option>1:5</option><option>1:10</option></select>
-        <select id="tur" aria-label="Detay türü"><option value="">Tüm türler</option><option value="k">Katman kesitleri</option><option value="g">Birleşim detayları</option></select>
-        <select id="srt" aria-label="Sıralama"><option value="kod">Koda göre</option><option value="kal">Kalınlığa göre</option><option value="u">U değerine göre</option></select>
-        <label class="fav" for="fv"><input id="fv" type="checkbox">Yalnız favoriler</label>
+        <select id="olc" aria-label="Ölçek"><option value="" data-en="All scales">Tüm ölçekler</option><option>1:2</option><option>1:5</option><option>1:10</option></select>
+        <select id="tur" aria-label="Detay türü"><option value="" data-en="All types">Tüm türler</option><option value="k" data-en="Layered sections">Katman kesitleri</option><option value="g" data-en="Junction details">Birleşim detayları</option></select>
+        <select id="srt" aria-label="Sıralama"><option value="kod" data-en="By code">Koda göre</option><option value="kal" data-en="By thickness">Kalınlığa göre</option><option value="u" data-en="By U-value">U değerine göre</option></select>
+        <label class="fav" for="fv"><input id="fv" type="checkbox"><span data-en="Favourites only">Yalnız favoriler</span></label>
       </div>
     </div>
     <p class="cnt" id="cnt"></p>
     <div class="grid" id="list"></div>
-    <p class="note">Katman kalınlıkları ve λ değerleri tipik örnek değerlerdir; uygulamada proje hesabı, üretici verisi ve TS 825’e göre doğrulayın.</p>
+    <p class="note" data-en="Layer thicknesses and λ-values are typical sample values; check them against project calculations, manufacturer data and your national energy code.">Katman kalınlıkları ve λ değerleri tipik örnek değerlerdir; uygulamada proje hesabı, üretici verisi ve TS 825’e göre doğrulayın.</p>
   </div>
 </section>
 
@@ -137,12 +143,13 @@ select{border:1.5px solid var(--line);background:var(--bg);min-height:44px;paddi
 .sw span{font-size:13px;color:var(--mut);display:block}
 .sw .ts{color:var(--acc);font-weight:600}.sw .ts.no{color:var(--mut);font-weight:400}
 .intro{max-width:62ch;color:var(--mut);margin:12px 0 0}
+.rgi{border-left:3px solid var(--acc);padding:8px 12px;background:var(--bg);margin:16px 0 0;max-width:90ch}.rgi a{color:var(--acc)}
 </style>
 <section class="band" id="isaretler">
   <div class="wrap">
-    <h2>Malzeme tarama işaretleri</h2>
-    <p class="intro">Beton türleri, yalıtım, ahşap, seramik, cam, çakıl, toprak ve su yalıtımı (tecrit) taramaları TS 5319 “Teknik resim – Taramalar – Kesit yüzeyinin ve malzemenin gösterilişi” şeklindeki SN işaretlerine göre çizilmiştir. TS 5319 şeklinde bulunmayan tuğla, sıva ve şap, alçıpan ve levhalar, doğal taş, folyo ve metal sac aynı kaynaktaki BS 1192-3 tablosuna (2.302, 2.404, 2.203, 2.303, 2.201, 2.207) göre çizilmiştir. Çelik profil, PVC doğrama, montaj köpüğü, drenaj levhası ve ızgara iki şekilde de bulunmadığı için yaygın gösterimle çizilmiştir. λ, ısı iletkenlik hesap değeridir (W/mK).</p>
-    <p class="note" style="margin-top:6px">Kaynak: İTÜ MIM 244 “Mimari Teknik Çizim İlkeleri” ders notunda yeniden basılan TS 5319 (Şekil 3-a) ve BS 1192-3 (Şekil 3-b). Desenler bu düşük çözünürlüklü kopyadan okunmuştur. TS 5319:1997 TSE’de hâlâ yürürlüktedir; BS 1192-3:1987 ise yürürlükten kalkmıştır ve burada yalnız TS 5319’da olmayan malzemeler için kullanılmıştır. Güncel uluslararası karşılık ISO 7519:2025’tir (Ek B, “Materials in plan or section”).</p>
+    <h2 data-en="Material hatching">Malzeme tarama işaretleri</h2>
+    <p class="intro" data-en="Hatching changes with the region you pick at the top of the page. Each card shows the code of the symbol in that region’s standard; materials the standard lacks are marked and drawn in common practice.">Taramalar sayfanın üstünde seçtiğiniz bölgeye göre değişir. Her kartta o bölgenin standardındaki işaretin kodu yazar; standartta bulunmayan malzemeler işaretlenir ve yaygın gösterimle çizilir.</p>
+    <p class="rgi" id="rgInfo"></p>
     <div class="sw" id="sw"></div>
   </div>
 </section>
@@ -156,13 +163,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 <section class="band" id="hakkinda">
   <div class="wrap">
-    <div><h2 style="font-size:32px">Hakkında</h2></div>
-    <div><h3>Okuma</h3><p>Katmanlı detaylar kesit yönünde çizilir: döşeme ve çatılar üstten alta, duvarlar içten dışa. Kapı ve pencere detaylarında iç taraf soldadır. Numaralar listedeki sırayla eşleşir.</p></div>
-    <div><h3>U değeri</h3><p>Yalnız dış kabuk detaylarında gösterilir. Havalandırmalı boşluk ve dışındaki katmanlar hesaba katılmaz; ısı köprüleri dahil değildir.</p></div>
+    <div><h2 style="font-size:32px" data-en="About">Hakkında</h2></div>
+    <div><h3 data-en="Reading">Okuma</h3><p data-en="Layered details are drawn in section order: floors and roofs top to bottom, walls inside to outside. In door and window details the inside is on the left. Numbers match the list order.">Katmanlı detaylar kesit yönünde çizilir: döşeme ve çatılar üstten alta, duvarlar içten dışa. Kapı ve pencere detaylarında iç taraf soldadır. Numaralar listedeki sırayla eşleşir.</p></div>
+    <div><h3 data-en="U-value">U değeri</h3><p data-en="Shown only for envelope details. Layers outside a ventilated cavity are left out; thermal bridges are not included.">Yalnız dış kabuk detaylarında gösterilir. Havalandırmalı boşluk ve dışındaki katmanlar hesaba katılmaz; ısı köprüleri dahil değildir.</p></div>
   </div>
 </section>
 <footer class="band" style="padding-block:22px">
-  <div class="wrap"><span>Detay arşivi · mimari kesit detayları</span><span>Ölçekler pafta üzerindeki orijinal ölçektir; ekranda ölçeksizdir.</span></div>
+  <div class="wrap"><span data-en="Detail archive · architectural section details">Detay arşivi · mimari kesit detayları</span><span data-en="Scales are the original sheet scales; drawings are not to scale on screen.">Ölçekler pafta üzerindeki orijinal ölçektir; ekranda ölçeksizdir.</span></div>
 </footer>
 
 <style>
@@ -206,20 +213,21 @@ tbody tr{cursor:default}tbody tr:hover,tbody tr.on{background:var(--accs)}
     <div class="dw" id="ddraw"></div>
     <div>
       <div class="kv" id="dkv"></div>
-      <div style="overflow-x:auto"><table><thead><tr><th>No</th><th>Katman</th><th id="dth">Kalınlık</th></tr></thead><tbody id="dtb"></tbody></table></div>
-      <h3 style="font-size:17px;margin-top:18px">Uygulama notları</h3>
+      <div style="overflow-x:auto"><table><thead><tr><th>No</th><th data-en="Layer">Katman</th><th id="dth">Kalınlık</th></tr></thead><tbody id="dtb"></tbody></table></div>
+      <h3 style="font-size:17px;margin-top:18px" data-en="Site notes">Uygulama notları</h3>
       <ul id="dnt"></ul>
       <div class="tags" id="dtg"></div>
       <div class="acts">
         <button class="btn" id="bfav">☆ Favorilere ekle</button>
-        <button class="btn o" id="bcp">Katman listesini kopyala</button>
-        <button class="btn o" id="bsv">SVG kodunu kopyala</button>
+        <button class="btn o" id="bcp" data-en="Copy layer list">Katman listesini kopyala</button>
+        <button class="btn o" id="bsv" data-en="Copy SVG code">SVG kodunu kopyala</button>
       </div>
       <p class="note" id="msg" aria-live="polite" style="min-height:1.5em"></p>
     </div>
   </div>
 </dialog>
 
+<script src="en.js"></script>
 <script>
 {
 // Malzemeler: ad, tarama, λ (W/mK), zemin tonu
@@ -310,7 +318,7 @@ const D=[
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>(Math.round(n*10)/10).toLocaleString('tr-TR');
+const fmt=n=>(Math.round(n*10)/10).toLocaleString(typeof lng!=='undefined'&&lng==='en'?'en-GB':'tr-TR');
 // Kapı ve pencere detayları: mm koordinatlı parçalar (y aşağı, iç solda)
 const Q=(a,b,c,e)=>[[a,b],[c,b],[c,e],[a,e]];
 const fl=g=>g.map(p=>({...p,p:p.p.map(([x,y])=>[x,-y]),...(p.at?{at:[p.at[0],-p.at[1]]}:{})}));
@@ -892,10 +900,101 @@ const P={
  mer:'<path d="M0 24L9 15M13 11L24 0M-12 24L-3 15M1 11L12 0M12 24L21 15M25 11L36 0" stroke-width=".7"/>|24|24',
  alu:'<rect width="4" height="4" fill="currentColor" stroke="none"/>|4|4'
 };
+
+// Bölge desenleri (her biri kaynağındaki tabloya göre)
+Object.assign(P,{
+ iso:'<path d="M0 8L8 0M-2 2L2-2M6 10L10 6" stroke-width=".7"/>|8|8',
+ wave:'<path d="M0 28Q8 6 16 28T32 28" fill="none" stroke-width=".9"/>|32|56',
+ loop:'<path d="M0 46C0 6 14 6 14 30S4 50 10 50 26 6 26 30" fill="none" stroke-width=".9"/>|24|56',
+ xbox:'<path d="M0 0L56 56M0 56L56 0M0 0V56" fill="none" stroke-width=".8"/>|56|56',
+ ru_met:'<path d="M0 6L6 0M-2 2L2-2M4 8L8 4" stroke-width=".7"/>|6|6',
+ ru_non:'<path d="M0 7L7 0M-2 2L2-2M5 9L9 5M0 0L7 7M-2 5L2 9M5-2L9 2" stroke-width=".6"/>|7|7',
+ ru_wood:'<path d="M3 0Q9 8 3 16M9 0Q15 8 9 16" fill="none" stroke-width=".7"/>|12|16',
+ ru_stone:'<path d="M0 10L10 0M-5 5L5-5M5 15L15 5" stroke-width=".8" stroke-dasharray="4 3"/>|10|10',
+ ru_cer:'<path d="M0 8L8 0M-2 2L2-2M6 10L10 6" stroke-width="1.3"/>|8|8',
+ ru_conc:'<path d="M0 12L12 0M-6 6L6-6M6 18L18 6" stroke-width=".8" stroke-dasharray="3.5 3"/><circle cx="3" cy="3" r=".8" fill="currentColor" stroke="none"/><circle cx="9" cy="9" r=".8" fill="currentColor" stroke="none"/>|12|12',
+ ru_glass:'<path d="M4 10l4-6M7 10l4-6" stroke-width=".8"/>|26|16',
+ ru_soil:'<path d="M2 7l4-5M5 7l4-5M8 7l4-5" stroke-width=".8"/>|22|14',
+ ru_fill:'<circle cx="1" cy="2" r=".5" fill="currentColor" stroke="none"/><circle cx="5" cy="5" r=".5" fill="currentColor" stroke="none"/><circle cx="3" cy="8" r=".5" fill="currentColor" stroke="none"/><path d="M13 9l3-4M15.5 9l3-4M18 9l3-4" stroke-width=".7"/>|24|12',
+ cn_soil:'<path d="M0 12L12 0M10 12L22 0" stroke-width=".7"/><path d="M1 0h6l-3 5z" fill="currentColor" stroke="none"/>|20|12',
+ cn_ram:'<path d="M0 12L6 0M4 12L10 0M8 12L14 0M12 0L18 12M16 0L22 12M20 0L26 12" stroke-width=".7"/>|26|12',
+ cn_sand:'<circle cx="1" cy="1.5" r=".45" fill="currentColor" stroke="none"/><circle cx="3.5" cy="3.8" r=".45" fill="currentColor" stroke="none"/><circle cx="4.5" cy=".8" r=".35" fill="currentColor" stroke="none"/>|5|5',
+ cn_grav:'<circle cx="3" cy="3" r=".7" fill="currentColor" stroke="none"/><path d="M10 9l2 3h-4z" fill="none" stroke-width=".6"/><circle cx="14" cy="4" r=".6" fill="currentColor" stroke="none"/>|18|14',
+ cn_stone:'<path d="M0 7L7 0M-2 2L2-2M5 9L9 5" stroke-width=".7"/>|7|7',
+ cn_brick:'<path d="M0 5L5 0M-1 1L1-1M4 6L6 4" stroke-width=".7"/>|5|5',
+ cn_hol:'<path d="M0 10L10 0M-3 3L3-3M7 13L13 7" stroke-width=".7"/>|10|10',
+ cn_aac:'<circle cx="3" cy="3" r="1.6" fill="none" stroke-width=".6"/><circle cx="10" cy="8" r="1.2" fill="none" stroke-width=".6"/><circle cx="7" cy="2" r=".5" fill="currentColor" stroke="none"/>|14|11',
+ cn_tile:'<path d="M0 0V8" stroke-width=".7"/>|4|8',
+ cn_conc:'<circle cx="2" cy="3" r=".5" fill="currentColor" stroke="none"/><circle cx="9" cy="10" r=".5" fill="currentColor" stroke="none"/><circle cx="13" cy="4" r=".5" fill="currentColor" stroke="none"/><path d="M5 8l2 3h-4zM12 12l1.5 2.5h-3z" fill="none" stroke-width=".6"/>|16|16',
+ cn_rc:'<path d="M0 16L16 0M-8 8L8-8M8 24L24 8" stroke-width=".7"/><circle cx="2" cy="3" r=".5" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r=".5" fill="currentColor" stroke="none"/><path d="M5 9l2 3h-4z" fill="none" stroke-width=".6"/>|16|16',
+ cn_por:'<path d="M0 6L6 0M0 0L6 6" stroke-width=".6"/>|6|6',
+ cn_foam:'<path d="M3 0H9L12 5.2L9 10.4H3L0 5.2Z M12 5.2H18" fill="none" stroke-width=".6"/>|18|10.4',
+ cn_wood:'<path d="M0 10L10 0M-5 5L5-5M5 15L15 5" stroke-width=".6"/><path d="M0 5H10" stroke-width=".4"/>|10|10',
+ cn_gyp:'<path d="M2 2l3 3M5 2l-3 3M10 7l3 3M13 7l-3 3" stroke-width=".6"/>|16|12',
+ cn_met:'<path d="M0 4L4 0M-1 1L1-1M3 5L5 3" stroke-width=".7"/>|4|4',
+ cn_glass:'<path d="M0 .5H8M0 2.5H8" stroke-width=".45"/>|8|4',
+ cn_pla:'<path d="M0 8L8 0M0 0L8 8M4 0V8" stroke-width=".55"/>|8|8',
+ cn_wp:'<path d="M0 2H5" stroke-width="2.6"/>|10|4',
+ cn_pl:'<circle cx="2" cy="2" r=".5" fill="currentColor" stroke="none"/><circle cx="8" cy="6" r=".5" fill="currentColor" stroke="none"/>|12|9',
+ kr_ground:'<path d="M0 12L6 0M5 12L11 0M12 0L18 12M17 0L23 12" stroke-width=".7"/>|24|12',
+ kr_rub:'<path d="M2 12L5 0M8 12L11 0" stroke-width="1.3"/>|12|12',
+ kr_grav:'<circle cx="2" cy="2" r="1.3" fill="currentColor" stroke="none"/><circle cx="5.5" cy="5" r="1.3" fill="currentColor" stroke="none"/>|7|7',
+ kr_sand:'<circle cx="1" cy="1" r=".4" fill="currentColor" stroke="none"/><circle cx="3" cy="3.2" r=".4" fill="currentColor" stroke="none"/>|4|4',
+ kr_stone:'<path d="M0 4L4 0M-1 1L1-1M3 5L5 3" stroke-width=".5"/>|4|4',
+ kr_rc:'<path d="M0 22L22 0M-11 11L11-11M11 33L33 11" stroke-width="1.6"/>|22|22',
+ kr_brick:'<path d="M0 3L3 0M-1 1L1-1M2 4L4 2M0 0L3 3M-1 2L1 4M2-1L4 1" stroke-width=".6"/>|3|3',
+ kr_block:'<path d="M0 0L4 4M4 0L0 4M4 0L8 4M8 0L4 4M8 0L12 4M12 0L8 4M12 0L16 4M16 0L12 4" stroke-width=".55"/><path d="M0 0V4" stroke-width="1"/>|16|4',
+ kr_woodf:'<path d="M0 5L5 0M-1 1L1-1M4 6L6 4" stroke-width=".6"/>|5|5',
+ kr_ins:'<path d="M0 3L3 0M0 0L3 3" stroke-width=".5"/>|3|3',
+ jp_alc:'<path d="M2 8L6 0M8 8L12 0" stroke-width=".7"/>|12|8',
+ uk_conc:'<circle cx="2" cy="2" r=".5" fill="currentColor" stroke="none"/><circle cx="6" cy="9" r=".5" fill="currentColor" stroke="none"/><circle cx="12" cy="4" r=".5" fill="currentColor" stroke="none"/><path d="M8 3q2-2 4 0q-1 3-4 0zM2 11q1.5-1.5 3 0q-1 2-3 0z" fill="none" stroke-width=".5"/>|16|14',
+ uk_block:'<path d="M0 0L12 12M12 0L0 12" stroke-width=".7"/>|12|12',
+ uk_ply:'<path d="M0 1H10M0 3H10M0 5H10M0 7H10" stroke-width=".45"/>|10|8',
+ uk_gran:'<circle cx="3" cy="3" r="2.2" fill="none" stroke-width=".6"/><circle cx="8" cy="6" r="2" fill="none" stroke-width=".6"/><circle cx="3.5" cy="8.5" r="1.6" fill="none" stroke-width=".6"/>|11|11',
+ uk_sub:'<path d="M0 12L12 0M6 12L18 0M12 12L24 0M14 0L20 6" stroke-width=".6"/>|24|12',
+ us_cmu:'<path d="M0 10L10 0M0 0L10 10" stroke-width=".6"/>|10|10'
+});
+const SPEC=new Set(['ins','wave','loop','xbox']);
+// Özel desenler: katman kalınlığı boyunca tek sıra çizilir (u: boy, v: kalınlık)
+function spec(kind,T,L){
+ const o=[];
+ if(kind==='ins'){const w=Math.max(T*.55,5),q=[];for(let u=0,t=0;u<=L+w;u+=w,t++)q.push([u,t%2?T-.8:.8]);o.push(q)}
+ else if(kind==='wave'){const P=Math.max(T*1.4,8),q=[];for(let u=0;u<=L+P/12;u+=P/12)q.push([u,T/2+T*.36*Math.sin(2*Math.PI*u/P)]);o.push(q)}
+ else if(kind==='loop'){const p=Math.max(T*.55,4),r=T*.42,q=[];for(let t=0;;t+=.22){const u=p*t/(2*Math.PI)-r*.9*Math.sin(t);if(u>L+p)break;q.push([u,T/2-r*Math.cos(t)])}o.push(q)}
+ else if(kind==='xbox'){const w=Math.max(T,6);for(let u=0;u<=L;u+=w){o.push([[u,0],[u+w,T]],[[u,T],[u+w,0]],[[u,0],[u,T]])}}
+ return o
+}
+// Bölgeler: malzeme → [desen, kod]. Tabloda olmayan malzeme Türkiye gösterimine düşer ve etiketlenir.
+const REG={
+ tr:{n:['Türkiye','Türkiye'],std:'TS 5319:1997',st:['Yürürlükte (TSE). Şekilde olmayan tuğla, sıva, levha, taş ve metal sac BS 1192-3’e göre.','In force (TSE). Brick, plaster, boards, stone and sheet metal, which the figure lacks, follow BS 1192-3.'],src:[['İTÜ MIM 244 – TS 5319 Şekil 3-a / BS 1192-3 Şekil 3-b','https://web.itu.edu.tr/~ecem/TeknikCizimIlkeleri.pdf']],m:{}},
+ iso:{n:['Uluslararası (ISO)','International (ISO)'],std:'ISO 128-3:2022',st:['Malzemeden bağımsız tek tip 45° genel tarama; malzeme notla belirtilir. Dar kesitler dolu gösterilebilir.','One general 45° hatch regardless of material; materials are named in notes. Narrow sections may be filled solid.'],src:[],m:{},all:['iso','genel tarama / general hatching']},
+ uk:{n:['Birleşik Krallık','United Kingdom'],std:'BS 1192-3:1987',pre:'BS 1192-3 · ',st:['Yürürlükten kalktı (yerine BS EN ISO serisi geldi) ama uygulamada hâlâ yaygın.','Superseded by the BS EN ISO series but still widely used in practice.'],src:[['İTÜ MIM 244 – BS 1192-3 Şekil 3-b','https://web.itu.edu.tr/~ecem/TeknikCizimIlkeleri.pdf']],
+  m:{bet:['uk_conc','2.405'],grb:['uk_conc','2.405'],tug:['tug','2.302'],dtg:['tug','2.302'],gaz:['uk_block','2.301'],bms:['uk_block','2.301'],eps:['wave','2.209'],xps:['wave','2.209'],pur:['wave','2.209'],tas:['wave','2.210'],siv:['siv','2.404'],alc:['siv','2.404'],sap:['sap','2.404'],har:['sap','2.404'],alp:['alp','2.203'],cim:['alp','2.203'],ahs:['uk_ply','2.205'],mem:['fol','2.201'],fol:['fol','2.201'],cak:['uk_gran','2.406'],dlg:['ins','2.407'],top:['uk_sub','2.408'],mer:['mer','2.303'],alu:['alu','2.207'],blt:['alu','2.207']}},
+ us:{n:['ABD','United States'],std:'NCS / Architectural Graphic Standards',st:['Resmî tablolar ücretli olduğu için doğrulanamadı; ABD’de yaygın gösterim kullanıldı.','The official tables are paid and could not be checked; common US practice is shown.'],src:[],usual:1,
+  m:{bet:['cn_conc'],grb:['cn_conc'],tug:['iso'],dtg:['iso'],gaz:['us_cmu'],bms:['us_cmu'],tas:['loop'],eps:['xbox'],xps:['xbox'],pur:['xbox'],siv:['cn_pl'],alc:['cn_pl'],sap:['cn_pl'],har:['cn_pl'],alp:['cn_pl'],cim:['cn_pl'],ahs:['ahs'],mem:['fol'],fol:['fol'],cak:['uk_gran'],top:['cn_soil'],dlg:['cn_ram'],mer:['mer'],alu:['alu'],blt:['alu'],cel:['cn_met'],cam:['cn_glass'],ser:['cn_tile'],kir:['cn_tile']}},
+ ru:{n:['Rusya / BDT','Russia / CIS'],std:'ГОСТ 2.306-68',pre:'ГОСТ 2.306 · ',st:['Yürürlükte (eyaletlerarası standart, BDT ülkelerinde geçerli).','In force (interstate standard used across the CIS).'],src:[['ГОСТ 2.306-68 tam metin / full text','https://meganorm.ru/Data2/1/4294852/4294852121.htm']],
+  m:{bet:['ru_conc','п. 6'],grb:['ru_conc','п. 6'],gaz:['ru_conc','п. 6'],bms:['ru_conc','п. 6'],tug:['ru_cer','п. 5'],dtg:['ru_cer','п. 5'],ser:['ru_cer','п. 5'],kir:['ru_cer','п. 5'],eps:['ru_non','п. 2'],xps:['ru_non','п. 2'],tas:['ru_non','п. 2'],pur:['ru_non','п. 2'],kop:['ru_non','п. 2'],alp:['ru_non','п. 2'],cim:['ru_non','п. 2'],mem:['ru_non','п. 2'],fol:['ru_non','п. 2'],pvc:['ru_non','п. 2'],drn:['ru_non','п. 2'],ahs:['ru_wood','п. 3'],mer:['ru_stone','п. 4'],cam:['ru_glass','п. 7'],top:['ru_soil','п. 9'],cak:['ru_fill','черт. 1б'],dlg:['ru_fill','черт. 1б'],alu:['ru_met','п. 1'],cel:['ru_met','п. 1'],blt:['ru_met','п. 1'],izg:['ru_met','п. 1']}},
+ cn:{n:['Çin','China'],std:'GB/T 50001-2017',pre:'GB/T 50001 · 表9.2.1-',st:['Yürürlükte (2018’den beri).','In force since 2018.'],src:[['GB/T 50001-2017 表9.2.1','https://gf.cabr-fire.com/article-45654.htm']],
+  m:{bet:['cn_rc','14'],grb:['cn_conc','13'],tug:['cn_brick','7'],dtg:['cn_brick','7'],gaz:['cn_aac','10'],bms:['cn_hol','9'],eps:['cn_foam','17'],xps:['cn_foam','17'],pur:['cn_foam','17'],kop:['cn_foam','17'],tas:['loop','16'],siv:['cn_pl','28'],alc:['cn_pl','28'],sap:['cn_pl','28'],har:['cn_pl','28'],ser:['cn_tile','11'],alp:['cn_gyp','20'],cim:['cn_gyp','20'],ahs:['cn_wood','18'],mem:['cn_wp','27'],cak:['cn_grav','4'],top:['cn_soil','1'],dlg:['cn_ram','2'],mer:['cn_stone','5'],cam:['cn_glass','24'],pvc:['cn_pla','26'],drn:['cn_pla','26'],alu:['alu','21'],blt:['alu','21'],cel:['cn_met','21'],izg:['cn_met','21']}},
+ kr:{n:['Güney Kore','South Korea'],std:'KS F 1501:2010',pre:'KS F 1501 부표 4 · ',st:['Yürürlükte, 2025’te yeniden teyit edildi.','In force, reconfirmed in 2025.'],src:[['KS F 1501 (e나라 표준인증)','https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSF1501']],
+  m:{bet:['kr_rc','콘크리트(철근)'],grb:['cn_conc','콘크리트'],tug:['kr_brick','벽돌'],dtg:['kr_brick','벽돌'],gaz:['kr_block','블록'],bms:['kr_block','블록'],eps:['kr_ins','차단재'],xps:['kr_ins','차단재'],tas:['kr_ins','차단재'],pur:['kr_ins','차단재'],kop:['kr_ins','차단재'],mem:['kr_ins','차단재'],fol:['kr_ins','차단재'],ahs:['kr_woodf','목재 치장재'],cak:['kr_grav','자갈'],top:['kr_ground','지반'],dlg:['kr_rub','잡석 다짐'],mer:['kr_stone','석재'],cam:['cn_glass','엷은재'],alu:['alu','철재'],blt:['alu','철재'],cel:['hav','철재'],izg:['hav','철재']}},
+ jp:{n:['Japonya','Japan'],std:'JIS A 0150',pre:'JIS A 0150 · ',st:['JIS metni ücretli; tablo, JIS A 0150’ye dayanan Saga Valiliği tasarım belgesinden alındı.','The JIS text is paid; the table is taken from a Saga Prefecture design document based on JIS A 0150.'],src:[['佐賀県 別記6 材料構造表示記号','https://www.pref.saga.lg.jp/kiji00369014/3_69014_389507_up_y6tvgkpv.pdf']],
+  m:{bet:['kr_rc','コンクリート'],grb:['kr_rc','コンクリート'],tug:['kr_brick','れんが'],dtg:['kr_brick','れんが'],gaz:['jp_alc','ALC'],bms:['kr_block','コンクリートブロック'],eps:['kr_ins','保温吸音材'],xps:['kr_ins','保温吸音材'],tas:['kr_ins','保温吸音材'],pur:['kr_ins','保温吸音材'],kop:['kr_ins','保温吸音材'],mem:['cn_wp','アスファルト防水層'],ahs:['kr_woodf','木材 化粧材'],cak:['kr_sand','砂利・砂'],top:['kr_ground','地盤'],dlg:['kr_rub','割ぐり'],mer:['kr_stone','石材'],siv:['hav','左官仕上'],alc:['hav','左官仕上'],sap:['hav','左官仕上'],har:['hav','左官仕上'],alu:['alu','鉄骨'],blt:['alu','鉄骨'],cel:['hav','鉄骨']}}
+};
+for(const k in M){const m=M[k];REG.tr.m[k]=[m.p,m.ts?'TS 5319 · '+m.ts:m.bs?'BS 1192-3 · '+m.bs:null];REG.iso.m[k]=[/^(hav|gov)$/.test(k)?'hav':/^(mem|fol|alu|blt|kyn)$/.test(k)?'alu':'iso','ISO 128-3']}
+let rg='tr',lng='tr';try{rg=localStorage.getItem('detay-rg')||'tr';lng=localStorage.getItem('detay-lng')||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en')}catch(e){}
+if(!REG[rg])rg='tr';if(lng!=='en')lng='tr';
+const pk=k=>(REG[rg].m[k]||[M[k].p])[0];
+const code=k=>{const e=REG[rg].m[k];if(!e)return null;if(REG[rg].usual)return null;return e[1]?(REG[rg].pre&&!e[1].startsWith(REG[rg].pre)?REG[rg].pre:'')+e[1]:null};
 const pat=(k,v)=>{const[b,w,h]=P[k].split('|');return `<pattern id="p-${k}-${v?'v':'h'}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"${v?' patternTransform="rotate(90)"':''}><g stroke="currentColor">${b}</g></pattern>`};
 const DEFS=Object.keys(P).map(k=>pat(k,0)+pat(k,1)).join('');
 $('defs').innerHTML=DEFS;
 
+
+// Arayüz dili
+const UI={count:['{n} detay gösteriliyor','{n} details shown'],empty:['Bu süzgeçlerle eşleşen detay yok. Aramayı veya kategoriyi değiştirin.','No details match these filters. Change the search or category.'],all:['Tümü','All'],Katman:['Katman','Layers'],Parça:['Parça','Parts'],katman:['katman','layers'],parça:['parça','parts'],ölçek:['ölçek','scale'],Kalınlık:['Kalınlık','Thickness'],Malzeme:['Malzeme','Material'],favAdd:['☆ Favorilere ekle','☆ Add to favourites'],favOn:['★ Favorilerde','★ In favourites'],cpOk:['Katman listesi panoya kopyalandı.','Layer list copied to the clipboard.'],svOk:['SVG kodu panoya kopyalandı; .svg dosyası olarak kaydedebilirsiniz.','SVG code copied; you can save it as an .svg file.'],cpNo:['Kopyalama bu görünümde engellendi.','Copying is blocked in this view.'],Pafta:['Pafta','Sheet'],Ölçek:['Ölçek','Scale'],İç:['İç','Inside'],Dış:['Dış','Outside'],sD:['detay','details'],sC:['kategori','categories'],sR:['bölge standardı','regional standards'],lam0:['ısıl direnç ihmal edilir','thermal resistance ignored'],lamN:['U hesabına katılmaz','not in the U calculation'],fb:['Bu standartta yok, yaygın gösterim','Not in this standard, common practice'],usual:['Yaygın gösterim','Common practice'],src:['Kaynak','Source'],cut:['kesiti','section'],drw:['çizimi','drawing'],yes:['evet','yes']};
+const u=(k,o)=>{let s=(UI[k]||[k,k])[lng==='en'?1:0];if(o)for(const x in o)s=s.replace('{'+x+'}',o[x]);return s};
+const T=s=>lng==='en'?((window.EN||{})[s]??s):s;
 // Kesit çizimi. a = katman ekseni, c = enine eksen
 let uid=0;
 function drawG(d,lab){
@@ -903,17 +1002,17 @@ function drawG(d,lab){
  const bx=Math.min(...xs),by=Math.min(...ys),bw=Math.max(...xs)-bx,bh=Math.max(...ys)-by;
  const[ax,ay,aw,ah]=lab?[24,44,440,356]:[16,16,568,368];
  const k=Math.min(aw/bw,ah/bh),ox=ax+(aw-bw*k)/2-bx*k,oy=ay+(ah-bh*k)/2-by*k;
- const T=([x,y])=>[+(x*k+ox).toFixed(1),+(y*k+oy).toFixed(1)],ps=p=>p.map(q=>T(q).join(',')).join(' ');
- let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.t)} çizimi">`;
- for(const p of d.g){const pp=ps(p.p);let f=`fill="url(#p-${M[p.m].p}-${p.r?'v':'h'})"`,z='';
-  if(M[p.m].p==='ins'){const sc=p.p.map(T),X=sc.map(q=>q[0]),Y=sc.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),cid='z'+(uid++),q=[];
-   if(p.r){const w=Math.max((x1-x0)*.55,4);for(let y=y0,t=0;y<=y1+w;y+=w,t++)q.push([t%2?x1-.8:x0+.8,y])}else{const w=Math.max((y1-y0)*.55,4);for(let x=x0,t=0;x<=x1+w;x+=w,t++)q.push([x,t%2?y1-.8:y0+.8])}
-   z=`<clipPath id="${cid}"><polygon points="${pp}"/></clipPath><polyline clip-path="url(#${cid})" points="${q.map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`;f='fill="none"'}
+ const TT=([x,y])=>[+(x*k+ox).toFixed(1),+(y*k+oy).toFixed(1)],ps=p=>p.map(q=>TT(q).join(',')).join(' ');
+ let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(T(d.t))} ${u('drw')}">`;
+ for(const p of d.g){const pp=ps(p.p),kp=pk(p.m);let f=`fill="url(#p-${kp}-${p.r?'v':'h'})"`,z='';
+  if(SPEC.has(kp)){const sc=p.p.map(TT),X=sc.map(q=>q[0]),Y=sc.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),cid='z'+(uid++);
+   const ls=p.r?spec(kp,x1-x0,y1-y0).map(l=>l.map(([a,b])=>[x0+b,y0+a])):spec(kp,y1-y0,x1-x0).map(l=>l.map(([a,b])=>[x0+a,y0+b]));
+   z=`<clipPath id="${cid}"><polygon points="${pp}"/></clipPath><g clip-path="url(#${cid})">${ls.map(l=>`<polyline points="${l.map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`).join('')}</g>`;f='fill="none"'}
   s+=`<polygon points="${pp}" fill="var(--bg)"/>${z}<polygon points="${pp}" ${f} stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>${p.li!=null?`<polygon class="hl" data-i="${p.li}" points="${pp}" fill="transparent"/>`:''}`}
  if(lab){
-  if(d.io){const y=20,[l,r]=Array.isArray(d.io)?d.io:['İç','Dış'];s+=`<text x="${ax}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6">${l}</text><text x="${ax+aw}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6" text-anchor="end">${r}</text>`}
+  if(d.io){const y=20,[l,r]=Array.isArray(d.io)?d.io.map(T):[u('İç'),u('Dış')];s+=`<text x="${ax}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6">${l}</text><text x="${ax+aw}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6" text-anchor="end">${r}</text>`}
   const lb=d.g.filter(p=>p.n).sort((a,b)=>a.li-b.li),n=lb.length,st=(H-40)/n;
-  lb.forEach((p,i)=>{const[x,y]=T(p.at),ly=24+st*(i+.5);
+  lb.forEach((p,i)=>{const[x,y]=TT(p.at),ly=24+st*(i+.5);
    s+=`<line x1="${x}" y1="${y}" x2="${lc-17}" y2="${ly}" stroke="var(--acc)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)"/><circle cx="${lc}" cy="${ly}" r="${Math.min(16,st/2-1)}" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/><text x="${lc}" y="${ly+5}" font-size="${st<34?13:16}" font-weight="600" font-family="Inter,sans-serif" fill="currentColor" text-anchor="middle">${i+1}</text>`});
  }
  return s+'</svg>'
@@ -931,9 +1030,9 @@ function draw(d,lab){
  const edge=c=>[[g.a0,c],[am-14,c],[am-6,c+z],[am+6,c-z],[am+14,c],[g.a1,c]];
  const e1=edge(g.c1),e0=edge(g.c0).reverse();
  const clip=[...e1,...e0].map(p=>pt(p[0],p[1])).join(' ');
- let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.t)} kesiti"><clipPath id="${id}"><polygon points="${clip}"/></clipPath><g clip-path="url(#${id})">`;
+ let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(T(d.t))} ${u('cut')}"><clipPath id="${id}"><polygon points="${clip}"/></clipPath><g clip-path="url(#${id})">`;
  let a=g.a0;const mid=[];
- d.L.forEach((x,i)=>{const p=M[x.m].p;s+=`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="var(--bg)"/>`+(p==='ins'?(()=>{const w=Math.max(sz[i]*.55,5),q=[];let c=g.c0-20,t=0;while(c<=g.c1+20+w){q.push(pt(t%2?a+sz[i]-.8:a+.8,c));c+=w;t++}return `<polyline points="${q.join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`})():`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="url(#p-${p}-${V?'v':'h'})"/>`)+`<rect class="hl" data-i="${i}" ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="transparent"/>`;
+ d.L.forEach((x,i)=>{const p=pk(x.m);s+=`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="var(--bg)"/>`+(SPEC.has(p)?spec(p,sz[i],g.c1-g.c0+40).map(l=>`<polyline points="${l.map(([uu,vv])=>pt(a+vv,g.c0-20+uu)).join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`).join(''):`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="url(#p-${p}-${V?'v':'h'})"/>`)+`<rect class="hl" data-i="${i}" ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="transparent"/>`;
   if(i)s+=`<path d="M${pt(a,g.c0-20)}L${pt(a,g.c1+20)}" stroke="currentColor" stroke-width=".9"/>`;mid.push(a+sz[i]/2);a+=sz[i]});
  s+=`</g>`;
  const ext=c=>[[g.a0-8,c],...edge(c).slice(1,-1),[g.a1+8,c]].map(p=>pt(p[0],p[1])).join(' ');
@@ -956,50 +1055,70 @@ function draw(d,lab){
 // Durum
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('detay-fav')||'[]'))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('detay-fav',JSON.stringify([...fav]))}catch(e){}};
-const CATS=['Tümü',...new Set(D.map(d=>d.c))];let cat='Tümü';
+const CATS=['*',...new Set(D.map(d=>d.c))];let cat='*';
+const U2=n=>n.toFixed(2).replace('.',lng==='en'?'.':',');
+const H0=D.find(d=>d.id==='ct-01'),hero=$('heroDraw').parentElement.parentElement;
+hero.addEventListener('click',()=>{location.hash=H0.id});hero.style.cursor='pointer';
+$('rg').innerHTML=Object.entries(REG).map(([k,r])=>`<option value="${k}">${r.n[lng==='en'?1:0]} · ${r.std.split(' (')[0]}</option>`).join('');
+
+// Statik metinler: data-en taşıyan öğeler dile göre değişir
+function i18n(){
+ document.documentElement.lang=lng;
+ for(const e of document.querySelectorAll('[data-en]')){if(e.dataset.tr==null)e.dataset.tr=e.innerHTML;e.innerHTML=lng==='en'?e.dataset.en:e.dataset.tr}
+ for(const e of document.querySelectorAll('[data-en-ph]')){if(e.dataset.trPh==null)e.dataset.trPh=e.placeholder;e.placeholder=lng==='en'?e.dataset.enPh:e.dataset.trPh}
+ for(const o of $('rg').options)o.textContent=REG[o.value].n[lng==='en'?1:0]+' · '+REG[o.value].std.split(' (')[0];
+ $('rg').value=rg;$('lng').value=lng;
+}
 
 // Hero
-const H0=D.find(d=>d.id==='ct-01');
-$('heroDraw').innerHTML=draw(H0,true);
-$('heroLeg').innerHTML=H0.L.map(x=>`<li>${esc(x.n)}, ${fmt(x.t)} mm</li>`).join('');
-$('heroTb').innerHTML=`<div class="t">${esc(H0.t)}</div><div><small>Pafta</small>${H0.id.toUpperCase()}</div><div><small>Ölçek</small>${H0.s}</div><div><small>Toplam</small>${fmt(H0.T)} mm</div><div><small>U ≈</small>${H0.U.toFixed(2).replace('.',',')} W/m²K</div>`;
-$('heroDraw').parentElement.parentElement.addEventListener('click',()=>{location.hash=H0.id});
-$('heroDraw').parentElement.parentElement.style.cursor='pointer';
-$('stats').innerHTML=[[D.length,'detay'],[CATS.length-1,'kategori'],[Object.keys(M).length,'malzeme işareti']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+function drawHero(){
+ $('heroDraw').innerHTML=draw(H0,true);
+ $('heroLeg').innerHTML=H0.L.map(x=>`<li>${esc(T(x.n))}, ${fmt(x.t)} mm</li>`).join('');
+ $('heroTb').innerHTML=`<div class="t">${esc(T(H0.t))}</div><div><small>${u('Pafta')}</small>${H0.id.toUpperCase()}</div><div><small>${u('Ölçek')}</small>${H0.s}</div><div><small>${esc(T('Toplam'))}</small>${fmt(H0.T)} mm</div><div><small>U ≈</small>${U2(H0.U)} W/m²K</div>`;
+ $('stats').innerHTML=[[D.length,u('sD')],[CATS.length-1,u('sC')],[Object.keys(REG).length,u('sR')]].map(([b,x])=>`<div><b>${b}</b><span>${x}</span></div>`).join('');
+}
 
 // Kartlar
-const thumb={};D.forEach(d=>thumb[d.id]=draw(d,false));
+let thumb={};
+const tn=d=>thumb[d.id]||(thumb[d.id]=draw(d,false));
+const hay=d=>[d.id,d.t,T(d.t),d.c,T(d.c),...d.tg,...d.tg.map(T),...d.L.flatMap(x=>[x.n,T(x.n),M[x.m].n,T(M[x.m].n)])].join(' ').toLocaleLowerCase(lng==='en'?'en':'tr');
 function render(){
- const q=$('q').value.trim().toLocaleLowerCase('tr'),o=$('olc').value,f=$('fv').checked,so=$('srt').value;
- let r=D.filter(d=>(cat==='Tümü'||d.c===cat)&&(!o||d.s===o)&&(!$('tur').value||($('tur').value==='g')===!!d.g)&&(!f||fav.has(d.id))&&(!q||[d.id,d.t,d.c,...d.tg,...d.L.map(x=>x.n+' '+M[x.m].n)].join(' ').toLocaleLowerCase('tr').includes(q)));
+ const q=$('q').value.trim().toLocaleLowerCase(lng==='en'?'en':'tr'),o=$('olc').value,f=$('fv').checked,so=$('srt').value;
+ let r=D.filter(d=>(cat==='*'||d.c===cat)&&(!o||d.s===o)&&(!$('tur').value||($('tur').value==='g')===!!d.g)&&(!f||fav.has(d.id))&&(!q||hay(d).includes(q)));
  if(so==='kal')r.sort((a,b)=>a.T-b.T);else if(so==='u')r.sort((a,b)=>(a.U??9)-(b.U??9));
- $('cnt').textContent=`${r.length} detay gösteriliyor`;
- $('list').innerHTML=r.length?r.map(d=>`<button class="card" data-id="${d.id}"><div class="th">${thumb[d.id]}</div><div class="bd"><div class="cd"><b>${d.id.toUpperCase()}</b><span>${d.c} · ${d.s}${fav.has(d.id)?' · ★':''}</span></div><h3>${esc(d.t)}</h3><div class="mt"><div><span>${d.Tn} </span>${fmt(d.T)} mm</div><div><span>${d.g?'Parça':'Katman'} </span>${d.L.length}</div>${d.U?`<div><span>U ≈ </span>${d.U.toFixed(2).replace('.',',')}</div>`:''}</div></div></button>`).join(''):`<div class="empty">Bu süzgeçlerle eşleşen detay yok. Aramayı veya kategoriyi değiştirin.</div>`;
- $('cats').innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+ $('cnt').textContent=u('count',{n:r.length});
+ $('list').innerHTML=r.length?r.map(d=>`<button class="card" data-id="${d.id}"><div class="th">${tn(d)}</div><div class="bd"><div class="cd"><b>${d.id.toUpperCase()}</b><span>${esc(T(d.c))} · ${d.s}${fav.has(d.id)?' · ★':''}</span></div><h3>${esc(T(d.t))}</h3><div class="mt"><div><span>${esc(T(d.Tn))} </span>${fmt(d.T)} mm</div><div><span>${u(d.g?'Parça':'Katman')} </span>${d.L.length}</div>${d.U?`<div><span>U ≈ </span>${U2(d.U)}</div>`:''}</div></div></button>`).join(''):`<div class="empty">${u('empty')}</div>`;
+ $('cats').innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c==='*'?u('all'):esc(T(c))}</button>`).join('');
 }
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;render()}});
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)location.hash=b.dataset.id});
 for(const i of['q','olc','tur','srt','fv'])$(i).addEventListener('input',render);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('arsiv').scrollIntoView()});
 
-// İşaret lejantı
-$('sw').innerHTML=Object.entries(M).filter(([k,m],i,a)=>k!=='gov'&&k!=='hav'&&(a.findIndex(([,y])=>y.p===m.p)===i||k==='alc')).map(([k,m])=>`<div><svg viewBox="0 0 160 56" preserveAspectRatio="none"><rect width="160" height="56" fill="var(--bg)"/><rect width="160" height="56" fill="url(#p-${m.p}-h)"/></svg><b>${esc(m.n)}</b><span class="ts${m.ts||m.bs?'':' no'}">${m.ts?'TS 5319 · '+m.ts:m.bs?'BS 1192-3 · '+m.bs:'Standart şekillerde yok, yaygın gösterim'}</span><span>${m.l?'λ = '+String(m.l).replace('.',',')+' W/mK':m.l===0?'ısıl direnç ihmal edilir':'U hesabına katılmaz'}</span></div>`).join('');
+// İşaret lejantı: seçili bölgenin tablosu
+function legend(){
+ const R=REG[rg],L=lng==='en'?1:0;
+ $('rgInfo').innerHTML=`<b>${esc(R.n[L])} · ${esc(R.std)}</b> ${esc(R.st[L])}${R.src.length?` ${u('src')}: `+R.src.map(([t,h])=>`<a href="${h}" target="_blank" rel="noopener">${esc(t)}</a>`).join(', '):''}`;
+ $('sw').innerHTML=Object.entries(M).filter(([k])=>!/^(gov|hav|kyn)$/.test(k)).map(([k,m])=>{const p=pk(k),c=code(k),inR=!!REG[rg].m[k];
+  return `<div><svg viewBox="0 0 160 56" preserveAspectRatio="none"><rect width="160" height="56" fill="var(--bg)"/><rect width="160" height="56" fill="url(#p-${p}-h)"/></svg><b>${esc(T(m.n))}</b><span class="ts${c?'':' no'}">${c?esc(c):inR&&REG[rg].usual?u('usual'):inR?'':u('fb')}</span><span>${m.l?'λ = '+String(m.l).replace('.',L?'.':',')+' W/mK':m.l===0?u('lam0'):u('lamN')}</span></div>`}).join('');
+}
 
 // Detay penceresi
 const dlg=$('dlg');let cur=null;
 function open(id){
  const d=D.find(x=>x.id===id);if(!d)return;cur=d;
- $('dt').innerHTML=`<small>${d.id.toUpperCase()} · ${d.c} · ${d.s}</small>${esc(d.t)}`;
+ $('dt').innerHTML=`<small>${d.id.toUpperCase()} · ${esc(T(d.c))} · ${d.s}</small>${esc(T(d.t))}`;
  $('ddraw').innerHTML=draw(d,true);
- $('dkv').innerHTML=`<div><b>${fmt(d.T)}</b><span>mm ${d.Tn.toLocaleLowerCase('tr')}</span></div><div><b>${d.L.length}</b><span>${d.g?'parça':'katman'}</span></div><div><b class="a">${d.U?d.U.toFixed(2).replace('.',','):d.s}</b><span>${d.U?'U ≈ W/m²K':'ölçek'}</span></div>`;
- $('dtb').innerHTML=d.L.map((x,i)=>`<tr data-i="${i}"><td><span class="n">${i+1}</span></td><td>${esc(x.n)}${d.g?(x.s?`<br><span style="color:var(--mut);font-size:13px">${esc(x.s)}</span>`:''):x.n!==M[x.m].n?`<br><span style="color:var(--mut);font-size:13px">${esc(M[x.m].n)}</span>`:''}</td><td>${d.g?esc(M[x.m].n):fmt(x.t)+' mm'}</td></tr>`).join('');
- $('dth').textContent=d.g?'Malzeme':'Kalınlık';
- $('dnt').innerHTML=d.nt.map(t=>`<li>${esc(t)}</li>`).join('');
- $('dtg').innerHTML=d.tg.map(t=>`<span>${esc(t)}</span>`).join('');
+ $('dkv').innerHTML=`<div><b>${fmt(d.T)}</b><span>mm ${esc(T(d.Tn)).toLocaleLowerCase(lng==='en'?'en':'tr')}</span></div><div><b>${d.L.length}</b><span>${u(d.g?'parça':'katman')}</span></div><div><b class="a">${d.U?U2(d.U):d.s}</b><span>${d.U?'U ≈ W/m²K':u('ölçek')}</span></div>`;
+ const sub=t=>`<br><span style="color:var(--mut);font-size:13px">${esc(t)}</span>`;
+ $('dtb').innerHTML=d.L.map((x,i)=>`<tr data-i="${i}"><td><span class="n">${i+1}</span></td><td>${esc(T(x.n))}${d.g?(x.s?sub(T(x.s)):''):x.n!==M[x.m].n?sub(T(M[x.m].n)):''}${code(x.m)?sub(code(x.m)):''}</td><td>${d.g?esc(T(M[x.m].n)):fmt(x.t)+' mm'}</td></tr>`).join('');
+ $('dth').textContent=u(d.g?'Malzeme':'Kalınlık');
+ $('dnt').innerHTML=d.nt.map(t=>`<li>${esc(T(t))}</li>`).join('');
+ $('dtg').innerHTML=d.tg.map(t=>`<span>${esc(T(t))}</span>`).join('');
  favBtn();$('msg').textContent='';
  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
 }
-function favBtn(){const on=fav.has(cur.id);$('bfav').textContent=on?'★ Favorilerde':'☆ Favorilere ekle'}
+function favBtn(){$('bfav').textContent=u(fav.has(cur.id)?'favOn':'favAdd')}
 function route(){const h=location.hash.slice(1);if(D.some(d=>d.id===h))open(h);else if(dlg.open)dlg.close()}
 addEventListener('hashchange',route);
 dlg.addEventListener('close',()=>{if(D.some(d=>d.id===location.hash.slice(1)))location.hash='arsiv'});
@@ -1014,15 +1133,19 @@ $('dtb').addEventListener('mouseleave',()=>hl(-1));
 $('ddraw').addEventListener('mouseover',e=>{const r=e.target.closest('.hl');hl(r?r.dataset.i:-1)});
 $('ddraw').addEventListener('mouseleave',()=>hl(-1));
 $('bfav').addEventListener('click',()=>{fav.has(cur.id)?fav.delete(cur.id):fav.add(cur.id);saveFav();favBtn();render()});
-const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);$('msg').textContent=m}catch(e){$('msg').textContent='Kopyalama bu görünümde engellendi.'}};
-$('bcp').addEventListener('click',()=>copy(`${cur.id.toUpperCase()} ${cur.t} (${cur.s})\n`+cur.L.map((x,i)=>`${i+1}. ${x.n} — ${cur.g?(x.s||M[x.m].n):fmt(x.t)+' mm'}`).join('\n')+`\n${cur.Tn}: ${fmt(cur.T)} mm`+(cur.U?`\nU ≈ ${cur.U.toFixed(2)} W/m²K`:''),'Katman listesi panoya kopyalandı.'));
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);$('msg').textContent=m}catch(e){$('msg').textContent=u('cpNo')}};
+$('bcp').addEventListener('click',()=>copy(`${cur.id.toUpperCase()} ${T(cur.t)} (${cur.s})\n`+cur.L.map((x,i)=>`${i+1}. ${T(x.n)} — ${cur.g?T(x.s||M[x.m].n):fmt(x.t)+' mm'}${code(x.m)?' ['+code(x.m)+']':''}`).join('\n')+`\n${T(cur.Tn)}: ${fmt(cur.T)} mm`+(cur.U?`\nU ≈ ${cur.U.toFixed(2)} W/m²K`:'')+`\n${REG[rg].std}`,u('cpOk')));
 $('bsv').addEventListener('click',()=>{const ink=getComputedStyle(document.body).color,bg=getComputedStyle(document.body).backgroundColor,acc=getComputedStyle(document.documentElement).getPropertyValue('--acc');
- let s=$('ddraw').innerHTML.replace(/class="dr" /,'').replace('<clipPath',`<defs>${DEFS}</defs><clipPath`).replace(/currentColor/g,ink).replace(/var\(--bg\)/g,bg).replace(/var\(--acc\)/g,acc.trim()||'#e0312b');
- copy(s,'SVG kodu panoya kopyalandı; .svg dosyası olarak kaydedebilirsiniz.')});
+ let s=$('ddraw').innerHTML.replace(/class="dr" /,'').replace(/(<svg[^>]*>)/,`$1<defs>${DEFS}</defs>`).replace(/currentColor/g,ink).replace(/var\(--bg\)/g,bg).replace(/var\(--acc\)/g,acc.trim()||'#e0312b');
+ copy(s,u('svOk'))});
 
-addEventListener('claude:export',e=>e.detail.setRows('#list',D.map(d=>({Kod:d.id.toUpperCase(),Detay:d.t,Kategori:d.c,Ölçek:d.s,[d.Tn+' (mm)']:fmt(d.T),'U (W/m²K)':d.U?d.U.toFixed(2):'',Katmanlar:d.L.map((x,i)=>`${i+1}. ${x.n} ${d.g?x.s:fmt(x.t)+' mm'}`).join('; '),Favori:fav.has(d.id)?'evet':''}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',D.map(d=>({Kod:d.id.toUpperCase(),Detay:T(d.t),Kategori:T(d.c),Ölçek:d.s,[T(d.Tn)+' (mm)']:fmt(d.T),'U (W/m²K)':d.U?d.U.toFixed(2):'',Katmanlar:d.L.map((x,i)=>`${i+1}. ${T(x.n)} ${d.g?T(x.s):fmt(x.t)+' mm'}`).join('; '),Favori:fav.has(d.id)?u('yes'):''}))));
 
-render();route();
+// Bölge ve dil değişimi
+function all(){i18n();thumb={};drawHero();render();legend();if(dlg.open&&cur)open(cur.id)}
+$('rg').addEventListener('change',()=>{rg=$('rg').value;try{localStorage.setItem('detay-rg',rg)}catch(e){};all()});
+$('lng').addEventListener('change',()=>{lng=$('lng').value;try{localStorage.setItem('detay-lng',lng)}catch(e){};all()});
+all();route();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
