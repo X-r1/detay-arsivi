@@ -8,11 +8,17 @@ Mimari detay kütüphanesi: duvar, çatı, döşeme, bodrum, kapı, pencere, mer
 - Arama, kategori, ölçek ve tür süzgeçleri; kalınlık ve U değerine göre sıralama
 - Detay penceresinde katman vurgulama, katman listesini ve çizimin SVG kodunu kopyalama
 - Favoriler (tarayıcıda saklanır)
-- Malzeme tarama işaretleri lejantı (λ değerleriyle)
+- Malzeme taramaları TS 5319 (SN işaretleri) ve BS 1192-3'e göre; lejantta her malzemenin standart kodu ve λ değeri
 
 ## Kullanım
 
 Derleme gerekmez; `index.html` dosyasını tarayıcıda açmak yeterli. GitHub Pages ile `main` dalının kökünden yayınlanır.
+
+## Kaynaklar
+
+- TSE (1997), TS 5319 Teknik resim – Taramalar – Kesit yüzeyinin ve malzemenin gösterilişi
+- BSI (1987), BS 1192-3 Construction drawing practice – Symbols and other graphic conventions
+- Taramalar, İTÜ MIM 244 “Mimari Teknik Çizim İlkeleri” ders notunda (Dr. Ecem Edis) yeniden basılan şekillerden okunmuştur.
 
 ## Not
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detay arşivi</title>
-<meta name="claude:search" content="Mimari detay kütüphanesi: duvar, çatı, döşeme, bodrum, kapı, pencere, merdiven ve çelik birleşim detaylarını kategoriye, ölçeğe ve malzemeye göre arayıp süzen bir web sitesi. Her detay, tarama işaretli bir kesit çizimi, numaralı katman listesi, toplam kalınlık ve yaklaşık U değeriyle açılır. Beyaz pafta zemini, siyah çizgi ve kırmızı vurgu ile teknik resim görünümündedir; detay arşivi, CAD detay kataloğu ve malzeme tarama lejantı olarak da bilinir.">
+<meta name="claude:search" content="Taramalar TS 5319 ve BS 1192-3 işaretlerine göredir. Mimari detay kütüphanesi: duvar, çatı, döşeme, bodrum, kapı, pencere, merdiven ve çelik birleşim detaylarını kategoriye, ölçeğe ve malzemeye göre arayıp süzen bir web sitesi. Her detay, tarama işaretli bir kesit çizimi, numaralı katman listesi, toplam kalınlık ve yaklaşık U değeriyle açılır. Beyaz pafta zemini, siyah çizgi ve kırmızı vurgu ile teknik resim görünümündedir; detay arşivi, CAD detay kataloğu ve malzeme tarama lejantı olarak da bilinir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -134,13 +134,15 @@ select{border:1.5px solid var(--line);background:var(--bg);min-height:44px;paddi
 .sw div{background:var(--bg);border:1px solid var(--line);padding:10px}
 .sw svg{display:block;width:100%;height:56px;color:var(--ink);border:1px solid var(--ink)}
 .sw b{display:block;font-size:14px;margin-top:8px}
-.sw span{font-size:13px;color:var(--mut)}
+.sw span{font-size:13px;color:var(--mut);display:block}
+.sw .ts{color:var(--acc);font-weight:600}.sw .ts.no{color:var(--mut);font-weight:400}
 .intro{max-width:62ch;color:var(--mut);margin:12px 0 0}
 </style>
 <section class="band" id="isaretler">
   <div class="wrap">
     <h2>Malzeme tarama işaretleri</h2>
-    <p class="intro">Arşivdeki tüm kesitler aynı işaretleri kullanır. λ, ısı iletkenlik hesap değeridir (W/mK); U değerleri bu değerlerden hesaplanır.</p>
+    <p class="intro">Beton türleri, yalıtım, ahşap, seramik, cam, çakıl, toprak ve su yalıtımı (tecrit) taramaları TS 5319 “Teknik resim – Taramalar – Kesit yüzeyinin ve malzemenin gösterilişi” şeklindeki SN işaretlerine göre çizilmiştir. TS 5319 şeklinde bulunmayan tuğla ile sıva ve şap, aynı kaynaktaki BS 1192-3 tablosuna (2.302 ve 2.404) göre; metal, alçıpan, köpük gibi iki şekilde de bulunmayan malzemeler yaygın gösterimle çizilmiştir. λ, ısı iletkenlik hesap değeridir (W/mK).</p>
+    <p class="note" style="margin-top:6px">Kaynak: İTÜ MIM 244 “Mimari Teknik Çizim İlkeleri” ders notunda yeniden basılan TS 5319 (Şekil 3-a) ve BS 1192-3 (Şekil 3-b). Desenler bu düşük çözünürlüklü kopyadan okunmuştur; resmi metinle karşılaştırılması önerilir.</p>
     <div class="sw" id="sw"></div>
   </div>
 </section>
@@ -222,31 +224,31 @@ tbody tr{cursor:default}tbody tr:hover,tbody tr.on{background:var(--accs)}
 {
 // Malzemeler: ad, tarama, λ (W/mK), zemin tonu
 const M={
- bet:{n:'Betonarme',p:'bet',l:2.5},
- grb:{n:'Grobeton',p:'grb',l:1.65},
- tug:{n:'Yatay delikli tuğla',p:'tug',l:.45},
- gaz:{n:'Gazbeton',p:'gaz',l:.13},
- eps:{n:'EPS ısı yalıtımı',p:'eps',l:.035},
- xps:{n:'XPS ısı yalıtımı',p:'xps',l:.033},
- tas:{n:'Taşyünü',p:'tas',l:.035},
- siv:{n:'Kireç-çimento sıva',p:'siv',l:.87},
- alc:{n:'Alçı sıva',p:'siv',l:.51},
- sap:{n:'Çimento şapı',p:'sap',l:1.4},
+ bet:{n:'Betonarme',p:'bet',l:2.5,ts:'SN46'},
+ grb:{n:'Grobeton (donatısız beton)',p:'grb',l:1.65,ts:'SN47'},
+ tug:{n:'Yatay delikli tuğla',p:'tug',l:.45,bs:'2.302'},
+ gaz:{n:'Gazbeton (hafif beton)',p:'gaz',l:.13,ts:'SN48'},
+ eps:{n:'EPS ısı yalıtımı',p:'ins',l:.035,ts:'SN55'},
+ xps:{n:'XPS ısı yalıtımı',p:'ins',l:.033,ts:'SN55'},
+ tas:{n:'Taşyünü',p:'ins',l:.035,ts:'SN55'},
+ siv:{n:'Kireç-çimento sıva',p:'siv',l:.87,bs:'2.404'},
+ alc:{n:'Alçı sıva',p:'siv',l:.51,bs:'2.404'},
+ sap:{n:'Çimento şapı',p:'sap',l:1.4,bs:'2.404'},
  har:{n:'Yapıştırma harcı',p:'sap',l:.87},
- ser:{n:'Seramik / kaplama',p:'ser',l:1.3},
+ ser:{n:'Seramik / kaplama',p:'ser',l:1.3,ts:'SN53'},
  alp:{n:'Alçıpan',p:'alp',l:.25},
- ahs:{n:'Ahşap / OSB',p:'ahs',l:.13},
- mem:{n:'Su yalıtım membranı',p:'mem',l:0},
+ ahs:{n:'Ahşap / OSB',p:'ahs',l:.13,ts:'SN22'},
+ mem:{n:'Su yalıtım membranı',p:'mem',l:0,ts:'SN58'},
  fol:{n:'Folyo / keçe',p:'fol',l:0},
- cak:{n:'Çakıl',p:'cak',l:null},
- top:{n:'Toprak',p:'top',l:null},
+ cak:{n:'Çakıl',p:'cak',l:null,ts:'SN4'},
+ top:{n:'Toprak',p:'top',l:null,ts:'SN1'},
  drn:{n:'Drenaj levhası',p:'drn',l:null},
  hav:{n:'Hava boşluğu',p:'hav',l:null},
- kir:{n:'Kiremit',p:'kir',l:null},
- pur:{n:'PIR / PUR köpük',p:'kop',l:.022},
+ kir:{n:'Kiremit',p:'kir',l:null,ts:'SN53'},
+ pur:{n:'PIR / PUR köpük',p:'ins',l:.022,ts:'SN55'},
  kop:{n:'Poliüretan montaj köpüğü',p:'kop',l:null},
  pvc:{n:'PVC / yalıtımlı doğrama profili',p:'pvc',l:null},
- cam:{n:'Cam',p:'cam',l:null},
+ cam:{n:'Cam',p:'cam',l:null,ts:'SN51'},
  mer:{n:'Mermer / doğal taş',p:'mer',l:null},
  alu:{n:'Metal (çelik / alüminyum)',p:'alu',l:null},
  izg:{n:'Çelik ızgara, galvaniz',p:'izg',l:null},
@@ -255,7 +257,7 @@ const M={
  blt:{n:'Bulon, somun',p:'alu',l:null},
  kyn:{n:'Kaynak',p:'mem',l:null},
  dtg:{n:'Dolu tuğla',p:'tug',l:.68},
- bms:{n:'Bims blok',p:'gaz',l:.3},
+ bms:{n:'Bims blok (pomzalı beton)',p:'pom',l:.3,ts:'SN49'},
  cim:{n:'Çimento esaslı levha',p:'alp',l:.35}
 };
 // Detaylar. o: h = üstten alta, v = içten dışa. u: Rsi+Rse (yalnız dış kabuk)
@@ -859,30 +861,32 @@ D.forEach(d=>{
 
 // Tarama desenleri
 const P={
- bet:'<path d="M0 12L12 0M-3 3L3-3M9 15L15 9" stroke-width=".7"/><circle cx="3" cy="8" r=".8" fill="currentColor" stroke="none"/><path d="M8 3l2 3h-4z" stroke-width=".5" fill="none"/>|12|12',
- grb:'<circle cx="3" cy="4" r=".9" fill="currentColor" stroke="none"/><circle cx="11" cy="12" r=".9" fill="currentColor" stroke="none"/><path d="M10 2l2.5 3.5h-5zM2 11l2 3H0z" stroke-width=".6" fill="none"/>|16|16',
- tug:'<path d="M0 5L5 0M-1 1L1-1M4 6L6 4" stroke-width=".7"/>|5|5',
- gaz:'<path d="M0 8L8 0M0 0L8 8" stroke-width=".4"/>|8|8',
+ ins:'<path d="M0 1L6 55L12 1" stroke-width=".9" fill="none"/>|12|56',
+ pom:'<path d="M0 7L7 0M-2 2L2-2M5 9L9 5" stroke-width=".7"/>|7|7',
+ bet:'<path d="M0 10L10 0M-5 5L5-5M5 15L15 5" stroke-width="1" stroke-dasharray="4.5 2"/><path d="M1.5 6.5L3.5 8.5M6.5 1.5L8.5 3.5" stroke-width=".7"/>|10|10',
+ grb:'<path d="M0 14L14 0M-7 7L7-7M7 21L21 7" stroke-width=".8" stroke-dasharray="5 3"/>|14|14',
+ tug:'<path d="M0 12L12 0M-6 6L6-6M6 18L18 6M2.6 12L12 2.6M-3.4 6L6-3.4M8.6 18L18 8.6" stroke-width=".7"/>|12|12',
+ gaz:'<path d="M0 14L14 0M-7 7L7-7M7 21L21 7" stroke-width=".7"/><circle cx="3.5" cy="3.5" r="1.6" fill="none" stroke-width=".6"/><circle cx="10.5" cy="10.5" r="1.6" fill="currentColor" stroke="none"/>|14|14',
  eps:'<path d="M0 6Q5 0 10 6T20 6" stroke-width=".9" fill="none"/>|20|12',
  xps:'<path d="M0 4Q5 0 10 4T20 4" stroke-width=".9" fill="none"/>|20|8',
  tas:'<path d="M0 10L5 0L10 10" stroke-width=".8" fill="none"/>|10|10',
  siv:'<circle cx="2" cy="3" r=".7" fill="currentColor" stroke="none"/><circle cx="7" cy="7" r=".7" fill="currentColor" stroke="none"/>|9|9',
  sap:'<circle cx="1" cy="1" r=".6" fill="currentColor" stroke="none"/><circle cx="4" cy="4" r=".6" fill="currentColor" stroke="none"/>|6|6',
- ser:'<rect width="30" height="30" fill="currentColor" fill-opacity=".12" stroke="none"/><path d="M0 0V30" stroke-width="1"/>|30|30',
+ ser:'<path d="M0 .5H12" stroke-width=".8"/><rect x="3" y="3" width="6" height="4" fill="currentColor" fill-opacity=".75" stroke="none"/>|12|10',
  alp:'<rect width="10" height="10" fill="currentColor" fill-opacity=".2" stroke="none"/>|10|10',
- ahs:'<path d="M0 4Q10 1 20 4T40 4" stroke-width=".6" fill="none"/>|40|8',
- mem:'<rect width="4" height="4" fill="currentColor" stroke="none"/>|4|4',
+ ahs:'<path d="M0 1.5H40M0 4.5H40M0 10H40" stroke-width=".55"/>|40|12',
+ mem:'<rect width="5" height="5" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M0 5L5 0M0 0L5 5" stroke-width=".7"/>|5|5',
  fol:'<path d="M0 2H5" stroke-width="1.2"/>|8|4',
- cak:'<circle cx="4" cy="4" r="2.6" fill="none" stroke-width=".7"/><circle cx="10" cy="10" r="2" fill="none" stroke-width=".7"/>|13|13',
- top:'<path d="M0 12L12 0M0 6L6 0" stroke-width=".6"/><circle cx="9" cy="9" r=".9" fill="currentColor" stroke="none"/>|12|12',
+ cak:'<path d="M0 .5H24" stroke-width=".6"/><path d="M4 4q2-2 4 0t-1 4q-3 1-3-4zM15 6q2-2 4 0t-1 4q-3 1-3-4z" stroke-width=".6" fill="none"/>|24|12',
+ top:'<path d="M1 0V5M3.5 0V5" stroke-width=".7"/>|5|12',
  drn:'<path d="M0 6H3V2H7V6H10" stroke-width=".8" fill="none"/>|10|8',
  hav:'|10|10',
- kir:'<rect width="10" height="10" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M0 0L10 10" stroke-width=".5"/>|10|10',
+ kir:'<path d="M0 .5H12" stroke-width=".8"/><rect x="3" y="3" width="6" height="4" fill="currentColor" fill-opacity=".75" stroke="none"/>|12|10',
  cel:'<rect width="10" height="10" fill="currentColor" fill-opacity=".16" stroke="none"/><path d="M0 10L10 0" stroke-width=".5"/>|10|10',
  izg:'<path d="M0 0V6M0 0H6" stroke-width=".8"/>|6|6',
  kop:'<circle cx="2" cy="2" r="1.2" fill="none" stroke-width=".5"/><circle cx="5.5" cy="5.5" r=".9" fill="none" stroke-width=".5"/>|7|7',
  pvc:'<rect width="12" height="12" fill="currentColor" fill-opacity=".08" stroke="none"/><rect x="2" y="2" width="8" height="8" fill="none" stroke-width=".5"/>|12|12',
- cam:'<rect width="6" height="6" fill="#4a9fd1" fill-opacity=".45" stroke="none"/>|6|6',
+ cam:'<rect width="30" height="16" fill="#4a9fd1" fill-opacity=".18" stroke="none"/><path d="M4 9l3-4M7 9l3-4M10 9l3-4" stroke-width=".7"/>|30|16',
  mer:'<rect width="24" height="24" fill="currentColor" fill-opacity=".1" stroke="none"/><path d="M0 18Q8 10 24 6" stroke-width=".4" fill="none"/>|24|24',
  alu:'<rect width="4" height="4" fill="currentColor" fill-opacity=".6" stroke="none"/>|4|4'
 };
@@ -899,7 +903,11 @@ function drawG(d,lab){
  const k=Math.min(aw/bw,ah/bh),ox=ax+(aw-bw*k)/2-bx*k,oy=ay+(ah-bh*k)/2-by*k;
  const T=([x,y])=>[+(x*k+ox).toFixed(1),+(y*k+oy).toFixed(1)],ps=p=>p.map(q=>T(q).join(',')).join(' ');
  let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.t)} çizimi">`;
- for(const p of d.g){const pp=ps(p.p);s+=`<polygon points="${pp}" fill="var(--bg)"/><polygon points="${pp}" fill="url(#p-${M[p.m].p}-${p.r?'v':'h'})" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>${p.li!=null?`<polygon class="hl" data-i="${p.li}" points="${pp}" fill="transparent"/>`:''}`}
+ for(const p of d.g){const pp=ps(p.p);let f=`fill="url(#p-${M[p.m].p}-${p.r?'v':'h'})"`,z='';
+  if(M[p.m].p==='ins'){const sc=p.p.map(T),X=sc.map(q=>q[0]),Y=sc.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),cid='z'+(uid++),q=[];
+   if(p.r){const w=Math.max((x1-x0)*.55,4);for(let y=y0,t=0;y<=y1+w;y+=w,t++)q.push([t%2?x1-.8:x0+.8,y])}else{const w=Math.max((y1-y0)*.55,4);for(let x=x0,t=0;x<=x1+w;x+=w,t++)q.push([x,t%2?y1-.8:y0+.8])}
+   z=`<clipPath id="${cid}"><polygon points="${pp}"/></clipPath><polyline clip-path="url(#${cid})" points="${q.map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`;f='fill="none"'}
+  s+=`<polygon points="${pp}" fill="var(--bg)"/>${z}<polygon points="${pp}" ${f} stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>${p.li!=null?`<polygon class="hl" data-i="${p.li}" points="${pp}" fill="transparent"/>`:''}`}
  if(lab){
   if(d.io){const y=20,[l,r]=Array.isArray(d.io)?d.io:['İç','Dış'];s+=`<text x="${ax}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6">${l}</text><text x="${ax+aw}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6" text-anchor="end">${r}</text>`}
   const lb=d.g.filter(p=>p.n).sort((a,b)=>a.li-b.li),n=lb.length,st=(H-40)/n;
@@ -923,7 +931,7 @@ function draw(d,lab){
  const clip=[...e1,...e0].map(p=>pt(p[0],p[1])).join(' ');
  let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.t)} kesiti"><clipPath id="${id}"><polygon points="${clip}"/></clipPath><g clip-path="url(#${id})">`;
  let a=g.a0;const mid=[];
- d.L.forEach((x,i)=>{const p=M[x.m].p;s+=`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="var(--bg)"/><rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="url(#p-${p}-${V?'v':'h'})"/><rect class="hl" data-i="${i}" ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="transparent"/>`;
+ d.L.forEach((x,i)=>{const p=M[x.m].p;s+=`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="var(--bg)"/>`+(p==='ins'?(()=>{const w=Math.max(sz[i]*.55,5),q=[];let c=g.c0-20,t=0;while(c<=g.c1+20+w){q.push(pt(t%2?a+sz[i]-.8:a+.8,c));c+=w;t++}return `<polyline points="${q.join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`})():`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="url(#p-${p}-${V?'v':'h'})"/>`)+`<rect class="hl" data-i="${i}" ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="transparent"/>`;
   if(i)s+=`<path d="M${pt(a,g.c0-20)}L${pt(a,g.c1+20)}" stroke="currentColor" stroke-width=".9"/>`;mid.push(a+sz[i]/2);a+=sz[i]});
  s+=`</g>`;
  const ext=c=>[[g.a0-8,c],...edge(c).slice(1,-1),[g.a1+8,c]].map(p=>pt(p[0],p[1])).join(' ');
@@ -973,7 +981,7 @@ for(const i of['q','olc','tur','srt','fv'])$(i).addEventListener('input',render)
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('arsiv').scrollIntoView()});
 
 // İşaret lejantı
-$('sw').innerHTML=Object.entries(M).filter(([k,m],i,a)=>a.findIndex(([,y])=>y.p===m.p)===i||k==='alc').map(([k,m])=>`<div><svg viewBox="0 0 160 56" preserveAspectRatio="none"><rect width="160" height="56" fill="var(--bg)"/><rect width="160" height="56" fill="url(#p-${m.p}-h)"/></svg><b>${esc(m.n)}</b><span>${m.l?'λ = '+String(m.l).replace('.',',')+' W/mK':m.l===0?'ısıl direnç ihmal edilir':'U hesabına katılmaz'}</span></div>`).join('');
+$('sw').innerHTML=Object.entries(M).filter(([k,m],i,a)=>k!=='gov'&&k!=='hav'&&(a.findIndex(([,y])=>y.p===m.p)===i||k==='alc')).map(([k,m])=>`<div><svg viewBox="0 0 160 56" preserveAspectRatio="none"><rect width="160" height="56" fill="var(--bg)"/><rect width="160" height="56" fill="url(#p-${m.p}-h)"/></svg><b>${esc(m.n)}</b><span class="ts${m.ts||m.bs?'':' no'}">${m.ts?'TS 5319 · '+m.ts:m.bs?'BS 1192-3 · '+m.bs:'Standart şekillerde yok, yaygın gösterim'}</span><span>${m.l?'λ = '+String(m.l).replace('.',',')+' W/mK':m.l===0?'ısıl direnç ihmal edilir':'U hesabına katılmaz'}</span></div>`).join('');
 
 // Detay penceresi
 const dlg=$('dlg');let cur=null;
