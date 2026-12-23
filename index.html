@@ -1826,6 +1826,94 @@ D.push(
   nt:['Konsollar duvara gömülür ve kimyasal ankrajla bağlanır; tezgâh taşı konsola esnek yapıştırıcıyla oturur.','Tezgâh ile arkalık ve duvar arası küf önleyici silikonla kapatılır; arkalık arkasında su yalıtımı sürer.','Tekerlekli sandalye kullanıcısı için tezgâh altı boş bırakılır ve sifon geride tutulur.'],tg:['tezgâh','lavabo','konsol']}
 );
 
+
+// ===== Peyzaj ve dış mekân =====
+D.push(
+ {id:'pz-01',c:'Peyzaj',t:'Bahçe duvarı, harpuştalı',s:'1:10',T:200,Tn:'Duvar',sheet:1,bb:[-460,-1680,470,900],g:(()=>{const g=[];
+  g.push({m:'bet',cut:1,p:[[-130,-1580],[130,-1580],[130,-1530],[122,-1530],[122,-1545],[-122,-1560],[-122,-1530],[-130,-1530]],n:'Harpuşta',s:'Prekast beton, damlalıklı, %2 eğimli',at:[0,-1560]});
+  g.push({m:'kop',p:Q(-100,-1530,100,-1520),n:'Harç yatağı',s:'Harpuşta altında, 10 mm',at:[60,-1525]});
+  g.push({m:'bet',cut:1,r:1,p:Q(-100,-1520,100,600),n:'Betonarme duvar',s:'200 mm, brüt beton',at:[0,-1000]});
+  g.push({m:'bet',cut:1,p:Q(-300,600,300,800),n:'Duvar temeli',s:'600 × 200 mm, don seviyesinin altında',at:[-200,700]});
+  g.push({m:'grb',p:Q(-350,800,350,850),n:'Grobeton',s:'50 mm',at:[-250,825]});
+  g.push({m:'mem',r:1,p:Q(-104,0,-100,600),n:'Bitümlü sürme yalıtım',s:'Toprak altındaki yüzlerde',at:[-102,300]},{m:'mem',r:1,p:Q(100,0,104,600),ref:'Bitümlü sürme yalıtım'});
+  g.push({m:'top',p:Q(-420,0,-104,600),n:'Bahçe toprağı',at:[-300,300]},{m:'top',p:Q(104,0,420,600),ref:'Bahçe toprağı'},{m:'top',p:Q(-420,600,-300,850),ref:'Bahçe toprağı'},{m:'top',p:Q(300,600,420,850),ref:'Bahçe toprağı'});
+  g.push({m:'blt',p:band([[-60,-1480],[-60,760],[200,760]],7),n:'Duvar donatısı',s:'Ø12/20 iki yüzde, temele kancalı, örnek',at:[-60,-600]},{m:'blt',p:band([[60,-1480],[60,760],[-200,760]],7),ref:'Duvar donatısı'});
+  for(let y=-1400;y<=500;y+=200)g.push({m:'blt',p:CC(-48,y,5),ref:'Duvar donatısı'},{m:'blt',p:CC(48,y,5),ref:'Duvar donatısı'});
+  g.push({m:'blt',p:band([[-270,640],[270,640]],7),n:'Temel donatısı',s:'Ø12/15, örnek',at:[-150,640]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-1580,0],-230,['1580']),X.ln([-130,-1580],[-240,-1580],.4));
+   o.push(X.dV([0,600,800],330,['600','200'],14),X.ln([300,800],[340,800],.4),X.ln([104,0],[340,0],.0));
+   o.push(X.dH([-300,-100,100,300],880,['200','200','200']),X.ln([-300,850],[-300,890],.4),X.ln([300,850],[300,890],.4));
+   o.push(X.kot(-400,0,'±0,00'),X.kot(-400,800,'-0,80'),X.tx([0,-1640],lng==='en'?'Movement joints about every 6–8 m':'Dilatasyon yaklaşık 6–8 m arayla'));
+   o.push(X.brk([-420,0],[-420,850]),X.brk([420,0],[420,850]),X.tx([-450,890],'1:10','start'));return o.join('')},
+  nt:['Temel tabanı don seviyesinin altına indirilir (çizimde örnek -0,80 m).','Duvar boyunca yaklaşık 6–8 m arayla dilatasyon derzi bırakılır.','Harpuşta suyu duvar yüzünden uzak tutacak şekilde damlalıklı ve eğimli yapılır.'],tg:['bahçe duvarı','harpuşta','temel']},
+ {id:'pz-02',c:'Peyzaj',t:'Betonarme konsol istinat duvarı',s:'1:20',T:300,Tn:'Gövde',io:['Ön','Toprak tarafı'],sheet:1,bb:[-1100,-3250,1950,800],g:(()=>{const g=[];
+  g.push({m:'bet',cut:1,p:[[0,-3000],[250,-3000],[300,0],[0,0]],n:'İstinat gövdesi',s:'Üstte 250, altta 300 mm',at:[120,-1500]});
+  g.push({m:'bet',cut:1,p:Q(-800,0,1700,500),n:'Temel plağı',s:'500 mm, ön ve arka pabuçlu',at:[-500,250]});
+  g.push({m:'grb',p:Q(-850,500,1750,600),n:'Grobeton',s:'100 mm',at:[-600,550]});
+  g.push({m:'mem',r:1,p:[[250,-3000],[256,-3000],[306,0],[300,0]],n:'Bitümlü sürme yalıtım',s:'Toprak tarafı yüzde',at:[280,-1500]});
+  g.push({m:'drn',r:1,p:[[256,-3000],[276,-3000],[326,0],[306,0]],n:'Drenaj levhası',s:'Kabarcıklı, filtre keçeli',at:[300,-1200]});
+  g.push({m:'cak',p:[[276,-2700],[576,-2700],[626,0],[326,0]],n:'Drenaj çakılı',s:'Filtre keçesiyle sarılı',at:[450,-1000]});
+  g.push({m:'dlg',p:[[276,-3000],[1850,-3000],[1850,0],[626,0],[576,-2700],[276,-2700]],n:'Geri dolgu',s:'Katmanlar hâlinde sıkıştırılmış',at:[1200,-1600]});
+  g.push({m:'dlg',p:Q(1700,0,1850,600),ref:'Geri dolgu'});
+  g.push({m:'pvc',p:C(480,-90,50,16),n:'Drenaj borusu',s:'Ø100, delikli, %0,5 eğimli',at:[480,-90]},{m:'hav',p:C(480,-90,42,16)});
+  for(const y of[-500,-1500])g.push({m:'pvc',cut:1,p:[[-20,y],[310,y-20],[310,y+20],[-20,y+40]],...(y===-500?{n:'Barbakan',s:'Ø50 PVC, yaklaşık 2 m arayla',at:[150,y+10]}:{ref:'Barbakan'})});
+  g.push({m:'top',p:Q(-1000,-400,0,0),n:'Ön dolgu',at:[-500,-200]},{m:'top',p:Q(-1000,0,-800,600),ref:'Ön dolgu'});
+  g.push({m:'blt',p:band([[260,-2950],[290,-60],[290,440],[1600,440]],8),n:'Ana donatı (toprak tarafı)',s:'Ø16/15, örnek',at:[275,-1500]});
+  g.push({m:'blt',p:band([[40,-2950],[40,440],[-700,440]],7),n:'Ön yüz donatısı',s:'Ø10/20, örnek',at:[40,-2000]});
+  g.push({m:'blt',p:band([[-750,60],[1650,60]],7),n:'Temel alt donatısı',s:'Ø16/15, örnek',at:[1000,60]});
+  for(let y=-2800;y<=-200;y+=400)g.push({m:'blt',p:CC(52,y,6),ref:'Ön yüz donatısı'},{m:'blt',p:CC(268+(y+3000)/3000*20,y,6),ref:'Ana donatı (toprak tarafı)'});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-3000,-400],-900,['2600']),X.ln([0,-3000],[-910,-3000],.4));
+   o.push(X.dV([0,500],-1050,['500']),X.ln([-800,0],[-1060,0],.4),X.ln([-800,500],[-1060,500],.4));
+   o.push(X.dH([-800,0,300,1700],750,['800','300','1400']),X.ln([-800,600],[-800,760],.4),X.ln([1700,600],[1700,760],.4));
+   o.push(X.kot(1600,-3000,'+2,60',-1),X.kot(-950,-400,'±0,00'));
+   o.push(X.brk([1850,-3010],[1850,610]),X.brk([-1000,-410],[-1000,610]),X.tx([-1090,790],'1:20','start'));return o.join('')},
+  nt:['Duvar boyutları ve donatısı zemin etüdü ve statik hesapla belirlenir; çizimdeki değerler örnektir.','Arkada drenaj levhası, çakıl ve delikli boru ile su basıncı alınır; barbakanlar yaklaşık 2 m arayla bırakılır.','Geri dolgu katmanlar hâlinde sıkıştırılır; ağır makine duvara yakın çalıştırılmaz.'],tg:['istinat duvarı','drenaj','barbakan']},
+ {id:'pz-03',c:'Peyzaj',t:'Yol bordürü, kaldırım ve yeşil alan kenarı',s:'1:10',T:300,Tn:'Bordür',io:['Yol','Yeşil alan'],sheet:1,bb:[-860,-300,1270,640],g:(()=>{const g=[];
+  g.push({m:'mem',cut:1,p:Q(-800,0,-10,40),n:'Asfalt aşınma tabakası',s:'40 mm',at:[-600,20]},{m:'mem',p:Q(-800,40,-10,100),n:'Asfalt binder tabakası',s:'60 mm',at:[-600,70]});
+  g.push({m:'cak',p:Q(-800,100,-110,300),n:'Plentmiks temel',s:'200 mm, sıkıştırılmış',at:[-600,200]},{m:'cak',p:Q(-800,300,1250,500),n:'Alt temel (kırmataş)',s:'200 mm',at:[-500,400]});
+  g.push({m:'top',p:Q(-800,500,1250,580),n:'Sıkıştırılmış doğal zemin',at:[-500,540]});
+  g.push({m:'mer',cut:1,p:[[-10,-150],[140,-150],[150,-140],[150,150],[-10,150],[-10,-140]],n:'Granit bordür',s:'150 × 300 mm, görünür yükseklik 150',at:[70,0]});
+  g.push({m:'grb',cut:1,p:[[-110,150],[350,150],[350,300],[-110,300]],n:'Bordür temel betonu',s:'C16, arkası pahlı destekli',at:[100,225]});
+  g.push({m:'grb',cut:1,p:[[150,-60],[260,0],[150,0]],n:'Sırt betonu',s:'Bordürü arkadan tutar',at:[180,-15]});
+  g.push({m:'har',p:Q(-10,150,150,165),ref:'Bordür temel betonu'});
+  g.push({m:'mer',cut:1,p:[[150,-150],[900,-135],[900,-75],[150,-90]],n:'Beton parke kaldırım',s:'60 mm, %2 yola eğimli',at:[600,-110]});
+  g.push({m:'sap',p:[[150,-90],[900,-75],[900,-45],[150,-60]],n:'Kum yatağı',s:'30–40 mm',at:[600,-68]});
+  g.push({m:'cak',p:[[150,-60],[900,-45],[900,300],[350,300],[350,150],[150,150],[150,0],[260,0]],n:'Kaldırım temeli (kırmataş)',s:'150–200 mm',at:[650,120]});
+  g.push({m:'grb',cut:1,p:Q(900,-140,980,60),n:'Yeşil alan bordürü',s:'80 × 200 mm, kaldırımı tutar',at:[940,-40]});
+  g.push({m:'grb',p:Q(880,60,1000,160),n:'Kenar temeli',at:[940,110]});
+  g.push({m:'top',p:Q(980,-120,1250,180),n:'Bitkisel toprak',s:'En az 300 mm',at:[1120,30]},{m:'top',p:Q(1000,180,1250,300),ref:'Bitkisel toprak'});
+  g.push({m:'top',p:Q(900,160,1000,300),ref:'Bitkisel toprak'});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-150,0],-60,['150']),X.ln([-10,-150],[-70,-150],.4));
+   o.push(X.dV([0,40,100,300,500],-830,['40','60','200','200']),X.ln([-800,0],[-840,0],.4),X.ln([-800,500],[-840,500],.4));
+   o.push(X.dH([-10,150],-230,['160']),X.ln([-10,-150],[-10,-240],.4),X.ln([150,-150],[150,-240],.4));
+   o.push(X.tx([520,-200],'%2 →'));
+   o.push(X.brk([-800,-10],[-800,590]),X.brk([1250,-130],[1250,590]),X.tx([-850,630],'1:10','start'));return o.join('')},
+  nt:['Bordür temel betonuna oturtulur ve arkadan sırt betonuyla desteklenir; derzler 3–5 mm harçla doldurulur.','Kaldırım yola doğru yaklaşık %2 eğimle suyu bordür önündeki kanala verir.','Yeşil alan kenarında kaldırımı tutan bordür, toprağın kaplamaya taşmasını da önler.'],tg:['bordür','kaldırım','yeşil alan']},
+ {id:'pz-04',c:'Peyzaj',t:'Otopark kaplaması: beton parke ve çim taşı',s:'1:10',T:460,Tn:'Kaplama',sheet:1,bb:[-760,-230,1260,640],g:(()=>{const g=[];
+  g.push({m:'mer',cut:1,p:Q(-700,-80,-5,0),n:'Beton parke',s:'80 mm, balıksırtı dizim, araç yükü için',at:[-500,-40]});
+  g.push({m:'sap',p:Q(-700,0,-5,40),n:'Kum yatağı',s:'30–40 mm',at:[-500,20]});
+  g.push({m:'cak',p:Q(-700,40,1200,290),n:'Temel tabakası (kırmataş)',s:'250 mm, sıkıştırılmış',at:[-300,165]});
+  g.push({m:'fol',p:Q(-700,290,1200,294),n:'Geotekstil',s:'Ayırıcı',at:[-300,292]});
+  g.push({m:'top',p:Q(-700,294,1200,560),n:'Sıkıştırılmış doğal zemin',at:[-300,430]});
+  g.push({m:'grb',cut:1,p:Q(-5,-80,95,120),n:'Ara bordür',s:'100 × 200 mm, iki kaplamayı ayırır',at:[45,-20]},{m:'grb',p:Q(-40,120,130,220),n:'Bordür temel betonu',at:[45,170]});
+  for(let x=95;x<1200;x+=160){g.push({m:'grb',cut:1,p:Q(x,-80,x+40,0),...(x===255?{n:'Çim taşı (beton ızgara)',s:'80 mm, %40 boşluklu',at:[x+20,-40]}:{ref:'Çim taşı (beton ızgara)'})});
+   g.push({m:'top',p:Q(x+40,-80,Math.min(x+160,1200),0),...(x===255?{n:'Bitkisel toprak ve çim',s:'Gözler doldurulur',at:[x+100,-40]}:{ref:'Bitkisel toprak ve çim'})})}
+  g.push({m:'sap',p:Q(95,0,1200,40),n:'Kum-toprak karışımı yatak',s:'40 mm',at:[700,20]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-80,0,40,290],-730,['80','40','250']),X.ln([-700,-80],[-740,-80],.4),X.ln([-700,290],[-740,290],.4));
+   o.push(X.dH([255,295,415],-140,['40','120']),X.ln([255,-80],[255,-150],.4),X.ln([415,-80],[415,-150],.4));
+   o.push(X.tx([-350,-150],lng==='en'?'Fall 1.5–2% to drainage':'%1,5–2 eğimle drenaja'));
+   o.push(X.brk([-700,-90],[-700,570]),X.brk([1200,-90],[1200,570]),X.tx([-750,630],'1:10','start'));return o.join('')},
+  nt:['Temel tabakası kalınlığı zeminin taşıma gücüne ve araç yüküne göre belirlenir; çizimdeki değer örnektir.','Parke kaplamada kenarlar mutlaka bordürle tutulur; derzler ince kumla süpürülerek doldurulur.','Çim taşı yağmur suyunun zemine sızmasını sağlar; sürekli park eden araç alanlarında çim yerine çakıl dolgu tercih edilir.'],tg:['otopark','beton parke','çim taşı']}
+);
+
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
