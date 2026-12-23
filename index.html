@@ -182,6 +182,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 .ib[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
 .db{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;padding:16px}
 .db .dw{background:var(--sheet);border:1px solid var(--line);padding:10px;align-self:start}
+.db.wide{grid-template-columns:minmax(0,1fr)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mut);font-weight:500}
@@ -427,6 +428,59 @@ const stair=()=>{const g=[
   g.push({m:'mer',r:1,p:Q(x-20,y,x,-170*(k-1)-30),...(k===2?{n:'Rıht kaplaması',s:'Mermer 20 mm',at:[x-10,y+70]}:{})});
   g.push({m:'alu',p:Q(x-36,y-33,x-6,y-30),...(k===2?{n:'Kaydırmaz şerit',s:'Basamak burnuna gömme',at:[x-21,y-32]}:{})})}
  return g};
+
+// Tam detay merdiven (1:10): katmanlar, donatı, ölçüler, kotlar
+const band=(pts,w)=>{const L=[],R=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,pts.length-1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*w/2,ny=dx/l*w/2;L.push([pts[i][0]+nx,pts[i][1]+ny]);R.push([pts[i][0]-nx,pts[i][1]-ny])}return[...L,...R.reverse()]};
+const stairFull=()=>{const R=170,B=280,n=3,E=1150,m=R/B,g=[];
+ const p=[[0,0]];for(let k=1;k<=n;k++)p.push([B*(k-1),-R*k],[k<n?B*k:E,-R*k]);p.push([E,-R*n+170],[n*B,-R*n+170],[0,170]);
+ g.push({m:'bet',cut:1,p,n:'Betonarme merdiven plağı',s:'150 mm, C30/37',at:[700,-420]});
+ g.push({m:'bet',cut:1,p:Q(-350,0,0,170),n:'Zemin döşemesi',s:'Betonarme, 170 mm',at:[-200,120]});
+ g.push({m:'siv',p:[[0,170],[n*B,-R*n+170],[E,-R*n+170],[E,-R*n+185],[n*B,-R*n+185],[0,185],[-350,185],[-350,170]],n:'Tavan sıvası',s:'15 mm',at:[-120,178]});
+ g.push({m:'har',p:Q(-350,-20,0,0),n:'Harç yatağı',s:'20 mm, çimento harcı',at:[-250,-10]});
+ g.push({m:'mer',p:Q(-350,-50,-30,-20),n:'Zemin kaplaması',s:'Mermer 30 mm',at:[-250,-35]});
+ for(let k=1;k<=n;k++){const x=B*(k-1),y=-R*k,bot=k===1?-20:-R*(k-1)-20,botM=k===1?-20:-R*(k-1)-50,lab=k===2;
+  g.push({m:'har',p:Q(x-10,y-20,k<n?x+B:E,y)});
+  g.push({m:'har',r:1,p:Q(x-10,y,x,bot),...(lab?{n:'Rıht harcı',s:'10 mm',at:[x-5,y+90]}:{})});
+  g.push({m:'mer',r:1,p:Q(x-30,y-20,x-10,botM),...(lab?{n:'Rıht kaplaması',s:'Mermer 20 mm',at:[x-20,y+60]}:{})});
+  g.push({m:'mer',p:Q(x-50,y-50,k<n?x+B-10:E,y-20),...(lab?{n:'Basamak kaplaması',s:'Mermer 30 mm, 20 mm burun taşkını',at:[x+150,y-35]}:{})});
+  g.push({m:'alu',p:Q(x-44,y-50,x-26,y-44),...(lab?{n:'Kaydırmaz şerit',s:'Basamağa gömme, burundan 25 mm geride',at:[x-35,y-50]}:{})})}
+ // Donatılar (örnek çaplar)
+ const bot=[[-330,145],[0,145],[n*B,145-m*n*B],[E-20,145-m*n*B]];
+ g.push({m:'blt',p:band(bot,8),n:'Ana donatı (alt)',s:'Ø12/15, örnek',at:[300,145-m*300]});
+ const t1=[[-330,25],[0,25],[380,25-m*380]],t2=[[480,25-m*480],[n*B,25-m*n*B],[E-20,25-m*n*B]];
+ g.push({m:'blt',p:band(t1,7),n:'Mesnet donatısı (üst)',s:'Ø10/20, örnek',at:[200,25-m*200]});
+ g.push({m:'blt',p:band(t2,7)});
+ for(let x=60;x<n*B-20;x+=150){const y=145-m*x-15;g.push({m:'blt',p:C(x,y,5,10),...(x===510?{n:'Dağıtma donatısı',s:'Ø8/25, örnek',at:[x,y]}:{})})}
+ for(const x of[-280,-130]){g.push({m:'blt',p:C(x,130,5,10)})}
+ for(const x of[920,1060]){g.push({m:'blt',p:C(x,145-m*n*B-15,5,10)})}
+ return g};
+const stairEx=(TT,lw)=>{const R=170,B=280,m=R/B,f=12,P=q=>TT(q).join(','),o=[];
+ const tx=(q,t,a='middle',rot=0)=>{const[x,y]=TT(q);return `<text x="${x}" y="${y}" font-size="${f}" font-family="Inter,sans-serif" fill="currentColor" text-anchor="${a}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`};
+ const tick=q=>{const[x,y]=TT(q);return `<path d="M${x-4},${y+4}L${x+4},${y-4}" stroke="currentColor" stroke-width="1.4"/>`};
+ const dH=(x1,x2,y,t)=>`<path d="M${P([x1,y])}L${P([x2,y])}" stroke="currentColor" stroke-width=".6"/>${tick([x1,y])}${tick([x2,y])}`+tx([(x1+x2)/2,y-10],t);
+ const dV=(y1,y2,x,t)=>`<path d="M${P([x,y1])}L${P([x,y2])}" stroke="currentColor" stroke-width=".6"/>${tick([x,y1])}${tick([x,y2])}`+tx([x-10,(y1+y2)/2],t,'middle',-90);
+ const ext=(a,b)=>`<path d="M${P(a)}L${P(b)}" stroke="currentColor" stroke-width=".4"/>`;
+ // Rıht ölçü zinciri ve toplam
+ const lv=[-50,-220,-390,-560];
+ lv.forEach((y,i)=>{o.push(ext([i?B*(i-1)-50:-350,y],[-470,y]));if(i)o.push(dV(lv[i-1],y,-430,String(R)))});
+ o.push(dV(-50,-560,-500,'3 × 170 = 510'));
+ // Basamak genişliği zinciri
+ const nx=[-50,230,510];nx.forEach((x,i)=>{o.push(ext([x,-170*(i+1)-50],[x,-740]))});
+ o.push(dH(-50,230,-720,String(B)),dH(230,510,-720,String(B)));
+ o.push(tx([230,-790],lng==='en'?'2R + G = 2 × 170 + 280 = 620':'2R + B = 2 × 170 + 280 = 620'));
+ // Plak kalınlığı (dik)
+ const p1=[420,170-m*420],nn=[-m/Math.hypot(1,m),-1/Math.hypot(1,m)],p2=[p1[0]+145*nn[0],p1[1]+145*nn[1]];
+ o.push(`<path d="M${P(p1)}L${P(p2)}" stroke="currentColor" stroke-width=".6"/>`,tick(p1),tick(p2),tx([p2[0]-20,p2[1]-14],'150','end'));
+ // Sahanlık kaplama ölçüsü
+ o.push(dV(-560,-530,1200,''),dV(-530,-510,1200,''),tx([1222,-541],'30','start'),tx([1222,-512],'20','start'),ext([1150,-560],[1215,-560]),ext([1150,-530],[1215,-530]),ext([1150,-510],[1215,-510]));
+ // Kotlar
+ const kot=(x,y,t)=>{const[a,b]=TT([x,y]);return `<path d="M${a-8},${b-12}L${a+8},${b-12}L${a},${b}Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M${a},${b-12}L${a+8},${b-12}L${a},${b}Z" fill="currentColor"/><path d="M${a-14},${b}H${a+40}" stroke="currentColor" stroke-width=".6"/><text x="${a+12}" y="${b-16}" font-size="${f}" font-family="Inter,sans-serif" font-weight="600" fill="currentColor">${t}</text>`};
+ o.push(kot(-260,-50,lng==='en'?'±0.00':'±0,00'),kot(1000,-560,lng==='en'?'+0.51':'+0,51'));
+ // Kırık çizgiler ve ölçek
+ const brk=(x,y1,y2)=>{const a=TT([x,y1]),b=TT([x,y2]),m2=(a[1]+b[1])/2;return `<polyline points="${a[0]},${a[1]-6} ${a[0]},${m2-6} ${a[0]+6},${m2-2} ${a[0]-6},${m2+2} ${a[0]},${m2+6} ${b[0]},${b[1]+6}" fill="none" stroke="currentColor" stroke-width=".8"/>`};
+ o.push(brk(-350,-50,185),brk(1150,-560,-325));
+ o.push(tx([-500,260],'1:10','start'));
+ return o.join('')};
 D.push(
  {id:'pn-04',c:'Pencere',t:'Panjur kutulu lento detayı',s:'1:5',T:300,Tn:'Duvar',io:1,g:[
   {m:'siv',r:1,p:Q(0,-200,20,0),n:'İç sıva'},
@@ -470,7 +524,7 @@ D.push(
   {m:'mem',p:Q(-260,115,550,123),n:'Su yalıtım membranı',s:'2 kat, kanal altından geçer',at:[420,119]},
   {m:'bet',p:Q(-260,123,550,273),n:'Betonarme döşeme'}
  ],nt:['Eşiksiz geçişte eşik önündeki drenaj kanalı zorunludur; yoksa dış kot en az 50 mm düşürülür.','Kanat kaldırılarak sürüldüğü için ray contaları kapalı konumda sürekli baskıdadır.','Gömme eşik altı, ısı köprüsünü kesmek için yük taşıyan yalıtımla doldurulur.'],tg:['sürme kapı','eşiksiz','drenaj kanalı']},
- {id:'mr-01',c:'Merdiven',t:'Betonarme merdiven, mermer kaplama',s:'1:10',T:170,Tn:'Rıht',g:stair(),nt:['Basamak boyutları 2R + B = 60–64 cm kuralıyla seçilir: burada 2×17 + 28 = 62 cm.','Burun taşkını 20–30 mm, kaydırmaz şerit burundan 10–30 mm geride gömülür.','Kaplama derzleri rıht ve basamakta aynı hizada tutulur.'],tg:['merdiven','basamak','rıht']},
+ {id:'mr-01',c:'Merdiven',t:'Betonarme merdiven, mermer kaplama',s:'1:10',T:170,Tn:'Rıht',g:stairFull(),sheet:1,ex:stairEx,bb:[-560,-820,1260,290],nt:['Donatı çapları ve aralıkları örnektir; statik projeye göre belirlenir. Paspayı en az 25 mm.','Mermer harç yatağına tam yatırılır; rıht kaplaması alttaki basamağın üstüne oturur, basamak burnu rıhtın 20 mm önüne taşar.','Basamak boyutları 2R + B = 60–64 cm kuralıyla seçilir: burada 2×17 + 28 = 62 cm.','Burun taşkını 20–30 mm, kaydırmaz şerit burundan 10–30 mm geride gömülür.','Kaplama derzleri rıht ve basamakta aynı hizada tutulur.'],tg:['merdiven','basamak','rıht','tam detay','donatı']},
  {id:'dv-08',c:'Duvar',t:'Dilatasyon derzi (plan)',s:'1:5',T:355,Tn:'Duvar',io:1,g:sw([
   {m:'bet',p:Q(-350,15,-25,265),n:'Betonarme perde, A bloğu',at:[-190,140]},
   {m:'bet',p:Q(25,15,350,265),n:'Betonarme perde, B bloğu',at:[190,140]},
@@ -998,9 +1052,9 @@ const T=s=>lng==='en'?((window.EN||{})[s]??s):s;
 // Kesit çizimi. a = katman ekseni, c = enine eksen
 let uid=0;
 function drawG(d,lab){
- const W=600,H=lab?420:400,lc=550,all=d.g.flatMap(p=>p.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
- const bx=Math.min(...xs),by=Math.min(...ys),bw=Math.max(...xs)-bx,bh=Math.max(...ys)-by;
- const[ax,ay,aw,ah]=lab?[24,44,440,356]:[16,16,568,368];
+ const SH=lab&&d.sheet,W=SH?1070:600,H=SH?640:lab?420:400,lc=SH?720:550,all=d.g.flatMap(p=>p.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ let bx=Math.min(...xs),by=Math.min(...ys),bw=Math.max(...xs)-bx,bh=Math.max(...ys)-by;if(SH&&d.bb)[bx,by,bw,bh]=[d.bb[0],d.bb[1],d.bb[2]-d.bb[0],d.bb[3]-d.bb[1]];
+ const[ax,ay,aw,ah]=SH?[16,20,680,600]:lab?[24,44,440,356]:[16,16,568,368];
  const k=Math.min(aw/bw,ah/bh),ox=ax+(aw-bw*k)/2-bx*k,oy=ay+(ah-bh*k)/2-by*k;
  const TT=([x,y])=>[+(x*k+ox).toFixed(1),+(y*k+oy).toFixed(1)],ps=p=>p.map(q=>TT(q).join(',')).join(' ');
  let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(T(d.t))} ${u('drw')}">`;
@@ -1008,10 +1062,11 @@ function drawG(d,lab){
   if(SPEC.has(kp)){const sc=p.p.map(TT),X=sc.map(q=>q[0]),Y=sc.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),cid='z'+(uid++);
    const ls=p.r?spec(kp,x1-x0,y1-y0).map(l=>l.map(([a,b])=>[x0+b,y0+a])):spec(kp,y1-y0,x1-x0).map(l=>l.map(([a,b])=>[x0+a,y0+b]));
    z=`<clipPath id="${cid}"><polygon points="${pp}"/></clipPath><g clip-path="url(#${cid})">${ls.map(l=>`<polyline points="${l.map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`).join('')}</g>`;f='fill="none"'}
-  s+=`<polygon points="${pp}" fill="var(--bg)"/>${z}<polygon points="${pp}" ${f} stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>${p.li!=null?`<polygon class="hl" data-i="${p.li}" points="${pp}" fill="transparent"/>`:''}`}
+  s+=`<polygon points="${pp}" fill="var(--bg)"/>${z}<polygon points="${pp}" ${f} stroke="currentColor" stroke-width="${SH?(p.cut?1.8:.7):.9}" stroke-linejoin="round"/>${p.li!=null?`<polygon class="hl" data-i="${p.li}" points="${pp}" fill="transparent"/>`:''}`}
  if(lab){
   if(d.io){const y=20,[l,r]=Array.isArray(d.io)?d.io.map(T):[u('İç'),u('Dış')];s+=`<text x="${ax}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6">${l}</text><text x="${ax+aw}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6" text-anchor="end">${r}</text>`}
   const lb=d.g.filter(p=>p.n).sort((a,b)=>a.li-b.li),n=lb.length,st=(H-40)/n;
+  if(SH){if(d.ex)s+=d.ex(TT);lb.forEach((p,i)=>{const[x,y]=TT(p.at),ly=24+st*(i+.5);s+=`<polyline points="${x},${y} ${lc-60},${ly} ${lc-8},${ly}" fill="none" stroke="var(--acc)" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)"/><text x="${lc}" y="${ly-2}" font-size="14" font-weight="600" font-family="Inter,sans-serif" fill="currentColor">${i+1}  ${esc(T(p.n))}</text>${p.s?`<text x="${lc+18}" y="${ly+14}" font-size="12" font-family="Inter,sans-serif" fill="currentColor" opacity=".7">${esc(T(p.s))}</text>`:''}`});return s+'</svg>'}
   lb.forEach((p,i)=>{const[x,y]=TT(p.at),ly=24+st*(i+.5);
    s+=`<line x1="${x}" y1="${y}" x2="${lc-17}" y2="${ly}" stroke="var(--acc)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)"/><circle cx="${lc}" cy="${ly}" r="${Math.min(16,st/2-1)}" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/><text x="${lc}" y="${ly+5}" font-size="${st<34?13:16}" font-weight="600" font-family="Inter,sans-serif" fill="currentColor" text-anchor="middle">${i+1}</text>`});
  }
@@ -1108,7 +1163,7 @@ const dlg=$('dlg');let cur=null;
 function open(id){
  const d=D.find(x=>x.id===id);if(!d)return;cur=d;
  $('dt').innerHTML=`<small>${d.id.toUpperCase()} · ${esc(T(d.c))} · ${d.s}</small>${esc(T(d.t))}`;
- $('ddraw').innerHTML=draw(d,true);
+ $('ddraw').innerHTML=draw(d,true);$('ddraw').parentElement.classList.toggle('wide',!!d.sheet);
  $('dkv').innerHTML=`<div><b>${fmt(d.T)}</b><span>mm ${esc(T(d.Tn)).toLocaleLowerCase(lng==='en'?'en':'tr')}</span></div><div><b>${d.L.length}</b><span>${u(d.g?'parça':'katman')}</span></div><div><b class="a">${d.U?U2(d.U):d.s}</b><span>${d.U?'U ≈ W/m²K':u('ölçek')}</span></div>`;
  const sub=t=>`<br><span style="color:var(--mut);font-size:13px">${esc(t)}</span>`;
  $('dtb').innerHTML=d.L.map((x,i)=>`<tr data-i="${i}"><td><span class="n">${i+1}</span></td><td>${esc(T(x.n))}${d.g?(x.s?sub(T(x.s)):''):x.n!==M[x.m].n?sub(T(M[x.m].n)):''}${code(x.m)?sub(code(x.m)):''}</td><td>${d.g?esc(T(M[x.m].n)):fmt(x.t)+' mm'}</td></tr>`).join('');

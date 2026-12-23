@@ -1042,5 +1042,22 @@ window.EN={
 "Bulon, somun": "Bolt, nut",
 "Kaynak": "Weld",
 "Dolu tuğla": "Solid brick",
-"Çimento esaslı levha": "Cement-based board"
+"Çimento esaslı levha": "Cement-based board",
+"150 mm, C30/37": "150 mm, C30/37",
+"Betonarme, 170 mm": "Reinforced concrete, 170 mm",
+"Harç yatağı": "Mortar bed",
+"20 mm, çimento harcı": "20 mm, cement mortar",
+"Mermer 30 mm": "Marble 30 mm",
+"Rıht harcı": "Riser mortar",
+"Basamağa gömme, burundan 25 mm geride": "Inset in the tread, 25 mm back from the nosing",
+"Ana donatı (alt)": "Main reinforcement (bottom)",
+"Ø12/15, örnek": "Ø12 at 150, sample",
+"Mesnet donatısı (üst)": "Support reinforcement (top)",
+"Ø10/20, örnek": "Ø10 at 200, sample",
+"Dağıtma donatısı": "Distribution bars",
+"Ø8/25, örnek": "Ø8 at 250, sample",
+"Donatı çapları ve aralıkları örnektir; statik projeye göre belirlenir. Paspayı en az 25 mm.": "Bar sizes and spacings are samples; they come from the structural design. Cover at least 25 mm.",
+"Mermer harç yatağına tam yatırılır; rıht kaplaması alttaki basamağın üstüne oturur, basamak burnu rıhtın 20 mm önüne taşar.": "Marble is fully bedded in mortar; the riser sits on the tread below and the nosing projects 20 mm past the riser.",
+"tam detay": "full detail",
+"donatı": "reinforcement"
 };
