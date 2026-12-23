@@ -1,5 +1,7 @@
 # Detay arşivi
 
+**Canlı site:** https://x-r1.github.io/detay-arsivi/
+
 Mimari detay kütüphanesi: duvar, çatı, döşeme, bodrum, kapı, pencere, merdiven, balkon ve çelik birleşim detaylarını tarama işaretli kesit çizimleri, numaralı katman/parça listeleri, toplam kalınlıklar ve yaklaşık U değerleriyle gösteren tek sayfalık bir web sitesi.
 
 ## Özellikler
