@@ -1664,6 +1664,78 @@ D.push(
   nt:['Boya kalınlığı kesit faktörüne, kritik sıcaklığa ve istenen yangın süresine göre üreticinin onaylı tablosundan belirlenir.','Yüzey kumlanır, uyumlu astar sürülür; kuru film kalınlığı ölçülerek kayıt altına alınır.','Döşemeye temas eden üst başlık yüzü boyanmaz; dış ortamda koruyucu son kat gerekir.'],tg:['intümesan','yangın boyası','çelik kiriş']}
 );
 
+
+// ===== Engelsiz erişim =====
+D.push(
+ {id:'ee-01',c:'Engelsiz erişim',t:'Rampa kenarı, çift korkuluk ve tekerlek bordürü',s:'1:10',T:200,Tn:'Rampa',io:['Rampa','Kenar'],sheet:1,bb:[-700,-1010,380,270],g:(()=>{const g=[];
+  g.push({m:'mer',cut:1,p:Q(-650,-30,-100,0),n:'Kaydırmaz kaplama',s:'Islakken de kaymaz (R11 veya üstü)',at:[-500,-15]});
+  g.push({m:'har',p:Q(-650,0,-100,8)});
+  g.push({m:'bet',cut:1,p:[[-650,8],[-100,8],[-100,-130],[0,-130],[0,200],[-650,200]],n:'Betonarme rampa plağı',s:'Bordürle birlikte dökülür',at:[-450,110]});
+  RB2(g,-640,-10,30,180,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',120);
+  g.push({m:'cel',cut:1,p:Q(-90,-142,0,-130),n:'Taban plakası',s:'Bordür üstüne ankrajlı',at:[-45,-136]});
+  g.push({m:'blt',r:1,p:Q(-74,-142,-68,-40),n:'Kimyasal ankraj',s:'M12, bordüre',at:[-71,-80]},{m:'blt',r:1,p:Q(-22,-142,-16,-40),ref:'Kimyasal ankraj'});
+  g.push({m:'cel',cut:1,r:1,p:Q(-51,-930,-39,-142),n:'Korkuluk dikmesi',s:'Lama 12×50 mm',at:[-45,-400]});
+  for(const y of[-730,-930]){g.push({m:'cel',p:Q(-90,y-4,-45,y+4),...(y===-730?{n:'Küpeşte taşıyıcısı',s:'Elin kaymasını engellemez',at:[-70,y]}:{ref:'Küpeşte taşıyıcısı'})});
+   g.push({m:'alu',cut:1,p:C(-110,y,20,20),...(y===-730?{n:'Alt küpeşte',s:'Ø40, tekerlekli sandalye kullanıcısı için',at:[-110,y]}:{n:'Üst küpeşte',s:'Ø40, yürüyen kullanıcı için',at:[-110,y]})},{m:'hav',p:C(-110,y,16,20)})}
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-730,-30],140,['700'],14),X.dV([-930,-30],230,['900'],14),X.ln([-90,-730],[150,-730],.4),X.ln([-90,-930],[240,-930],.4),X.ln([-100,-30],[240,-30],.4));
+   o.push(X.dV([-130,-30],-180,['100']),X.ln([-100,-130],[-190,-130],.4));
+   o.push(X.dH([-130,-90],-980,['40']),X.ln([-130,-930],[-130,-990],.4),X.ln([-90,-930],[-90,-990],.4));
+   o.push(X.tx([-630,-420],lng==='en'?'Slope, width: local rules':'Eğim, genişlik: TS 9111','start'));
+   o.push(X.brk([-650,-40],[-650,210]),X.brk([-10,200],[0,200]),X.tx([-690,260],'1:10','start'));return o.join('')},
+  nt:['Korkuluk iki yükseklikte (yaklaşık 700 ve 900 mm) ve rampanın iki yanında kesintisiz yapılır; uçlarda en az 300 mm yatay devam eder.','Rampa kenarında tekerleğin kaymasını önleyen en az 50 mm yüksek bordür bulunur.','Rampa eğimi, uzunluğu ve sahanlık aralığı yerel erişilebilirlik yönetmeliğine (Türkiye’de TS 9111) göre belirlenir.'],tg:['rampa','korkuluk','TS 9111']},
+ {id:'ee-02',c:'Engelsiz erişim',t:'Hissedilebilir yüzey: uyarıcı ve kılavuz plaklar',s:'1:2',T:30,Tn:'Plak',sheet:1,bb:[-470,-95,470,180],g:(()=>{const g=[];
+  g.push({m:'grb',cut:1,p:Q(-420,40,420,140),n:'Beton alt zemin',at:[-300,90]},{m:'har',p:Q(-420,30,420,40),n:'Yapıştırma harcı',s:'10 mm',at:[-300,35]});
+  g.push({m:'mer',cut:1,p:Q(-420,0,-8,30),n:'Uyarıcı plak (kabarcıklı)',s:'Tehlike önünde, 300×300×30 mm',at:[-300,15]});
+  g.push({m:'mer',cut:1,p:Q(8,0,420,30),n:'Kılavuz plak (çizgili)',s:'Yürüme yönünde, 300×300×30 mm',at:[300,15]});
+  g.push({m:'har',p:Q(-8,0,8,30),n:'Derz',s:'Dolgulu, yüzeyle aynı kotta',at:[0,15]});
+  for(let x=-390;x<=-40;x+=60)g.push({m:'mer',cut:1,p:[[x-12,0],[x+12,0],[x+9,-5],[x-9,-5]],ref:'Uyarıcı plak (kabarcıklı)'});
+  for(let x=45;x<=400;x+=75)g.push({m:'mer',cut:1,p:[[x-15,0],[x+15,0],[x+12,-5],[x-12,-5]],ref:'Kılavuz plak (çizgili)'});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([-390,-330,-270],-40,['60','60']),X.ln([-390,-5],[-390,-50],.4),X.ln([-270,-5],[-270,-50],.4));
+   o.push(X.dH([45,120,195],-40,['75','75']),X.ln([45,-5],[45,-50],.4),X.ln([195,-5],[195,-50],.4));
+   o.push(X.dV([0,30],440,['30'],14),X.tx([-215,-70],lng==='en'?'Warning':'Uyarıcı'),X.tx([230,-70],lng==='en'?'Guidance':'Kılavuz'),X.tx([0,170],lng==='en'?'Studs and bars 4–5 mm high':'Kabarcık ve çizgi yüksekliği 4–5 mm'));
+   o.push(X.brk([-420,-10],[-420,150]),X.brk([420,-10],[420,150]),X.tx([-460,175],'1:2','start'));return o.join('')},
+  nt:['Kabarcık ve çizgi ölçüleri ile aralıkları ISO 23599’daki aralıklara göre seçilir.','Uyarıcı yüzey merdiven başı, rampa başı, yaya geçidi ve peron kenarı gibi tehlike noktalarının önüne konur.','Plaklar çevre zeminle renk ve ton olarak belirgin kontrast oluşturur.'],tg:['hissedilebilir yüzey','kılavuz iz','görme engelli']},
+ {id:'ee-03',c:'Engelsiz erişim',t:'Engelli WC: klozet ve tutamak yükseklikleri',s:'1:20',T:460,Tn:'Oturak',io:['Arka duvar','Oda'],sheet:1,bb:[-280,-1920,1330,300],g:(()=>{const g=[];
+  g.push({m:'ser',cut:1,p:Q(-200,0,1250,10),n:'Yer seramiği',s:'Kaydırmaz',at:[1000,5]},{m:'sap',p:Q(-200,10,1250,70),n:'Şap',at:[1000,40]},{m:'bet',cut:1,p:Q(-200,70,1250,220),n:'Betonarme döşeme',at:[1000,150]});
+  g.push({m:'alp',cut:1,r:1,p:Q(-200,-1850,-25,0),n:'Ön duvar (alçıpan)',s:'Gömme rezervuar taşıyıcısıyla',at:[-180,-1500]},{m:'ser',cut:1,r:1,p:Q(-25,-1850,-15,0),n:'Duvar seramiği',at:[-20,-1500]});
+  g.push({m:'pvc',p:Q(-180,-1150,-40,-450),n:'Gömme rezervuar',s:'Taşıyıcı çerçeve içinde',at:[-110,-800]});
+  g.push({m:'alu',cut:1,p:Q(-15,-1060,0,-940),n:'Kumanda butonu',s:'800–1100 mm arası, kolay basılır',at:[-8,-1000]});
+  g.push({m:'ser',cut:1,p:[[-15,-420],[600,-430],[690,-410],[680,-320],[560,-210],[470,-40],[470,0],[290,0],[290,-40],[200,-200],[-15,-200]],n:'Asma klozet',s:'Uzun gövdeli, en az 700 mm derin',at:[300,-300]});
+  g.push({m:'pvc',cut:1,p:Q(60,-465,690,-430),n:'Oturak',s:'Bitmiş döşemeden 450–480 mm',at:[400,-448]});
+  g.push({m:'alu',p:Q(150,-768,900,-732),n:'Sabit tutamak (yan duvar)',s:'Ø35, yatay',at:[700,-750]});
+  g.push({m:'cel',p:C(180,-750,28,16),n:'Tutamak rozeti',s:'Duvara dübelli, yönetmelikteki yüke göre',at:[180,-750]},{m:'cel',p:C(870,-750,28,16),ref:'Tutamak rozeti'});
+  g.push({m:'alu',p:Q(1050,-1250,1086,-650),n:'Düşey tutamak',s:'Ø35, kalkışa yardım',at:[1068,-1000]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-465,0],-240,['460']),X.ln([60,-465],[-250,-465],.4));
+   o.push(X.dV([-750,0],980,['750'],14),X.ln([900,-750],[990,-750],.4),X.dV([-1250,-650],1160,['600'],14));
+   o.push(X.dH([-15,690],100,['700'],14),X.dH([690,900],-820,['210']),X.ln([690,-430],[690,-830],.4),X.ln([900,-768],[900,-830],.4));
+   o.push(X.dV([-1060,0],-130,['1000']),X.ln([-15,-1000],[-140,-1000],.0));
+   o.push(X.tx([200,-1700],lng==='en'?'Folding grab bar on the open side at the same height':'Açık tarafta aynı yükseklikte katlanır tutamak','start'));
+   o.push(X.brk([-200,-1850],[-25,-1850]),X.tx([-270,290],'1:20','start'));return o.join('')},
+  nt:['Klozetin yan duvar ekseninden uzaklığı ve yanındaki transfer alanı yönetmelikteki ölçülere göre bırakılır.','Tutamaklar Ø30–40 mm, duvardan 40–50 mm açıkta ve yönetmelikte istenen yüke dayanacak şekilde dübellenir.','Kumanda butonu, lavabo ve aynalar oturan kullanıcının erişeceği yükseklikte yerleştirilir.'],tg:['engelli WC','tutamak','TS 9111']},
+ {id:'ee-04',c:'Engelsiz erişim',t:'Asansör kapısı eşiği',s:'1:2',T:30,Tn:'Eşik',io:['Kat','Kabin'],sheet:1,bb:[-330,-440,570,370],g:(()=>{const g=[];
+  g.push({m:'ser',cut:1,p:Q(-300,-10,-5,0),n:'Kat kaplaması',s:'10 mm',at:[-200,-5]},{m:'har',p:Q(-300,0,-5,6)},{m:'sap',p:Q(-300,6,-5,60),n:'Şap',at:[-200,33]},{m:'bet',cut:1,p:Q(-300,60,0,220),n:'Kat döşemesi',at:[-200,140]});
+  g.push({m:'kop',r:1,p:Q(-5,-10,0,60),n:'Elastik derz',s:'Kaplama ile eşik arası',at:[-2,30]});
+  g.push({m:'alu',cut:1,p:[[0,-10],[90,-10],[90,20],[60,20],[60,0],[40,0],[40,20],[0,20]],n:'Kat eşiği',s:'Alüminyum, kapı kılavuz kanallı',at:[20,-5]});
+  g.push({m:'cel',cut:1,p:Q(0,20,90,30),n:'Eşik konsolu',s:'Kuyu ön duvarına dübelli',at:[45,25]},{m:'bet',cut:1,r:1,p:Q(-40,220,0,360),n:'Kuyu ön duvarı',at:[-20,300]});
+  g.push({m:'cel',p:Q(44,-380,56,-10),n:'Kat kapısı kanadı',s:'Kılavuz pabucu eşik kanalında',at:[50,-300]},{m:'pvc',p:Q(42,-10,58,8),n:'Kılavuz pabucu',at:[50,0]});
+  g.push({m:'alu',cut:1,p:[[120,-10],[210,-10],[210,20],[190,20],[190,0],[170,0],[170,20],[120,20]],n:'Kabin eşiği',s:'Alüminyum',at:[140,-5]});
+  g.push({m:'cel',p:Q(174,-380,186,-10),n:'Kabin kapısı kanadı',at:[180,-300]},{m:'pvc',p:Q(172,-10,188,8),ref:'Kılavuz pabucu'});
+  g.push({m:'ser',cut:1,p:Q(210,-10,500,0),n:'Kabin döşemesi',s:'Kaydırmaz',at:[400,-5]},{m:'cel',cut:1,p:Q(120,20,500,40),n:'Kabin platformu',at:[400,30]});
+  g.push({m:'alu',cut:1,r:1,p:Q(120,40,124,330),n:'Kabin etek sacı',s:'Kat eşiği altında boşluğu kapatır',at:[122,250]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([90,120],-60,['≤ 35']),X.ln([90,-10],[90,-70],.4),X.ln([120,-10],[120,-70],.4));
+   o.push(X.kot(-250,-10,'±0,00'),X.kot(480,-10,'±0,00',-1),X.tx([360,-200],lng==='en'?'Stops within ± 10 mm':'Kata ± 10 mm içinde durur'));
+   o.push(X.brk([-300,-20],[-300,230]),X.brk([500,-20],[500,50]),X.brk([44,-380],[186,-380]),X.tx([-320,360],'1:2','start'));return o.join('')},
+  nt:['Kabin ile kat eşiği arasındaki yatay boşluk ve durma hassasiyeti EN 81-70’e göre sınırlandırılır (çizimde ≤ 35 mm, ± 10 mm).','Kapı önünde tekerlekli sandalye için yeterli manevra alanı bırakılır; eşikte kot farkı oluşturulmaz.','Kat eşiği kaplamayla aynı kotta oturtulur; arada elastik derz bırakılır.'],tg:['asansör','eşik','EN 81-70']}
+);
+
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
