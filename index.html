@@ -1914,6 +1914,106 @@ D.push(
   nt:['Temel tabakası kalınlığı zeminin taşıma gücüne ve araç yüküne göre belirlenir; çizimdeki değer örnektir.','Parke kaplamada kenarlar mutlaka bordürle tutulur; derzler ince kumla süpürülerek doldurulur.','Çim taşı yağmur suyunun zemine sızmasını sağlar; sürekli park eden araç alanlarında çim yerine çakıl dolgu tercih edilir.'],tg:['otopark','beton parke','çim taşı']}
 );
 
+
+// ===== Çatı tamamlayıcıları =====
+const SL=(k,v0,v1,xa,xb)=>{const c=Math.cos(Math.atan(k)),y=(x,v)=>k*x+v/c;return[[xa,y(xa,v0)],[xb,y(xb,v0)],[xb,y(xb,v1)],[xa,y(xa,v1)]]};
+const mir=g=>g.map(p=>({...p,n:undefined,s:undefined,at:undefined,ref:p.n||p.ref,p:p.p.map(([x,y])=>[-x,y]).reverse()}));
+const pitched=(k,xa,xb,o={})=>{const g=[],L=(n,s,at)=>o.lab===false?{ref:n}:{n,s,at};
+ g.push({m:'kir',cut:1,p:SL(k,0,25,xa+(o.tg||0),xb),...L('Kiremit','Beton veya kil',[xb-150,k*(xb-150)+14])});
+ for(let x=xa+(o.tg||0)+30;x<xb-40;x+=330)g.push({m:'ahs',cut:1,p:SL(k,25,55,x,x+50),...(x===xa+(o.tg||0)+30&&o.lab!==false?{n:'Çıta',s:'30×50, aralığı kiremit boyuna göre',at:[x+25,k*(x+25)+46]}:{ref:'Çıta'})});
+ g.push({m:'ahs',p:SL(k,55,85,xa+(o.cg||0),xb),...L('Karşı çıta','30×50, havalandırma boşluğu oluşturur',[xb-260,k*(xb-260)+81])});
+ g.push({m:'fol',p:SL(k,85,88,xa,xb),...L('Su yalıtım örtüsü','Buhara açık, bindirmeli',[xb-380,k*(xb-380)+100])});
+ g.push({m:'ahs',cut:1,p:SL(k,88,248,xa+(o.rg||0),xb),...L('Mertek','80×160 mm, araları taşyünü dolu',[xb-200,k*(xb-200)+190])});
+ if(!o.noCeil){g.push({m:'fol',p:SL(k,248,251,xa+(o.ig||0),xb),...L('Buhar kesici','Bindirmeler bantlı',[xb-300,k*(xb-300)+290])});
+  g.push({m:'alp',cut:1,p:SL(k,251,264,xa+(o.ig||0),xb),...L('Alçıpan tavan','12,5 mm',[xb-120,k*(xb-120)+300])})}
+ return g};
+const slopeX=(k,X,x,txt)=>X.tx([x,k*x-40],txt);
+D.push(
+ {id:'ct-18',c:'Çatı',t:'Kiremit çatı mahya detayı',s:'1:5',T:264,Tn:'Çatı',sheet:1,bb:[-650,-130,650,560],g:(()=>{const k=.577,g=pitched(k,0,600,{tg:70,cg:30,ig:70});
+  const all=[...g,...mir(g)];
+  all.push({m:'ahs',cut:1,p:Q(-60,285,60,525),n:'Mahya kirişi',s:'Lamine 120×240 mm',at:[0,420]});
+  all.push({m:'ahs',cut:1,p:Q(-20,-20,20,20),n:'Mahya latası',s:'40×40, lata tutucuyla',at:[0,0]});
+  all.push({m:'cel',p:band([[0,20],[0,64]],4),n:'Lata tutucu',s:'Karşı çıtaya vidalı, ayarlı',at:[0,45]});
+  all.push({m:'fol',p:band([[-190,k*190-3],[-20,-24],[20,-24],[190,k*190-3]],3),n:'Mahya havalandırma rulosu',s:'Hava çıkar, yağmur girmez',at:[-120,k*120-10]});
+  const arc=(r,a0,a1,st)=>{const p=[];for(let a=a0;st>0?a<=a1:a>=a1;a+=st)p.push([r*Math.cos(a*Math.PI/180),90+r*Math.sin(a*Math.PI/180)]);return p};
+  all.push({m:'kir',cut:1,p:[...arc(160,-155,-25,10),...arc(138,-25,-155,-10)],n:'Mahya kiremidi',s:'Mahya kenedi ile tutturulur',at:[0,-52]});
+  return all})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-110],[0,560],''));
+   o.push(X.dH([-60,60],550,['120'],14),X.tx([380,170],'30°'),X.tx([-380,170],'30°'));
+   o.push(X.brk([600,346],[600,505]),X.brk([-600,346],[-600,505]),X.tx([-640,550],'1:5','start'));return o.join('')},
+  nt:['Mahyada havalandırma rulosu ile çatı altı havalandırma boşluğundan hava dışarı çıkar; saçakta giriş açıklığı bırakılır.','Mahya kiremitleri lata tutucuya bağlanan mahya latasına kenetle tutturulur, harçla oturtulmaz.','Çizim mertek ekseninden geçer; mertek araları taşyünüyle doludur.'],tg:['mahya','kiremit','havalandırma']},
+ {id:'ct-19',c:'Çatı',t:'Kiremit çatı dere (oluk) detayı',s:'1:5',T:264,Tn:'Çatı',sheet:1,bb:[-650,-430,650,380],g:(()=>{const k=-.577,c=Math.cos(Math.atan(.577));
+  const g=pitched(k,0,600,{tg:120,cg:150,rg:40,ig:40}).map(p=>({...p,p:p.p.map(([x,y])=>[x,y])}));
+  const all=[...g,...mir(g)];
+  all.push({m:'ahs',cut:1,p:[[-150,.577*150+55/c],[0,55/c],[150,.577*150+55/c],[150,.577*150+85/c],[0,85/c],[-150,.577*150+85/c]].map(([x,y])=>[x,-Math.abs(0)+y- (x?0:0)]).map(([x,y])=>[x,y-2*.577*Math.abs(x)]),n:'Dere tahtası',s:'Karşı çıta seviyesinde, sürekli',at:[90,-.577*90+70/c]});
+  all.push({m:'alu',cut:1,p:band([[-270,-.577*270+52/c-8],[-250,-.577*250+52/c],[0,52/c],[250,-.577*250+52/c],[270,-.577*270+52/c-8]],2.5),n:'Dere sacı',s:'Alüminyum veya bakır, kenarları kıvrımlı',at:[180,-.577*180+51/c]});
+  all.push({m:'ahs',cut:1,p:Q(-45,100,45,330),n:'Dere merteği',s:'Mertekler buna oturur, 90×230 mm',at:[0,250]});
+  all.push({m:'pur',p:band([[-125,-.577*125+12],[-108,-.577*108+12]],18),n:'Kiremit kenar dolgusu',s:'Kuş ve süprüntüye karşı köpük',at:[-116,-.577*116+12]});
+  return all})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-400],[0,370],''));
+   o.push(X.dH([-120,120],-300,['240']),X.ln([-120,-.577*120],[-120,-310],.4),X.ln([120,-.577*120],[120,-310],.4),X.tx([0,-330],lng==='en'?'Open valley width':'Açık dere genişliği'));
+   o.push(X.tx([420,-160],'30°'),X.brk([600,-346+88/.866],[600,-346+264/.866]),X.brk([-600,-346+88/.866],[-600,-346+264/.866]),X.tx([-640,370],'1:5','start'));return o.join('')},
+  nt:['Dere sacı dere tahtasına kenarlardan klipslerle tutturulur; ortadan çivilenmez.','Kiremitler dere ekseninden eşit mesafede, düz bir çizgide kesilir; açık dere genişliği yağış miktarına göre seçilir.','Dere sacı bindirmeleri en az 150 mm yapılır ve eğim yönünde üstteki parça alttakinin üstüne gelir.'],tg:['dere','oluk','kiremit']},
+ {id:'ct-20',c:'Çatı',t:'Baca dibi önlük ve karşı sac detayı',s:'1:5',T:264,Tn:'Çatı',io:['Çatı tarafı','Baca'],sheet:1,bb:[-720,-1060,470,720],g:(()=>{const k=-.577,g=pitched(k,-650,-60,{noCeil:false});
+  const fl=g.map(p=>p);fl.push({m:'tas',cut:1,p:[[-60,.577*60+88/.866],[0,88/.866],[0,264/.866],[-60,.577*60+264/.866]],n:'Yanmaz dolgu',s:'Baca ile ahşap arası en az 50 mm, taşyünü',at:[-30,200]});
+  fl.push({m:'tug',cut:1,p:Q(0,-1000,400,420),n:'Baca',s:'Dolu tuğla, iki taraflı sıvalı',at:[60,-700]},{m:'hav',p:Q(110,-1000,290,420),n:'Baca kanalı',s:'Astarlı, 180 mm',at:[200,-700]});
+  for(let y=-930;y<400;y+=75)fl.push({m:'har',p:Q(0,y,110,y+10),...(y===-330?{n:'Harç derzi',at:[55,y+5]}:{ref:'Harç derzi'})});
+  fl.push({m:'alu',cut:1,p:band([[-260,.577*260-3],[-4,-3],[-4,-230]],3),n:'Baca önlük sacı',s:'Kiremit üstüne serilir, bacaya 150 mm+ döner',at:[-150,.577*150-4]});
+  fl.push({m:'alu',cut:1,p:band([[28,-330],[-8,-330],[-8,-190]],3),n:'Karşı sac (kep)',s:'Derze 25 mm sokulur, önlüğü örter',at:[-8,-260]});
+  fl.push({m:'kop',p:Q(0,-336,28,-324),n:'Mastik',s:'Derz içinde',at:[14,-330]});
+  return fl})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-230,0],-110,['≥ 150']),X.ln([-4,-230],[-120,-230],.4),X.ln([-20,0],[-120,0],.0));
+   o.push(X.dV([-330,-190],60,['140'],14),X.ln([28,-330],[70,-330],.0));
+   o.push(X.tx([-420,140],'30°'),X.brk([-650,375+88/.866],[-650,375+264/.866]),X.brk([0,-1000],[400,-1000]),X.brk([0,420],[400,420]),X.tx([-710,460],'1:5','start'));return o.join('')},
+  nt:['Önlük sacı kiremidin üstüne serilir ve bacaya en az 150 mm döner; karşı sac (kep) bu dönüşü üstten örter.','Karşı sac derze yaklaşık 25 mm sokulur, kama ile sıkıştırılıp mastikle kapatılır; önlüğe çivilenmez.','Baca ile ahşap elemanlar arasında yanmaz malzemeyle doldurulmuş en az 50 mm boşluk bırakılır.'],tg:['baca','önlük sacı','kep']},
+ {id:'ct-21',c:'Çatı',t:'Çatı penceresi, yaka kiti ve iç kaplama',s:'1:5',T:264,Tn:'Çatı',sheet:1,bb:[-820,-620,820,640],g:(()=>{const g=[],SG=(v0,v1,a,b)=>Q(a,v0,b,v1);
+  const side=(a,b,lab)=>{const L=(n,s,at)=>lab?{n,s,at}:{ref:n};
+   g.push({m:'kir',cut:1,p:SG(0,25,a,b),...L('Kiremit','Beton veya kil',[(a+b)/2,12])});
+   g.push({m:'ahs',p:SG(55,85,a,b),...L('Karşı çıta','30×50, havalandırma boşluğu oluşturur',[(a+b)/2,70])});
+   g.push({m:'fol',p:SG(85,88,a,b),...L('Su yalıtım örtüsü','Buhara açık, pencere çevresinde yakayla birleşir',[(a+b)/2,86])});
+   g.push({m:'ahs',cut:1,p:SG(88,248,a,b),...L('Mertek','80×160 mm',[(a+b)/2,170])});
+   g.push({m:'fol',p:SG(248,251,a,b),...L('Buhar kesici','Pencere yakasına bantlanır',[(a+b)/2,249])});
+   g.push({m:'alp',cut:1,p:SG(251,264,a,b),...L('Alçıpan tavan','12,5 mm',[(a+b)/2,257])})};
+  side(-750,-330,true);side(330,750,false);
+  for(const x of[-700,-500,420,620])g.push({m:'ahs',cut:1,p:SG(25,55,x,x+50),...(x===-700?{n:'Çıta',s:'30×50',at:[x+25,40]}:{ref:'Çıta'})});
+  g.push({m:'ahs',cut:1,p:SG(-70,160,-330,-260),n:'Pencere kasası',s:'Ahşap, ısı yalıtımlı',at:[-295,40]},{m:'ahs',cut:1,p:SG(-70,160,260,330),ref:'Pencere kasası'});
+  g.push({m:'ahs',cut:1,p:SG(-95,-40,-275,-200),n:'Kanat',s:'Ahşap, iki sıra conta',at:[-240,-60]},{m:'ahs',cut:1,p:SG(-95,-40,200,275),ref:'Kanat'});
+  g.push({m:'cam',cut:1,p:SG(-82,-76,-210,210),n:'Isıcam',s:'Üç katlı, Low-E',at:[0,-79]},{m:'cam',cut:1,p:SG(-66,-60,-210,210),ref:'Isıcam'},{m:'cam',cut:1,p:SG(-50,-44,-210,210),ref:'Isıcam'});
+  g.push({m:'alu',cut:1,p:band([[-340,-100],[-260,-100],[-180,-100]].concat([]),3),n:'Kanat kaplama profili',s:'Alüminyum, dışta',at:[-260,-100]},{m:'alu',cut:1,p:band([[180,-100],[340,-100]],3),ref:'Kanat kaplama profili'});
+  g.push({m:'alu',cut:1,p:band([[333,-72],[333,-4],[540,-4]],3),n:'Üst yaka sacı',s:'Kiremit altına girer',at:[450,-4]});
+  g.push({m:'alu',cut:1,p:band([[-333,-72],[-333,-4],[-560,-4]],3),n:'Alt önlük',s:'Pliseli, kiremit üstüne serilir',at:[-450,-4]});
+  g.push({m:'tas',cut:1,p:SG(88,248,-345,-330),n:'Yalıtım yakası',s:'Kasa çevresi, ısı köprüsünü keser',at:[-338,170]},{m:'tas',cut:1,p:SG(88,248,330,345),ref:'Yalıtım yakası'});
+  g.push({m:'alp',cut:1,p:[[-330,160],[-318,160],[-318,264],[-330,264]],n:'İç kaplama (söve)',s:'Altta düşey, üstte yatay açılı',at:[-324,210]},{m:'alp',cut:1,p:[[318,160],[330,160],[330,264],[318,264]],ref:'İç kaplama (söve)'});
+  return rot(g,-35)})(),
+  ex:TT=>{const c=Math.cos(-35*Math.PI/180),n=Math.sin(-35*Math.PI/180),R=([u,v])=>[u*c-v*n,u*n+v*c],XR=SX(q=>TT(R(q))),o=[];
+   o.push(XR.dH([-330,330],-170,['660']),XR.dV([0,264],800,['264'],14),XR.tx([0,-265],lng==='en'?'Frame size to the window type':'Kasa ölçüsü pencere tipine göre'));
+   o.push(XR.brk([-750,0],[-750,264]),XR.brk([750,0],[750,264]),SX(TT).tx([-810,630],'1:5','start'),SX(TT).tx([-400,-300],'35°'));return o.join('')},
+  nt:['Pencere üreticinin yaka (flaşing) kitiyle takılır; üst yaka kiremit altına girer, alt önlük kiremit üstüne serilir.','Kasa çevresine yalıtım yakası konur, buhar kesici ve su yalıtım örtüsü pencere yakalarına bantlanır.','İç kaplamada alt söve düşey, üst söve yatay yapılarak ışık ve hava dolaşımı artırılır.'],tg:['çatı penceresi','yaka kiti','kiremit']},
+ {id:'ct-22',c:'Çatı',t:'Teras çatıda ışıklık kaidesi',s:'1:5',T:280,Tn:'Çatı',io:['Çatı tarafı','Işıklık'],sheet:1,bb:[-760,-720,560,330],g:(()=>{const g=[];
+  g.push({m:'bet',cut:1,p:Q(-700,0,0,200),n:'Betonarme döşeme',s:'200 mm',at:[-550,100]});
+  RB2(g,-690,-10,25,175,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',140);
+  g.push({m:'bet',cut:1,p:Q(0,-420,150,200),n:'Betonarme kaide',s:'150 mm, döşemeyle birlikte',at:[75,0]});
+  g.push({m:'blt',p:band([[40,-400],[40,170],[-300,170]],6),n:'Kaide donatısı',s:'Ø10/20, döşemeye filizli, örnek',at:[40,-200]},{m:'blt',p:band([[110,-400],[110,170]],6),ref:'Kaide donatısı'});
+  g.push({m:'fol',p:Q(-700,-4,-80,0),n:'Buhar kesici',s:'Kaide dibinde yukarı döner',at:[-500,-2]},{m:'fol',r:1,p:Q(-84,-160,-80,0),ref:'Buhar kesici'});
+  g.push({m:'pur',cut:1,p:Q(-700,-124,-80,-4),n:'PIR ısı yalıtımı',s:'120 mm, eğim levhalı',at:[-500,-64]});
+  g.push({m:'pur',cut:1,r:1,p:Q(-80,-460,0,-4),n:'Kaide yalıtımı',s:'PIR 80 mm',at:[-40,-300]});
+  g.push({m:'mem',p:band([[-700,-127],[-90,-127],[-90,-470],[160,-470]],4),n:'Membran, alt kat',s:'Bitümlü, tam yapışık',at:[-400,-127]});
+  g.push({m:'mem',p:band([[-700,-131],[-94,-131],[-94,-474],[160,-474]],4),n:'Membran, üst kat',s:'Kaide üstüne kadar, en az 150 mm',at:[-94,-300]});
+  g.push({m:'alu',cut:1,p:[[-110,-500],[200,-500],[200,-476],[-96,-476],[-96,-440],[-110,-440]],n:'Işıklık çerçevesi',s:'Isı yalıtımlı alüminyum, kaideye vidalı',at:[50,-488]});
+  g.push({m:'blt',r:1,p:Q(58,-500,64,-380),n:'Montaj vidası',s:'Kaideye, contalı',at:[61,-420]});
+  g.push({m:'cam',cut:1,p:[[-90,-560],[480,-520],[480,-512],[-90,-552]],n:'Isıcam (eğimli)',s:'Lamine iç cam, en az %5 eğim',at:[300,-530]},{m:'cam',cut:1,p:[[-90,-536],[480,-496],[480,-488],[-90,-528]],ref:'Isıcam (eğimli)'});
+  g.push({m:'alu',p:[[-110,-570],[-80,-570],[-80,-520],[-110,-520]],n:'Kapak profili',at:[-95,-545]});
+  g.push({m:'siv',r:1,p:Q(150,-420,162,200),n:'İç yüz sıvası',at:[156,0]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-474,-131],-200,['≥ 150']),X.ln([-94,-474],[-210,-474],.4),X.ln([-700,-131],[-210,-131],.0));
+   o.push(X.dV([-131,0,200],-730,['131','200']),X.ln([-700,-131],[-740,-131],.4),X.ln([-700,200],[-740,200],.4));
+   o.push(X.tx([200,-600],lng==='en'?'≥ 5% fall':'≥ %5 eğim'));
+   o.push(X.brk([-700,-140],[-700,210]),X.brk([480,-570],[480,-480]),X.tx([-750,320],'1:5','start'));return o.join('')},
+  nt:['Membran kaide üstüne kadar, çatı kaplamasından en az 150 mm yukarı çıkarılır ve çerçeve altında sonlanır.','Kaide dış yüzü yalıtılarak ısı köprüsü kesilir; buhar kesici kaide dibinde yukarı döndürülür.','Işıklık camı yoğuşma suyunun akması için en az %5 eğimli olur; düşmeye karşı lamine iç cam kullanılır.'],tg:['ışıklık','teras çatı','kaide']}
+);
+
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
