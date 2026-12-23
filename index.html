@@ -2260,6 +2260,109 @@ D.push(
   nt:['Basamaklar limon içine açılan yuvalara kamalı ve tutkallı oturtulur; rıhtlar basamağa lambalanır.','Limon ayağı çelik köşebentle döşemeye, üst ucu askıyla sahanlık kirişine bağlanır.','Ahşap merdivende basamak burnu kaydırmaz yapılır; rıhtsız merdivende basamak arası boşluk 12 cm’yi geçmez.'],tg:['ahşap merdiven','limon','geçme']}
 );
 
+
+// ===== Peyzaj ek detaylar =====
+D.push(
+ {id:'pz-05',c:'Peyzaj',t:'Sert zeminde ağaç dikim çukuru, ağaç ızgaralı',s:'1:20',T:1200,Tn:'Çukur derinliği',sheet:1,bb:[-1250,-420,1300,1330],g:(()=>{const g=[];
+  sym2(g,[{m:'mer',cut:1,p:Q(650,-80,1150,0),n:'Taş kaplama',s:'80 mm',at:[900,-40]},{m:'sap',p:Q(650,0,1150,40),n:'Kum yatağı',s:'30–40 mm',at:[900,20]},
+   {m:'cak',p:Q(650,40,1150,300),n:'Kaplama temeli (kırmataş)',s:'250 mm',at:[900,170]},
+   {m:'grb',cut:1,p:Q(600,-80,650,350),n:'Çerçeve bordürü',s:'Izgarayı taşır, beton',at:[625,150]},
+   {m:'izg',p:Q(40,-90,600,-80),n:'Ağaç ızgarası',s:'Dökme demir, yürünebilir, genişletilebilir göbek',at:[300,-85]},
+   {m:'cak',p:Q(80,-80,600,-20),n:'Çakıl örtü',s:'Izgara altında, toprağı nemli tutar',at:[350,-50]},
+   {m:'pvc',r:1,p:Q(650,300,660,1200),n:'Kök yönlendirici levha',s:'Kökleri derine yönlendirir, altyapıyı korur',at:[655,800]},
+   {m:'top',p:Q(0,-20,600,1200),n:'Ağaç toprağı (yapısal toprak)',s:'Sıkışmaya dayanıklı, kök gelişimine uygun, en az 10 m³',at:[350,600]},
+   {m:'top',p:Q(660,300,1150,1250),n:'Doğal zemin',at:[900,800]},
+   {m:'cak',p:Q(0,1200,650,1260),n:'Drenaj tabakası',s:'Çakıl, filtre keçeli',at:[350,1230]},
+   {m:'pvc',p:CC(500,1170,40,16),n:'Havalandırma ve sulama borusu',s:'Ø80 delikli, ağaç çevresinde halka',at:[500,1170]}]);
+  g.push({m:'ahs',r:1,p:Q(-25,-400,25,-90),n:'Ağaç gövdesi',s:'Gövde çevresinde en az 50 mm boşluk',at:[0,-250]});
+  g.push({m:'top',p:[[-280,-20],[280,-20],[230,300],[-230,300]],n:'Kök topu',s:'Kök boğazı bitmiş kotta',at:[0,150]});
+  g.push({m:'ahs',r:1,p:Q(-330,-350,-310,700),n:'Ankraj kazığı',s:'Üç adet, gövdeye kayışla',at:[-320,500]},{m:'ahs',r:1,p:Q(310,-350,330,700),ref:'Ankraj kazığı'});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-410],[0,1320],''));
+   o.push(X.dV([-80,1200],1230,['1280'],14),X.ln([1150,1200],[1240,1200],.0));
+   o.push(X.dH([-600,600],1310,['1200 (en az)'],14),X.kot(-1050,-80,'±0,00'));
+   o.push(X.brk([-1150,-90],[-1150,320]),X.brk([1150,-90],[1150,320]),X.tx([-1240,1320],'1:20','start'));return o.join('')},
+  nt:['Ağaç toprağı hacmi ağacın yetişkin boyuna göre belirlenir; sert zeminde yapısal toprak veya taşıyıcı hücre sistemi kullanılır.','Kök boğazı bitmiş kotta kalır, gömülmez; ızgara gövde büyüdükçe genişletilebilir olmalıdır.','Kök yönlendirici levha kaplama ve altyapıyı kök hasarından korur; ilk yıllarda ağaç kazık ve kayışla sabitlenir.'],tg:['ağaç çukuru','ağaç ızgarası','yapısal toprak']},
+ {id:'pz-06',c:'Peyzaj',t:'Yağmur bahçesi (biyotutma alanı)',s:'1:20',T:1000,Tn:'Derinlik',sheet:1,bb:[-1600,-420,1600,1170],g:(()=>{const g=[];
+    sym2(g,[{m:'top',p:[[0,0],[500,0],[1100,-210],[1500,-210],[1500,-150],[1100,-150],[500,60],[0,60]],n:'Malç tabakası',s:'Odun yongası 50–75 mm',at:[300,30]},
+   {m:'top',p:[[0,60],[500,60],[1100,-150],[1500,-150],[1500,600],[0,600]],n:'Biyotutma toprağı',s:'Kum ağırlıklı, sızdırma hızı yüksek, 600 mm',at:[700,300]},
+   {m:'fol',p:[[0,600],[1500,600],[1500,606],[0,606]],n:'Ayırıcı keçe',s:'Yalnız kenarlarda; tabanda kullanılmaz',at:[1200,603]},
+   {m:'sap',p:Q(0,606,1500,700),n:'Kum filtre tabakası',s:'100 mm',at:[700,653]},
+   {m:'cak',p:Q(0,700,1500,1000),n:'Çakıl depolama tabakası',s:'300 mm, yıkanmış',at:[700,850]},
+   {m:'top',p:Q(0,1000,1500,1120),n:'Doğal zemin',s:'Sızdırma testi yapılır',at:[700,1060]}]);
+  g.push({m:'pvc',p:CC(0,900,50,16),n:'Delikli drenaj borusu',s:'Ø100, taşkın ve yavaş boşaltım için',at:[0,900]},{m:'hav',p:CC(0,900,42,16)});
+  g.push({m:'pvc',cut:1,r:1,p:Q(-55,-150,55,850),n:'Taşkın bacası',s:'Ø110, ızgaralı ağız, göllenme sınırında',at:[0,-50]},{m:'hav',p:Q(-45,-140,45,850)});
+  g.push({m:'izg',p:Q(-70,-170,70,-150),n:'Baca ızgarası',at:[0,-160]});
+  for(const x of[-900,-450,350,800])g.push({m:'ahs',vw:1,p:[[x-30,0+(Math.abs(x)>500?-(Math.abs(x)-500)*.35:0)],[x,-260+(Math.abs(x)>500?-(Math.abs(x)-500)*.35:0)],[x+30,0+(Math.abs(x)>500?-(Math.abs(x)-500)*.35:0)]],...(x===-900?{n:'Bitki',s:'Hem ıslağa hem kuraklığa dayanıklı türler',at:[x,-120-(400*.35)]}:{ref:'Bitki'})});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-210,-150],-1450,['≤ 150']),X.tx([-1380,-300],lng==='en'?'Ponding depth':'Göllenme derinliği','start'));
+   o.push(X.dV([0,600,700,1000],1560,['600','100','300'],14),X.ln([1500,0],[1570,0],.4),X.ln([1500,1000],[1570,1000],.4));
+   o.push(X.tx([-700,-390],lng==='en'?'Inflow from roof or paving →':'Çatı veya kaplamadan gelen su →'));
+   o.push(X.brk([-1500,-220],[-1500,1130]),X.brk([1500,-220],[1500,1130]),X.tx([-1590,1160],'1:20','start'));return o.join('')},
+  nt:['Göllenme derinliği yaklaşık 150 mm ile sınırlandırılır; su 24–48 saat içinde zemine sızmalı veya borudan boşalmalıdır.','Alan, zemin sızdırma testine ve bağlı çatı ya da kaplama yüzeyine göre boyutlandırılır; bina temeline en az 3 m uzak tutulur.','Taşkın bacası aşırı yağışta fazla suyu yağmur suyu hattına verir.'],tg:['yağmur bahçesi','biyotutma','yağmur suyu']},
+ {id:'pz-07',c:'Peyzaj',t:'Lineer drenaj kanalı, araç yükü sınıflı',s:'1:5',T:300,Tn:'Kanal',sheet:1,bb:[-700,-220,700,560],g:(()=>{const g=[];
+  sym2(g,[{m:'mer',cut:1,p:[[110,-80],[650,-90],[650,-10],[110,0]],n:'Beton parke',s:'80 mm, kanala %1–2 eğimli',at:[400,-45]},
+   {m:'sap',p:[[110,0],[650,-10],[650,30],[110,40]],n:'Kum yatağı',s:'30–40 mm',at:[400,20]},
+   {m:'cak',p:[[160,40],[650,30],[650,300],[160,300]],n:'Temel tabakası (kırmataş)',s:'250 mm',at:[450,170]},
+   {m:'grb',cut:1,p:[[70,-80],[110,-80],[110,40],[160,40],[160,300],[70,300]],n:'Kanal yatak betonu',s:'C25, iki yanda en az 100 mm, yük sınıfına göre',at:[120,200]},
+   {m:'pvc',cut:1,p:[[50,-80],[70,-80],[70,200],[0,230],[0,210],[50,186]],n:'Kanal gövdesi',s:'Polimer beton',at:[60,100]},
+   {m:'izg',p:Q(0,-80,50,-70),n:'Kanal ızgarası',s:'Dökme demir, C250 (örnek), kilitli',at:[25,-75]},
+   {m:'alu',cut:1,p:Q(46,-84,54,-60),n:'Kenar profili',s:'Galvaniz, ızgarayı oturtur',at:[50,-72]}]);
+  g.push({m:'top',p:Q(-650,300,650,500),n:'Sıkıştırılmış zemin',at:[-400,400]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-200],[0,520],''));
+   o.push(X.dH([-50,50],-160,['100']),X.ln([-50,-80],[-50,-170],.4),X.ln([50,-80],[50,-170],.4));
+   o.push(X.dV([-80,230],380,['310'],14),X.dH([-160,-70],350,['90'],14),X.tx([400,-140],'← %1–2'),X.tx([-400,-140],'%1–2 →'));
+   o.push(X.brk([-650,-100],[-650,510]),X.brk([650,-100],[650,510]),X.tx([-690,550],'1:5','start'));return o.join('')},
+  nt:['Kanal ve ızgara yük sınıfı (EN 1433: A15–F900) kullanım alanına göre seçilir; otoparkta genellikle C250 veya üstü.','Kanal yatak betonuna oturtulur ve iki yandan betonla sarılır; kaplama ızgaranın 3–5 mm üstünde biter.','Kanal boyunca en az %0,5 eğim veya eğimli kanal elemanları kullanılır; temizleme kutusu ile rögara bağlanır.'],tg:['drenaj kanalı','ızgara','EN 1433']},
+ {id:'pz-08',c:'Peyzaj',t:'Bahçe basamağı, beton blok',s:'1:10',T:150,Tn:'Rıht',sheet:1,bb:[-460,-620,1250,350],g:(()=>{const g=[];
+  g.push({m:'top',p:[[-400,0],[-30,0],[-30,120],[320,120],[320,-30],[670,-30],[670,-180],[1020,-180],[1020,-330],[1200,-330],[1200,320],[-400,320]],n:'Doğal zemin',at:[600,200]});
+  for(let k=1;k<=3;k++){const x=350*(k-1),y=-150*k;g.push({m:'cak',p:Q(x-30,y+270,x+350,y+330),...(k===1?{n:'Sıkıştırılmış çakıl',s:'Temel altında 100–150 mm',at:[x+250,y+300]}:{ref:'Sıkıştırılmış çakıl'})})}
+  for(let k=1;k<=3;k++){const x=350*(k-1),y=-150*k;
+   g.push({m:'mer',cut:1,p:Q(x-30,y,x+350,y+150),...(k===1?{n:'Prekast beton basamak bloğu',s:'350×150, öne %1–2 eğimli, kaydırmaz',at:[x+180,y+75]}:{ref:'Prekast beton basamak bloğu'})});
+   g.push({m:'har',p:Q(x-30,y+150,x+350,y+170),...(k===1?{n:'Harç yatağı',s:'20 mm',at:[x+250,y+160]}:{ref:'Harç yatağı'})});
+   g.push({m:'grb',cut:1,p:Q(x-30,y+170,x+350,y+270),...(k===1?{n:'Basamak temeli',s:'Grobeton, kademeli',at:[x+250,y+220]}:{ref:'Basamak temeli'})})}
+  g.push({m:'top',p:Q(-400,-30,-30,0),n:'Çim / bitkisel toprak',at:[-250,-15]},{m:'top',p:Q(1020,-480,1200,-450),ref:'Çim / bitkisel toprak'});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(SD(X,{lv:[0,-150,-300,-450],nx:[-30,320,670],cx:-380,gy:-560,R:150,B:350,kx0:-280,k0:'±0,00',kx1:1150,k1:'+0,45'}));
+   o.push(X.brk([-400,-40],[-400,330]),X.brk([1200,-490],[1200,330]),X.tx([-450,340],'1:10','start'));return o.join('')},
+  nt:['Dış basamaklarda rıht yüksekliği 150 mm civarında, basamak derinliği 300–400 mm tutulur (2R + B ≈ 620–650).','Basamaklar öne %1–2 eğimli yapılarak su birikmesi önlenir; yüzey kaydırmaz olur.','Temel don seviyesine kadar sıkıştırılmış çakıl üzerine oturur; üç basamaktan fazlasında korkuluk düşünülür.'],tg:['bahçe basamağı','beton blok','dış merdiven']},
+ {id:'pz-09',c:'Peyzaj',t:'Pergola ve çit dikmesi temeli',s:'1:10',T:600,Tn:'Temel',sheet:1,bb:[-460,-1000,460,700],g:(()=>{const g=[];
+  g.push({m:'ahs',cut:1,r:1,p:Q(-60,-950,60,-110),n:'Ahşap dikme',s:'120×120 lamine, emprenyeli',at:[-30,-700]});
+  g.push({m:'kop',p:Q(-60,-112,60,-108),n:'Uç koruması',s:'Dikme alt yüzü boyalı',at:[0,-110]});
+  g.push({m:'cel',cut:1,r:1,p:Q(-5,-400,5,-20),n:'Gizli levha',s:'10 mm, dikme yarığında',at:[0,-380]});
+  for(const[y,i]of[[-200,0],[-300,1]])g.push({m:'blt',p:Q(-60,y-4,60,y+4),...(i?{ref:'Bulon'}:{n:'Bulon',s:'M12, paslanmaz',at:[40,y]})});
+  g.push({m:'cel',cut:1,r:1,p:Q(-20,-108,20,-20),n:'Ara parça (dikme ayağı)',s:'Dikmeyi zeminden en az 100 mm yukarıda tutar',at:[0,-60]});
+  g.push({m:'cel',cut:1,p:Q(-90,-20,90,-6),n:'Taban plakası',s:'Sıcak daldırma galvaniz',at:[-60,-13]});
+  g.push({m:'blt',r:1,p:Q(-71,-20,-63,200),n:'Ankraj bulonu',s:'M12, temele gömülü',at:[-67,120]},{m:'blt',r:1,p:Q(63,-20,71,200),ref:'Ankraj bulonu'});
+  g.push({m:'blt',p:Q(-80,-30,-54,-20),n:'Somun ve rondela',at:[-67,-25]},{m:'blt',p:Q(54,-30,80,-20),ref:'Somun ve rondela'});
+  g.push({m:'bet',cut:1,p:[[-200,0],[200,0],[200,600],[-200,600]],n:'Tekil beton temel',s:'400×400×600, don seviyesinin altına',at:[-120,400]});
+  g.push({m:'bet',cut:1,p:[[-200,-6],[200,-6],[200,0],[-200,0]],ref:'Tekil beton temel'});
+  g.push({m:'top',p:Q(-420,-40,-200,640),n:'Doğal zemin',at:[-320,300]},{m:'top',p:Q(200,-40,420,640),ref:'Doğal zemin'},{m:'cak',p:Q(-200,600,200,650),n:'Sıkıştırılmış çakıl',s:'50 mm',at:[0,625]});
+  g.push({m:'blt',p:band([[-150,550],[150,550]],6),n:'Temel donatısı',s:'Ø10, örnek',at:[100,550]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-980],[0,690],''));
+   o.push(X.dV([-108,-6],-260,['≥ 100']),X.ln([-60,-108],[-270,-108],.4),X.ln([-200,-6],[-270,-6],.4));
+   o.push(X.dV([0,600],290,['600'],14),X.dH([-200,200],680,['400'],14),X.kot(-380,-40,'±0,00'));
+   o.push(X.brk([-60,-950],[60,-950]),X.brk([-420,-50],[-420,650]),X.brk([420,-50],[420,650]),X.tx([-450,690],'1:10','start'));return o.join('')},
+  nt:['Ahşap dikme toprağa ve betona gömülmez; galvaniz ayak ile zeminden en az 100 mm yukarıda tutulur.','Temel derinliği don seviyesine ve rüzgâr yüküne göre belirlenir; çizimdeki 600 mm örnektir.','Dikmenin alt ucu emprenye ve boyayla kapatılır; ayak suyu tutmayacak şekilde açık profilli seçilir.'],tg:['pergola','çit dikmesi','tekil temel']},
+ {id:'pz-10',c:'Peyzaj',t:'Doğal taş yürüyüş yolu, harçlı',s:'1:5',T:260,Tn:'Kaplama',io:['Çim','Yol'],sheet:1,bb:[-760,-180,760,380],g:(()=>{const g=[];
+  for(const[x0,x1,i]of[[-500,-202,0],[-198,98,1],[102,500,2]])g.push({m:'mer',cut:1,p:[[x0,-40],[x1,-40],[x1,0],[x0,0]],...(i?{ref:'Doğal taş plak'}:{n:'Doğal taş plak',s:'40 mm, düzensiz veya kesme, yüzeyi pürüzlü',at:[x0+150,-20]})});
+  for(const x of[-200,100])g.push({m:'har',p:Q(x-2,-40,x+2,0),...(x===-200?{n:'Derz harcı',s:'Trass katkılı, esnek',at:[x,-20]}:{ref:'Derz harcı'})});
+  g.push({m:'har',p:Q(-500,0,500,30),n:'Harç yatağı',s:'30 mm, drenajlı harç',at:[300,15]});
+  g.push({m:'grb',cut:1,p:Q(-560,30,560,130),n:'Beton taban',s:'100 mm, derz kesilmiş',at:[300,80]});
+  g.push({m:'cak',p:Q(-560,130,560,280),n:'Temel tabakası (kırmataş)',s:'150 mm',at:[300,205]});
+  g.push({m:'grb',cut:1,p:Q(-560,-40,-500,130),n:'Kenar bordürü',s:'Gizli, beton veya çelik lama',at:[-530,40]},{m:'grb',cut:1,p:Q(500,-40,560,130),ref:'Kenar bordürü'});
+  g.push({m:'top',p:Q(-720,-40,-560,330),n:'Çim / bitkisel toprak',at:[-640,100]},{m:'top',p:Q(560,-40,720,330),ref:'Çim / bitkisel toprak'},{m:'top',p:Q(-560,280,560,330),n:'Sıkıştırılmış zemin',at:[0,305]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-40,0,30,130,280],-740,['40','30','100','150']),X.ln([-720,-40],[-750,-40],.4),X.ln([-720,280],[-750,280],.4));
+   o.push(X.dH([-560,560],-110,['1120']),X.ln([-560,-40],[-560,-120],.4),X.ln([560,-40],[560,-120],.4),X.tx([0,-150],lng==='en'?'Cross fall 1.5–2%':'Enine eğim %1,5–2'));
+   o.push(X.brk([-720,-50],[-720,340]),X.brk([720,-50],[720,340]),X.tx([-750,370],'1:5','start'));return o.join('')},
+  nt:['Harçlı taş kaplamada taban betonunda ve kaplamada 3–4 m arayla hareket derzi bırakılır.','Don bölgelerinde drenajlı harç ve trass katkılı derz harcı kullanılır; taş don dayanımlı seçilir.','Yol enine %1,5–2 eğimle çim alana doğru suyu atar; kenar bordürü taşların kaymasını önler.'],tg:['doğal taş','yürüyüş yolu','harçlı kaplama']}
+);
+
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
