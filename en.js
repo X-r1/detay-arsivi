@@ -1315,5 +1315,15 @@ window.EN={
 "Elastik mastik": "Elastic sealant",
 "EPDM, iç ve dış": "EPDM, inner and outer",
 "Yalnız bir tarafta, diğer taraf kayar": "One side only, the other side slides",
-"İç yüzde, fitil üstünde": "On the inner face, over the backer rod"
+"İç yüzde, fitil üstünde": "On the inner face, over the backer rod",
+"Donatı örnek gösterimdir; çap ve aralık statik projeye göre belirlenir.": "Reinforcement is indicative; bar sizes and spacing follow the structural design.",
+"Derz çizgileri blok yüksekliğine göre gösterilmiştir.": "Bed joints are drawn at the block height.",
+"Mantolama dübeli: tablalı, taşıyıcıya en az 25–50 mm, yaklaşık 6 adet/m².": "ETICS anchors: plate type, 25–50 mm into the substrate, about 6 per m².",
+"Sıva filesi sıvanın dış üçte birinde; bindirmeler en az 10 cm.": "Render mesh in the outer third of the render; laps at least 10 cm.",
+"Membran ve folyo bindirmeleri en az 10 cm, ek yerleri şaşırtmalı.": "Membrane and foil laps at least 10 cm, with staggered joints.",
+"Mertek/kiriş kesiti gösterilmiştir; aralık 60–80 cm.": "Rafter/joist cut shown; spacing 60–80 cm.",
+"Askı çubukları en fazla 100–120 cm aralıklı.": "Hangers at most 100–120 cm apart.",
+"Çıta aralığı kaplama (kiremit) boyuna göre ayarlanır.": "Batten spacing set to the tile gauge.",
+"Dikey çıta kaplamayı taşır ve havalandırma boşluğunu oluşturur.": "Vertical battens carry the cladding and form the ventilation gap.",
+"Alt konstrüksiyon: dübelli konsol ve düşey profil; konsol altında yalıtım pabucu.": "Subframe: brackets plugged to the wall and vertical carrier rails; thermal pads under the brackets."
 };
