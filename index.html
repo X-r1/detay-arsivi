@@ -2184,6 +2184,68 @@ D.push(
   nt:['Isıtmalı şapta derz; kapı altlarında, ısıtma devresi sınırlarında ve yaklaşık 40 m² ya da 8 m kenar uzunluğunda bir bırakılır.','Derzi geçen borular koruma borusuna alınır; kaplamadaki hareket derzi şap derziyle aynı yerde olur.','Şap ilk ısıtmadan önce üretici protokolüne göre kademeli ısıtılarak kurutulur.'],tg:['yerden ısıtma','dilatasyon','şap']}
 );
 
+
+// ===== Ahşap tamamlayıcıları =====
+D.push(
+ {id:'ah-09',c:'Ahşap',t:'Ahşap karkas duvarın temel birleşimi',s:'1:5',T:272,Tn:'Duvar',io:1,sheet:1,bb:[-650,-1070,570,850],g:(()=>{const g=[];
+  g.push({m:'bet',cut:1,p:[[-600,0],[160,0],[160,800],[-100,800],[-100,250],[-600,250]],n:'Betonarme döşeme ve temel',s:'Temel don seviyesinin altında',at:[-400,125]});
+  RB2(g,-590,140,25,225,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',140);
+  g.push({m:'xps',cut:1,p:Q(-600,-100,-20,0),n:'XPS döşeme yalıtımı',s:'100 mm',at:[-400,-50]},{m:'fol',p:Q(-600,-103,-20,-100),n:'PE folyo',at:[-450,-101.5]});
+  g.push({m:'sap',p:Q(-600,-160,-20,-103),n:'Şap',s:'60 mm',at:[-400,-130]},{m:'ahs',p:Q(-600,-175,-20,-160),n:'Parke',at:[-400,-167]});
+  g.push({m:'mem',p:Q(0,-3,160,0),n:'Nem kesici şerit',s:'Taban kirişi altında',at:[120,-1.5]});
+  g.push({m:'ahs',cut:1,p:Q(0,-63,160,-3),n:'Taban kirişi',s:'60×160, emprenyeli',at:[40,-33]});
+  g.push({m:'blt',r:1,p:Q(76,-63,84,160),n:'Ankraj bulonu',s:'M12, en fazla 1 m arayla',at:[80,100]},{m:'blt',p:Q(64,-71,96,-63),n:'Somun ve rondela',at:[80,-67]});
+  g.push({m:'ahs',r:1,p:Q(0,-1020,160,-63),n:'Dikme',s:'60×160, 625 mm arayla (kesit dikmeden)',at:[80,-700]});
+  g.push({m:'ahs',cut:1,r:1,p:Q(-15,-1020,0,-63),n:'OSB levha (iç)',s:'15 mm, hava sızdırmaz katman',at:[-7,-700]});
+  g.push({m:'alp',cut:1,r:1,p:Q(-28,-1020,-15,-175),n:'Alçıpan',s:'12,5 mm',at:[-21,-600]});
+  g.push({m:'mem',p:band([[-17,-90],[-17,-2],[-140,-2]],2),n:'Hava sızdırmazlık bandı',s:'OSB ile döşeme arası',at:[-17,-60]});
+  g.push({m:'tas',cut:1,r:1,p:Q(160,-1020,220,0),n:'Ahşap lifli yalıtım levhası',s:'60 mm, buhara açık',at:[190,-700]});
+  g.push({m:'xps',cut:1,r:1,p:Q(160,0,220,600),n:'Perimetre XPS',s:'Subasman ve toprak altı',at:[190,450]});
+  g.push({m:'siv',r:1,p:Q(220,0,227,600),n:'Subasman sıvası',s:'Darbeye ve suya dayanıklı',at:[224,150]});
+  g.push({m:'ahs',cut:1,r:1,p:Q(220,-1020,250,-25),n:'Dikey çıta',s:'30×50, havalandırma boşluğu',at:[235,-700]});
+  g.push({m:'ahs',cut:1,r:1,p:Q(250,-1020,272,-35),n:'Ahşap cephe kaplaması',s:'22 mm dikey tahta',at:[261,-600]});
+  g.push({m:'alu',p:Q(220,-25,275,-21),n:'Böcek ızgarası',s:'Havalandırma girişinde',at:[247,-23]});
+  g.push({m:'cak',p:Q(227,300,430,460),n:'Çakıl şeridi',s:'Sıçrayan suya karşı, en az 300 mm',at:[330,380]},{m:'top',p:Q(227,460,530,820),n:'Doğal zemin',at:[400,650]},{m:'top',p:Q(430,300,530,460),ref:'Doğal zemin'});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([0,300],520,['≥ 300'],14),X.ln([272,0],[530,0],.4),X.ln([430,300],[530,300],.0));
+   o.push(X.dH([0,160,220,272],-1050,['160','60','52']),X.ln([0,-1020],[0,-1060],.4),X.ln([272,-1020],[272,-1060],.4));
+   o.push(X.kot(-500,-175,'±0,00'),X.kot(500,300,'-0,48',-1));
+   o.push(X.brk([-28,-1020],[272,-1020]),X.brk([-600,-180],[-600,260]),X.tx([-640,840],'1:5','start'));return o.join('')},
+  nt:['Ahşap elemanlar sıçrayan suya karşı zeminden en az 300 mm yüksekte tutulur; taban kirişi nem kesici şerit üstüne oturur.','İç taraftaki OSB hava sızdırmaz katmandır; döşemeyle birleşimi bantla kesintisiz yapılır.','Cephe kaplaması arkasındaki boşluk alttan böcek ızgarasıyla havalandırılır.'],tg:['ahşap karkas','taban kirişi','subasman']},
+ {id:'ah-10',c:'Ahşap',t:'Ahşap teras (deck) altyapısı',s:'1:5',T:160,Tn:'Teras',io:['Bina','Bahçe'],sheet:1,bb:[-170,-200,1260,330],g:(()=>{const g=[];
+  g.push({m:'top',p:Q(-150,150,1200,300),n:'Sıkıştırılmış zemin',at:[300,230]},{m:'fol',p:Q(-150,146,1200,150),n:'Geotekstil',s:'Ot önleyici',at:[600,148]});
+  g.push({m:'cak',p:Q(-150,50,1200,146),n:'Çakıl drenaj tabakası',s:'100 mm',at:[300,100]});
+  for(const[x,i]of[[0,0],[500,1],[1000,2]]){const L=(n,s,at)=>i?{ref:n}:{n,s,at};
+   g.push({m:'grb',cut:1,p:Q(x-120,0,x+120,50),...L('Beton taban taşı','300 × 300, çakıla gömülü',[x+80,25])});
+   g.push({m:'pvc',cut:1,p:[[x-50,0],[x+50,0],[x+30,-8],[x+12,-8],[x+12,-60],[x+30,-60],[x+30,-68],[x-30,-68],[x-30,-60],[x-12,-60],[x-12,-8],[x-30,-8]],...L('Ayarlı plastik ayak','Yükseklik ayarlı, eğim verir',[x+40,-30])});
+   g.push({m:'kop',p:Q(x-25,-74,x+25,-68),...L('Kauçuk ped','Titreşim ve su teması kesici',[x,-71])});
+   g.push({m:'ahs',cut:1,p:Q(x-22,-144,x+23,-74),...L('Kadron (alt kiriş)','45×70, emprenyeli, en fazla 500 mm arayla',[x,-110])});
+   g.push({m:'blt',r:1,p:Q(x-2,-172,x+2,-120),...L('Paslanmaz vida','A4, her kadronda iki adet',[x,-150])})}
+  g.push({m:'ahs',p:Q(-100,-172,1150,-144),n:'Deck tahtası',s:'28×145, sert ağaç veya ısıl işlem görmüş, 5–7 mm ara',at:[700,-158]});
+  g.push({m:'ahs',cut:1,r:1,p:Q(1150,-172,1172,-60),n:'Alın tahtası',s:'Uçları kapatır, zemine değmez',at:[1161,-120]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([0,500,1000],-210,['500','500']),X.ln([0,-172],[0,-220],.3),X.ln([1000,-172],[1000,-220],.3));
+   o.push(X.dV([-172,-144,-74,0],1220,['28','70','74'],14),X.ln([1172,-172],[1230,-172],.4),X.ln([1200,0],[1230,0],.0));
+   o.push(X.tx([300,-260],lng==='en'?'1–2% fall away from the building':'Binadan uzağa %1–2 eğim'));
+   o.push(X.brk([-150,-180],[-150,310]),X.tx([-160,320],'1:5','start'));return o.join('')},
+  nt:['Tahtalar arasında 5–7 mm boşluk bırakılır; su tahta yüzeyinde birikmez, alttaki boşluk havalanır.','Kadronlar zemine değmez; kauçuk ped ve ayarlı ayaklarla binadan uzağa %1–2 eğim verilir.','Vidalar paslanmaz (A4) seçilir; tahta uçları kadronun üstüne gelir ve ön delme yapılır.'],tg:['deck','ahşap teras','kadron']},
+ {id:'ah-11',c:'Ahşap',t:'Limonlu ahşap merdiven, geçmeli basamak',s:'1:10',T:180,Tn:'Rıht',sheet:1,bb:[-460,-940,1210,240],g:(()=>{const g=[],R=180,B=260,m=R/B,top=x=>-R-m*(x+30)-60,bot=x=>-R-m*(x+30)+240,xa=(-60-R)/m-30,xb=(240-R)/m-30;
+  g.push({m:'bet',cut:1,p:Q(-400,0,200,150),n:'Zemin döşemesi',at:[-250,75]},{m:'ahs',p:Q(-400,-15,-40,0),n:'Zemin parkesi',at:[-250,-7]});
+  g.push({m:'ahs',vw:1,p:[[xa,0],[760,top(760)],[760,bot(760)],[xb,0]],n:'Limon (görünüş)',s:'Lamine 60×300, basamak yuvalı',at:[300,bot(300)-100]});
+  for(let k=1;k<=3;k++){const x=B*(k-1),y=-R*k;
+   g.push({m:'ahs',cut:1,p:Q(x-30,y,x+B,y+40),...(k===2?{n:'Basamak',s:'40 mm meşe, limon yuvasına kamalı ve tutkallı',at:[x+B/2,y+20]}:{ref:'Basamak'})});
+   g.push({m:'ahs',cut:1,r:1,p:Q(x,y+40,x+20,-R*(k-1)+(k>1?0:-15)),...(k===2?{n:'Rıht',s:'20 mm, basamağa lambalı',at:[x+10,y+100]}:{ref:'Rıht'})})}
+  g.push({m:'ahs',cut:1,p:Q(750,-720,1150,-692),n:'Sahanlık döşemesi',at:[1000,-706]},{m:'ahs',cut:1,p:Q(760,-692,840,-452),n:'Sahanlık kirişi',s:'Lamine, limon askıyla bağlanır',at:[800,-570]});
+  g.push({m:'cel',cut:1,p:[[-20,-19],[110,-19],[110,-15],[-20,-15]],n:'Çelik köşebent',s:'Limon ayağında, döşemeye ankrajlı',at:[50,-17]},{m:'cel',p:Q(106,-110,110,-19),ref:'Çelik köşebent'});
+  g.push({m:'cel',p:Q(740,-700,760,-520),n:'Limon askısı',s:'Galvaniz sac, kirişe vidalı',at:[750,-610]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(SD(X,{lv:[-15,-180,-360,-540,-720],nx:[-30,230,490,750],cx:-380,gy:-820,R:180,B:260,kx0:-260,k0:'±0,00',kx1:1120,k1:'+0,72'}));
+   o.push(X.brk([-400,-20],[-400,160]),X.brk([1150,-730],[1150,-680]),X.tx([-450,230],'1:10','start'));return o.join('')},
+  nt:['Basamaklar limon içine açılan yuvalara kamalı ve tutkallı oturtulur; rıhtlar basamağa lambalanır.','Limon ayağı çelik köşebentle döşemeye, üst ucu askıyla sahanlık kirişine bağlanır.','Ahşap merdivende basamak burnu kaydırmaz yapılır; rıhtsız merdivende basamak arası boşluk 12 cm’yi geçmez.'],tg:['ahşap merdiven','limon','geçme']}
+);
+
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
