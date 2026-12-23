@@ -43,4 +43,4 @@ Katman kalınlıkları, λ değerleri ve uygulama notları tipik örnek değerle
 
 ## Kategoriler
 
-Duvar, Çatı, Döşeme, Bodrum, Pencere, Kapı, Merdiven, Balkon, Çelik, Ahşap, Yangın, Engelsiz erişim, Islak hacim, Peyzaj, Derz ve deprem, Betonarme, Akustik, Havuz, Asansör ve şaft, İç mekân — toplam 163 detay.
+Duvar, Çatı, Döşeme, Bodrum, Pencere, Kapı, Merdiven, Balkon, Çelik, Ahşap, Yangın, Engelsiz erişim, Islak hacim, Peyzaj, Derz ve deprem, Betonarme, Akustik, Havuz, Asansör ve şaft, İç mekân — toplam 166 detay.

@@ -3094,6 +3094,67 @@ D.push(
 );
 {const d=D.find(x=>x.id==='ct-04');Object.assign(d,{t:'Ekstansif yeşil çatı, saçak ve oluk birleşimi',g:ct04(),ex:ct04Ex,sheet:1,T:371,Tn:'Toplam',bb:[-760,-380,470,540]})}
 
+
+// ===== Dilatasyon ekleri =====
+D.push(
+ {id:'dz-05',c:'Derz ve deprem',t:'Mantolamalı cephede dilatasyon derzi (plan)',s:'1:5',T:50,Tn:'Derz',io:['İç','Dış'],sheet:1,bb:[-540,-120,540,400],g:(()=>{const g=[];
+  sym2(g,[{m:'tug',cut:1,p:Q(25,0,500,190),n:'Tuğla duvar',s:'Her blokta ayrı',at:[300,95]},
+   {m:'siv',p:Q(25,-15,500,0),n:'İç sıva',at:[300,-8]},
+   {m:'har',p:Q(25,190,500,195),n:'Yapıştırma harcı',at:[400,192]},
+   {m:'eps',cut:1,p:Q(28,195,500,275),n:'EPS mantolama',s:'80 mm, derzde kesintili',at:[300,235]},
+   {m:'siv',p:Q(60,275,500,280),n:'File donatılı sıva',s:'Derz profilinin filesiyle bindirmeli',at:[300,278]},
+   {m:'fol',p:Q(20,272,120,275),n:'Profil filesi',s:'Profilin iki kanadında',at:[90,273]}]);
+  g.push({m:'alu',cut:1,p:Q(-60,-23,60,-15),n:'İç derz kapağı',s:'Bir yana sabit, diğer yana kayar',at:[0,-19]});
+  g.push({m:'tas',p:Q(-25,0,25,190),n:'Taşyünü dolgu',s:'Sıkışabilir, A1',at:[0,95]});
+  g.push({m:'pur',p:Q(-28,195,28,240),n:'Derz fitili',s:'Yalıtım derzinde, sıkışabilir',at:[0,218]});
+  g.push({m:'mem',p:band([[-25,277],[-12,277],[-12,245],[12,245],[12,277],[25,277]],4),n:'ETICS dilatasyon profili',s:'Esnek bant, hareketi karşılar, su geçirmez',at:[0,252]});
+  g.push({m:'kop',p:Q(-25,-15,25,-2),n:'Elastik mastik',s:'İç yüzde, derz fitili üstünde',at:[0,-8]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-110],[0,390],''));
+   o.push(X.dH([-25,25],340,['50']),X.ln([-25,280],[-25,350],.4),X.ln([25,280],[25,350],.4));
+   o.push(X.dV([-15,0,190,195,275,280],520,['15','190','5','80','5'],14),X.ln([500,-15],[530,-15],.4),X.ln([500,280],[530,280],.4));
+   o.push(X.tx([-300,370],lng==='en'?'Block A':'A bloğu'),X.tx([300,370],lng==='en'?'Block B':'B bloğu'));
+   o.push(X.brk([-500,-20],[-500,285]),X.brk([500,-20],[500,285]),X.tx([-530,390],'1:5','start'));return o.join('')},
+  nt:['Bina dilatasyon derzi cephede de aynı genişlikte ve kesintisiz devam eder; mantolama derzin iki yanında ayrılır.','ETICS dilatasyon profili sistem üreticisinin onaylı ürünüdür; profil filesi sıva filesiyle bindirilir.','Derz genişliği ve hareket kapasitesi statik projedeki deprem ve sıcaklık hareketine göre seçilir.'],tg:['dilatasyon','mantolama','ETICS']},
+ {id:'dz-06',c:'Derz ve deprem',t:'Bodrum perdesinde dilatasyon derzi, basınçlı suya karşı (plan)',s:'1:10',T:30,Tn:'Derz',io:['İç','Zemin'],sheet:1,bb:[-620,-150,620,600],g:(()=>{const g=[];
+  sym2(g,[{m:'bet',cut:1,p:Q(15,0,560,300),n:'Su geçirimsiz betonarme perde',s:'Her blokta ayrı, 300 mm',at:[400,100]},
+   {m:'xps',cut:1,p:Q(15,318,560,398),n:'Perimetre yalıtımı',s:'XPS 80 mm',at:[400,358]},
+   {m:'drn',p:Q(15,398,560,410),n:'Koruma ve drenaj levhası',at:[400,404]},
+   {m:'top',p:Q(15,410,560,560),n:'Dolgu',at:[400,490]}]);
+  for(const s of[-1,1])for(const x of[60,160,260,360,460,540])for(const y of[40,260])g.push({m:'blt',p:CC(s*x,y,8,10),...(s<0&&x===60&&y===40?{n:'Perde donatısı',s:'Derzde kesilir, iki bloğa geçmez',at:[-60,40]}:{ref:'Perde donatısı'})});
+  g.push({m:'pur',p:Q(-15,20,15,300),n:'Derz dolgu levhası',s:'Sıkışabilir, kalıp yerine kalır',at:[0,80]});
+  g.push({m:'kop',p:Q(-15,0,15,20),n:'İç derz mastiği',s:'Kalıcı elastik',at:[0,10]});
+  g.push({m:'pvc',p:Q(-130,145,130,155),n:'Orta derz bandı',s:'Elastomer, ortası boşluklu (hareket tipi)',at:[-90,150]});
+  g.push({m:'pvc',p:CC(0,150,22,16),ref:'Orta derz bandı'},{m:'hav',p:CC(0,150,14,16)});
+  for(const x of[-110,-70,70,110])g.push({m:'pvc',p:Q(x-4,135,x+4,165),ref:'Orta derz bandı'});
+  g.push({m:'pvc',p:Q(-160,300,160,310),n:'Dış derz bandı',s:'Dış yüzde, nervürleri betona gömülü',at:[-110,305]});
+  for(const x of[-140,-100,-60,60,100,140])g.push({m:'pvc',p:Q(x-4,280,x+4,300),ref:'Dış derz bandı'});
+  g.push({m:'pvc',p:[[-15,310],[15,310],[0,330]],ref:'Dış derz bandı'});
+  g.push({m:'tas',p:Q(-15,318,15,398),n:'Yalıtım derzi',s:'Sıkışabilir dolgu',at:[0,360]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-140],[0,590],''));
+   o.push(X.dH([-15,15],-80,['30']),X.ln([-15,0],[-15,-90],.4),X.ln([15,0],[15,-90],.4));
+   o.push(X.dV([0,300],600,['300']),X.ln([560,0],[610,0],.4),X.ln([560,300],[610,300],.4));
+   o.push(X.brk([-560,-10],[-560,570]),X.brk([560,-10],[560,570]),X.tx([-610,590],'1:10','start'));return o.join('')},
+  nt:['Su basıncı altındaki bodrumda dilatasyon derzi iki ayrı hatla, perde ortasında hareket tipi orta bant ve dış yüzde derz bandıyla kapatılır.','Derz bantları kesintisiz olarak taban derzine bağlanır; bant birleşimleri üretici yöntemiyle kaynaklanır.','Donatı derzde kesilir; derz genişliği statik projedeki harekete göre belirlenir.'],tg:['dilatasyon','bodrum','derz bandı']},
+ {id:'dz-07',c:'Derz ve deprem',t:'Bloklar arası yapısal ayrım, çift kolon ve kiriş',s:'1:20',T:100,Tn:'Sismik derz',sheet:1,bb:[-1080,-280,1080,1480],g:(()=>{const g=[];
+  sym2(g,[{m:'bet',cut:1,p:[[50,0],[1000,0],[1000,150],[450,150],[450,1400],[50,1400]],n:'Betonarme kolon, kiriş ve döşeme',s:'Her blok kendi taşıyıcısıyla, kolon 400 mm (örnek)',at:[250,1100]},
+   {m:'ser',cut:1,p:Q(120,-40,1000,-30),n:'Döşeme kaplaması',at:[750,-35]},
+   {m:'sap',p:Q(120,-30,1000,0),n:'Şap',at:[750,-15]},
+   {m:'alu',cut:1,p:[[50,-40],[120,-40],[120,-30],[60,-30],[60,0],[50,0]],n:'Derz profili gövdesi',s:'Ankrajlı, iki yanda',at:[90,-35]},
+   {m:'bet',cut:1,p:Q(450,150,1000,600),n:'Kiriş',s:'Derz kenarı boyunca',at:[750,400]},
+   {m:'siv',p:Q(450,600,1000,615),n:'Tavan sıvası',at:[750,608]}]);
+  g.push({m:'alu',cut:1,p:Q(-110,-48,110,-40),n:'Kapak plakası',s:'Bir yana sabit, diğer yana kayar',at:[0,-44]});
+  g.push({m:'tas',p:Q(-50,-30,50,1400),n:'Sismik derz boşluğu',s:'Taşyünü veya boş; hiçbir eleman iki bloğu bağlamaz',at:[0,700]});
+  for(const s of[-1,1])for(const x of[90,410])g.push({m:'blt',p:Q(s*x-9,20,s*x+9,1400),...(s<0&&x===90?{n:'Kolon boyuna donatısı',s:'Örnek',at:[-90,-600]}:{ref:'Kolon boyuna donatısı'})});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-260],[0,1470],''));
+   o.push(X.dH([-50,50],-160,[lng==='en'?'gap (calc.)':'boşluk (hesapla)']),X.ln([-50,-48],[-50,-170],.4),X.ln([50,-48],[50,-170],.4));
+   o.push(X.tx([-700,1300],lng==='en'?'Block A':'A bloğu'),X.tx([700,1300],lng==='en'?'Block B':'B bloğu'));
+   o.push(X.brk([-450,1400],[450,1400]),X.brk([-1000,-50],[-1000,610]),X.brk([1000,-50],[1000,610]),X.tx([-1070,1470],'1:20','start'));return o.join('')},
+  nt:['Bloklar arasındaki sismik derz genişliği TBDY 2018’e göre iki bloğun hesaplanan yer değiştirmelerinden belirlenir; çizimdeki ölçü örnektir.','Derzde iki bloğu bağlayan hiçbir taşıyıcı, döşeme, duvar veya kaplama elemanı bulunmaz; çarpışmayı azaltmak için döşemeler aynı kotta tutulur.','Derz kapakları yalnızca bir yana sabitlenir ve derzin hareket kapasitesine göre seçilir.'],tg:['dilatasyon','sismik derz','çift kolon']}
+);
+
 // DV-01 / CT-01 tam pafta
 const dv01=()=>{const g=[];
  g.push({m:'tug',cut:1,p:Q(20,-700,210,100),n:'Tuğla duvar',s:'190 mm, yatay delikli',at:[115,-400]});
