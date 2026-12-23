@@ -1736,6 +1736,96 @@ D.push(
   nt:['Kabin ile kat eşiği arasındaki yatay boşluk ve durma hassasiyeti EN 81-70’e göre sınırlandırılır (çizimde ≤ 35 mm, ± 10 mm).','Kapı önünde tekerlekli sandalye için yeterli manevra alanı bırakılır; eşikte kot farkı oluşturulmaz.','Kat eşiği kaplamayla aynı kotta oturtulur; arada elastik derz bırakılır.'],tg:['asansör','eşik','EN 81-70']}
 );
 
+
+// ===== Islak hacim ve tesisat =====
+D.push(
+ {id:'ih-01',c:'Islak hacim',t:'Zemine gömme duş, lineer süzgeç',s:'1:5',T:230,Tn:'Döşeme',io:['Duvar yüzü','Duş alanı'],sheet:1,bb:[-110,-590,1060,310],g:(()=>{const g=[];
+  const sl=x=>-80+(x-150)*.015;
+  g.push({m:'tug',cut:1,r:1,p:Q(-100,-550,0,0),n:'Duvar',s:'Tuğla 100 mm',at:[-50,-450]});
+  g.push({m:'siv',cut:1,r:1,p:Q(0,-550,15,-80),n:'Çimento esaslı sıva',at:[8,-450]});
+  g.push({m:'mem',r:1,p:Q(15,-550,18,-80),n:'Sürme su yalıtımı, duvar',s:'Duşta en az 2000 mm yükseğe',at:[16.5,-400]});
+  g.push({m:'har',r:1,p:Q(18,-550,23,-90),ref:'Seramik yapıştırıcısı'},{m:'ser',cut:1,r:1,p:Q(23,-550,33,-92),n:'Duvar seramiği',at:[28,-450]});
+  g.push({m:'bet',cut:1,p:Q(-100,0,1000,200),n:'Betonarme döşeme',s:'Süzgeç için yer bırakılmış',at:[700,100]});
+  RB2(g,-90,990,25,175,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',140);
+  g.push({m:'sap',p:[[15,-80],[150,-80],[1000,sl(1000)],[1000,0],[15,0]],n:'Eğim şapı',s:'Süzgece doğru %1,5–2',at:[600,-40]});
+  g.push({m:'mem',p:[[15,-80],[150,-80],[1000,sl(1000)],[1000,sl(1000)-3],[150,-83],[15,-83]],n:'Sürme su yalıtımı, döşeme',s:'2 kat, süzgeç flanşına bantla bağlanır',at:[700,sl(700)-1.5]});
+  g.push({m:'fol',p:[[15,-160],[19,-160],[19,-86],[90,-86],[90,-83],[15,-83]],n:'Köşe su yalıtım bandı',s:'İki kat yalıtım arasına gömülür',at:[50,-85]});
+  g.push({m:'har',p:[[150,-83],[1000,sl(1000)-3],[1000,sl(1000)-8],[150,-88]]},{m:'ser',cut:1,p:[[150,-88],[1000,sl(1000)-8],[1000,sl(1000)-18],[150,-98]],n:'Yer seramiği',s:'Kaydırmaz, R10 veya üstü',at:[700,sl(700)-13]});
+  g.push({m:'alu',cut:1,p:[[40,-96],[150,-96],[150,-35],[142,-35],[142,-88],[48,-88],[48,-35],[40,-35]],n:'Lineer süzgeç kanalı',s:'Paslanmaz, flanşlı',at:[95,-60]});
+  g.push({m:'mem',p:Q(30,-100,160,-96),n:'Süzgeç yalıtım bandı',s:'Fabrika keçeli flanşa yapıştırılır',at:[95,-98]});
+  g.push({m:'izg',p:Q(48,-98,142,-92),n:'Süzgeç ızgarası',s:'Paslanmaz, karo ile aynı kotta',at:[95,-95]});
+  g.push({m:'pvc',cut:1,p:[[85,-35],[105,-35],[105,40],[250,40],[250,60],[85,60]],n:'Gider borusu ve koku kesici',s:'Ø50, döşeme içinde %2 eğim',at:[200,50]});
+  g.push({m:'kop',p:Q(33,-104,40,-92),n:'Silikon derz',s:'Esnek, küf önleyici',at:[36,-98]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-98,0,200],1030,['98','200'],14),X.ln([1000,-98+12.75],[1040,-98+12.75],.0));
+   o.push(X.dH([40,150],-140,['110']),X.ln([40,-96],[40,-150],.4),X.ln([150,-98],[150,-150],.4));
+   o.push(X.tx([600,-170],lng==='en'?'%1.5–2 → drain':'← %1,5–2 süzgece'),X.kot(950,-80+(950-150)*.015-18,'±0,00',-1));
+   o.push(X.brk([-100,-550],[33,-550]),X.brk([1000,-130],[1000,210]),X.tx([-100,300],'1:5','start'));return o.join('')},
+  nt:['Duş alanında eşik yoktur; eğim süzgece doğru %1,5–2 verilir, kaplama süzgeç ızgarasıyla aynı kotta biter.','Döşeme ve duvar yalıtımı süzgeç flanşına fabrika bandıyla sızdırmaz bağlanır; köşelerde takviye bandı kullanılır.','Süzgeç kapasitesi duş başlığı debisine göre seçilir; koku kesici temizlik için ızgaradan erişilebilir olur.'],tg:['duş','lineer süzgeç','eşiksiz']},
+ {id:'ih-02',c:'Islak hacim',t:'Yer süzgeci, yalıtım manşetli',s:'1:5',T:230,Tn:'Döşeme',sheet:1,bb:[-460,-170,460,420],g:(()=>{const g=[];
+  const sl=x=>-98+Math.abs(x)*.015;
+  sym2(g,[{m:'ser',cut:1,p:[[60,sl(60)],[400,sl(400)],[400,sl(400)+10],[60,sl(60)+10]],n:'Yer seramiği',s:'Süzgece doğru eğimli',at:[250,sl(250)+5]},
+   {m:'har',p:[[60,sl(60)+10],[400,sl(400)+10],[400,sl(400)+15],[60,sl(60)+15]]},
+   {m:'mem',p:[[60,sl(60)+15],[400,sl(400)+15],[400,sl(400)+18],[60,sl(60)+18]],n:'Sürme su yalıtımı',s:'2 kat',at:[300,sl(300)+16.5]},
+   {m:'mem',p:[[40,sl(40)+15],[150,sl(150)+15],[150,sl(150)+19],[40,sl(40)+19]],n:'Yalıtım manşeti',s:'Süzgeç flanşına fabrikada bağlı, yalıtıma gömülür',at:[110,sl(110)+17]},
+   {m:'sap',p:[[60,sl(60)+18],[400,sl(400)+18],[400,0],[60,0]],n:'Eğim şapı',s:'%1,5–2',at:[250,-40]},
+   {m:'kop',r:1,p:Q(55,-60,60,0),n:'Süzgeç çevresi dolgu',s:'Rötresiz harç',at:[57,-30]},
+   {m:'bet',cut:1,p:Q(75,0,400,200),n:'Betonarme döşeme',at:[300,100]},
+   {m:'kop',r:1,p:Q(55,0,75,200),n:'Sızdırmaz geçiş dolgusu',s:'Döşeme deliğinde',at:[65,100]},
+   {m:'pvc',cut:1,p:[[40,sl(40)+15],[55,sl(55)+15],[55,0],[55,260],[40,260]],n:'Süzgeç gövdesi',s:'Ayarlı yükseklik, koku kesicili',at:[47,150]},
+   {m:'izg',p:Q(0,sl(0)-6,40,sl(0)),n:'Süzgeç ızgarası',s:'Paslanmaz 150×150',at:[20,sl(0)-3]}]);
+  g.push({m:'pvc',p:[[-30,-40],[30,-40],[30,-10],[-30,-10]],n:'Koku kesici',s:'Sökülebilir, su yüksekliği en az 50 mm',at:[0,-25]});
+  RB2(g,85,390,25,175,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',110);RB2(g,-390,-85,25,175,'Döşeme donatısı','',110,false);
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-150],[0,400],''));
+   o.push(X.dV([-92,0,200],-430,['92','200']),X.ln([-400,-92],[-440,-92],.4),X.ln([-400,200],[-440,200],.4));
+   o.push(X.dH([-55,55],300,['Ø110'],14),X.tx([250,-140],'← %1,5–2'),X.tx([-250,-140],'%1,5–2 →'));
+   o.push(X.brk([-400,-110],[-400,210]),X.brk([400,-110],[400,210]),X.brk([-55,260],[55,260]),X.tx([-450,410],'1:5','start'));return o.join('')},
+  nt:['Süzgeç gövdesi şap dökülmeden önce kotuna ve eksenine sabitlenir; çevresi rötresiz harçla doldurulur.','Su yalıtımı, süzgecin fabrikada bağlanmış manşetine iki kat arasında gömülerek bağlanır.','Koku kesici sökülebilir olur; su yüksekliği en az 50 mm tutulur.'],tg:['yer süzgeci','manşet','ıslak hacim']},
+ {id:'ih-03',c:'Islak hacim',t:'Gömme rezervuarlı ön duvar ve asma klozet',s:'1:10',T:200,Tn:'Ön duvar',io:['Duvar yüzü','Banyo'],sheet:1,bb:[-260,-1300,900,320],g:(()=>{const g=[];
+  g.push({m:'tug',cut:1,r:1,p:Q(-250,-1250,-150,0),n:'Arka duvar',s:'Tuğla',at:[-200,-1000]},{m:'siv',r:1,p:Q(-150,-1250,-135,0)});
+  g.push({m:'bet',cut:1,p:Q(-250,0,880,200),n:'Betonarme döşeme',at:[600,100]});
+  RB2(g,-240,870,25,175,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',150);
+  g.push({m:'sap',p:Q(-135,-60,880,0),n:'Şap',at:[600,-30]},{m:'mem',p:Q(30,-63,880,-60),n:'Sürme su yalıtımı',s:'Döşemede ve duvarda',at:[600,-61.5]},{m:'har',p:Q(30,-68,880,-63)},{m:'ser',cut:1,p:Q(30,-78,880,-68),n:'Yer seramiği',at:[700,-73]});
+  g.push({m:'cel',r:1,p:Q(-120,-1150,-110,-60),n:'Taşıyıcı çerçeve',s:'Galvaniz, döşemeye ve duvara ankrajlı',at:[-115,-1100]},{m:'cel',r:1,p:Q(-20,-1150,-10,-60),ref:'Taşıyıcı çerçeve'});
+  g.push({m:'cel',p:Q(-135,-1150,-10,-1140),ref:'Taşıyıcı çerçeve'});
+  g.push({m:'blt',r:1,p:Q(-122,-60,-108,40),n:'Çerçeve ankrajı',s:'Döşemeye dübelli',at:[-115,20]},{m:'blt',p:Q(-150,-1100,-110,-1094),ref:'Çerçeve ankrajı'});
+  g.push({m:'pvc',p:Q(-105,-1100,-25,-500),n:'Gömme rezervuar',s:'Taşıyıcı çerçeve içinde',at:[-65,-800]});
+  g.push({m:'pvc',cut:1,p:[[-90,-420],[-30,-420],[-30,-260],[-60,-260],[-60,40],[-110,40],[-110,90],[-130,90],[-130,20],[-90,20]],n:'Gider bağlantısı',s:'Ø90/110, döşemeye',at:[-75,-150]});
+  g.push({m:'alp',cut:1,r:1,p:Q(-10,-1150,2.5,-78),n:'Neme dayanıklı alçıpan, 2 kat',s:'2 × 12,5 mm, tip H',at:[-4,-950]},{m:'alp',cut:1,r:1,p:Q(2.5,-1150,15,-78),ref:'Neme dayanıklı alçıpan, 2 kat'});
+  g.push({m:'mem',r:1,p:Q(15,-1150,18,-60),n:'Sürme su yalıtımı, duvar',s:'Islak bölgede',at:[16.5,-900]},{m:'har',r:1,p:Q(18,-1150,23,-78)},{m:'ser',cut:1,r:1,p:Q(23,-1150,33,-78),n:'Duvar seramiği',at:[28,-1000]});
+  g.push({m:'alu',cut:1,p:Q(23,-1050,38,-950),n:'Kumanda butonu',at:[30,-1000]});
+  g.push({m:'ser',cut:1,p:[[33,-420],[620,-430],[700,-410],[690,-320],[570,-225],[420,-200],[33,-200]],n:'Asma klozet',s:'Uzun gövdeli',at:[350,-300]});
+  g.push({m:'blt',r:1,p:Q(80,-330,90,-300),n:'Klozet saplaması',s:'M12, çerçeveye, üretici yük değerine göre',at:[85,-315]});
+  g.push({m:'blt',p:Q(-15,-322,200,-308),ref:'Klozet saplaması'});
+  g.push({m:'kop',r:1,p:Q(33,-420,40,-200),n:'Ses yalıtım contası',s:'Klozet ile duvar arası',at:[36,-260]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([-150,-135,33],-1200,['15','168']),X.ln([-150,-1150],[-150,-1210],.4),X.ln([33,-1150],[33,-1210],.4));
+   o.push(X.dV([-430,-78],760,['≈ 400'],14),X.ln([700,-430],[770,-430],.4),X.ln([880,-78],[770,-78],.0));
+   o.push(X.brk([-250,-1250],[33,-1250]),X.brk([880,-90],[880,210]),X.tx([-250,310],'1:10','start'));return o.join('')},
+  nt:['Taşıyıcı çerçeve hem döşemeye hem arka duvara ankrajlanır; klozet yükü kaplamaya değil çerçeveye aktarılır.','Ön duvar neme dayanıklı iki kat alçıpanla kapatılır; ıslak bölgede sürme yalıtım ve köşe bantları uygulanır.','Rezervuar bakımı kumanda butonu açıklığından yapılır; butonun arkası kapatılmaz.'],tg:['gömme rezervuar','asma klozet','ön duvar']},
+ {id:'ih-04',c:'Islak hacim',t:'Lavabo tezgâhı, gizli konsollu',s:'1:5',T:20,Tn:'Tezgâh',io:['Duvar yüzü','Oda'],sheet:1,bb:[-160,-640,700,300],g:(()=>{const g=[];
+  g.push({m:'tug',cut:1,r:1,p:Q(-150,-600,-50,250),n:'Duvar',s:'Tuğla 100 mm',at:[-100,150]});
+  g.push({m:'siv',r:1,p:Q(-50,-600,-35,250),n:'Çimento esaslı sıva',at:[-42,150]},{m:'mem',r:1,p:Q(-35,-600,-32,250),n:'Sürme su yalıtımı',s:'Tezgâh arkasında',at:[-33.5,180]},{m:'har',r:1,p:Q(-32,-600,-27,250)},{m:'ser',cut:1,r:1,p:Q(-27,-600,-17,-20),n:'Duvar seramiği',at:[-22,-400]},{m:'ser',cut:1,r:1,p:Q(-27,20,-17,250),ref:'Duvar seramiği'});
+  g.push({m:'cel',cut:1,p:[[-140,-10],[500,-10],[500,0],[-120,0],[-120,40],[-140,40]],n:'Gizli konsol',s:'Lama, duvara gömülü ve dübelli',at:[300,-5]});
+  g.push({m:'blt',r:1,p:Q(-134,40,-126,120),n:'Konsol ankrajı',s:'Kimyasal, M10',at:[-130,90]});
+  g.push({m:'mer',cut:1,p:[[-17,-30],[600,-30],[600,0],[160,0],[160,-10],[-17,-10]],n:'Taş tezgâh',s:'20 mm + 10 mm alın, önü yuvarlatılmış',at:[450,-20]});
+  g.push({m:'mer',cut:1,r:1,p:Q(-17,-130,-7,-30),n:'Tezgâh arkalığı',s:'100 mm, taş',at:[-12,-90]});
+  g.push({m:'kop',p:Q(-7,-38,0,-30),n:'Silikon derz',s:'Esnek, küf önleyici',at:[-3,-34]});
+  g.push({m:'ser',cut:1,p:[[160,0],[460,0],[460,120],[420,180],[200,180],[160,120]],n:'Tezgâh altı lavabo',s:'Konsola klipsli',at:[310,90]},{m:'hav',p:[[175,5],[445,5],[445,115],[410,165],[210,165],[175,115]]});
+  g.push({m:'pvc',cut:1,p:[[300,180],[320,180],[320,240],[-17,240],[-17,220],[300,220]],n:'Sifon ve gider',s:'Ø40, duvardan',at:[150,230]});
+  g.push({m:'alu',p:Q(380,-120,395,-30),n:'Batarya',s:'Tezgâh üstü',at:[388,-80]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-30,0],640,['30'],14),X.ln([600,-30],[650,-30],.4),X.ln([600,0],[650,0],.4));
+   o.push(X.dH([-17,600],-180,['617']),X.ln([-17,-130],[-17,-190],.4),X.ln([600,-30],[600,-190],.4));
+   o.push(X.tx([300,-560],lng==='en'?'Top ≈ 850 mm (accessible: 800)':'Üst kot ≈ 850 mm (erişilebilir: 800)'));
+   o.push(X.brk([-150,-600],[-17,-600]),X.brk([-150,250],[-17,250]),X.tx([-150,290],'1:5','start'));return o.join('')},
+  nt:['Konsollar duvara gömülür ve kimyasal ankrajla bağlanır; tezgâh taşı konsola esnek yapıştırıcıyla oturur.','Tezgâh ile arkalık ve duvar arası küf önleyici silikonla kapatılır; arkalık arkasında su yalıtımı sürer.','Tekerlekli sandalye kullanıcısı için tezgâh altı boş bırakılır ve sifon geride tutulur.'],tg:['tezgâh','lavabo','konsol']}
+);
+
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
