@@ -348,8 +348,111 @@ const win=(o={})=>[
  {m:'cam',r:1,p:Q(132,-190,136,-100),n:'Isıcam',s:'4+16+4 mm, Low-E, argon dolgulu',at:[144,-150]},
  {m:'cam',r:1,p:Q(152,-190,156,-100)}
 ];
+const band=(pts,w)=>{const L=[],R=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,pts.length-1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*w/2,ny=dx/l*w/2;L.push([pts[i][0]+nx,pts[i][1]+ny]);R.push([pts[i][0]-nx,pts[i][1]-ny])}return[...L,...R.reverse()]};
+
+// Pafta yardımcıları: ölçü, kot, kırık çizgi, yazı (mm koordinatında)
+const CC=(cx,cy,r,n=10)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(i*2*Math.PI/n),cy+r*Math.sin(i*2*Math.PI/n)]);
+const SX=TT=>{const f=12,P=q=>TT(q).join(','),dec=t=>lng==='en'?t.replace(',','.'):t;
+ const tx=(q,t,a='middle',rot=0,w=400)=>{const[x,y]=TT(q);return `<text x="${x}" y="${y}" font-size="${f}" font-family="Inter,sans-serif" font-weight="${w}" fill="currentColor" text-anchor="${a}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`};
+ const tick=q=>{const[x,y]=TT(q);return `<path d="M${x-4},${y+4}L${x+4},${y-4}" stroke="currentColor" stroke-width="1.4"/>`};
+ const ln=(a,b,w=.6)=>`<path d="M${P(a)}L${P(b)}" stroke="currentColor" stroke-width="${w}"/>`;
+ const dH=(xs,y,ts,ty=-10)=>xs.map((x,i)=>tick([x,y])+(i?tx([(xs[i-1]+x)/2,y+ty],ts[i-1]||''):'')).join('')+ln([xs[0],y],[xs[xs.length-1],y]);
+ const dV=(ys,x,ts,tx0=-10)=>ys.map((y,i)=>tick([x,y])+(i?tx([x+tx0,(ys[i-1]+y)/2],ts[i-1]||'','middle',-90):'')).join('')+ln([x,ys[0]],[x,ys[ys.length-1]]);
+ const kot=(x,y,t,a=1)=>{const[p,q]=TT([x,y]);return `<path d="M${p-8},${q-12}L${p+8},${q-12}L${p},${q}Z" fill="none" stroke="currentColor"/><path d="M${p},${q-12}L${p+8},${q-12}L${p},${q}Z" fill="currentColor"/><path d="M${p-14},${q}H${p+44*a}" stroke="currentColor" stroke-width=".6"/><text x="${p+(a>0?12:-12)}" y="${q-16}" font-size="${f}" font-family="Inter,sans-serif" font-weight="600" fill="currentColor" text-anchor="${a>0?'start':'end'}">${dec(t)}</text>`};
+ const brk=(a,b)=>{const A=TT(a),B=TT(b),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,nx=-uy,ny=ux;return `<polyline points="${A[0]-ux*6},${A[1]-uy*6} ${mx-ux*6},${my-uy*6} ${mx-ux*2+nx*6},${my-uy*2+ny*6} ${mx+ux*2-nx*6},${my+uy*2-ny*6} ${mx+ux*6},${my+uy*6} ${B[0]+ux*6},${B[1]+uy*6}" fill="none" stroke="currentColor" stroke-width=".8"/>`};
+ return{tx,ln,dH,dV,kot,brk,dec}};
+
+// PN-01 tam pafta: PVC pencere denizlik, 1:5
+const winFull=()=>{const g=[];
+ g.push({m:'siv',r:1,p:Q(0,22,20,300),n:'İç sıva',s:'20 mm',at:[10,200]});
+ g.push({m:'tug',cut:1,p:Q(20,40,210,300),n:'Tuğla duvar',s:'190 mm',at:[110,240]});
+ g.push({m:'har',r:1,p:Q(210,40,215,300)});
+ g.push({m:'eps',cut:1,r:1,p:Q(215,40,295,300),n:'EPS mantolama',s:'80 mm, yapıştırma + dübel',at:[255,120]});
+ g.push({m:'siv',r:1,p:Q(295,26,300,300),n:'Donatılı dış sıva',s:'File + ince sıva, 5 mm',at:[297,260]});
+ g.push({m:'har',p:Q(20,22,106,40),n:'Harç yatağı',s:'Mermer altı, 18 mm',at:[60,31]});
+ g.push({m:'mer',cut:1,p:Q(-30,2,108,22),n:'İç denizlik',s:'Mermer 20 mm, 30 mm taşkın',at:[20,12]});
+ g.push({m:'kop',p:Q(104,-6,110,2),n:'Silikon derz',s:'Denizlik-kasa birleşimi',at:[107,-2]});
+ g.push({m:'mem',r:1,p:Q(106,22,110,40),n:'İç buhar kesici bant',s:'Sıcak tarafta, kesintisiz',at:[108,31]});
+ g.push({m:'kop',p:Q(110,25,180,40),n:'Montaj köpüğü',s:'PU, 15 mm derz',at:[150,33]});
+ g.push({m:'fol',r:1,p:Q(180,16,184,40),n:'Dış nefes alan bant',s:'Soğuk tarafta, buhara açık',at:[182,30]});
+ // Kasa profili (odacıklı)
+ g.push({m:'pvc',cut:1,p:Q(110,-45,180,25),n:'Kasa profili',s:'PVC, 70 mm, 6 odacıklı',at:[118,10]});
+ for(const q of[[114,-41,128,-8],[131,-41,159,-8],[162,-41,176,-8],[114,-4,143,21],[146,-4,176,21]])g.push({m:'hav',p:Q(...q)});
+ g.push({m:'cel',p:[[133,-39],[157,-39],[157,-10],[154,-10],[154,-36],[136,-36],[136,-10],[133,-10]],n:'Çelik takviye',s:'Galvaniz U profil, 1,5 mm',at:[145,-37]});
+ // Kanat profili
+ g.push({m:'pvc',cut:1,p:Q(116,-74,180,-45),n:'Kanat profili',s:'PVC, odacıklı',at:[170,-60]});
+ for(const q of[[120,-70,146,-50],[149,-70,176,-50]])g.push({m:'hav',p:Q(...q)});
+ g.push({m:'pvc',cut:1,p:Q(156,-112,180,-74)});
+ g.push({m:'pvc',cut:1,p:Q(116,-112,124,-74),n:'Cam çıtası',s:'PVC, içten takılır',at:[120,-100]});
+ g.push({m:'mem',p:Q(112,-49,118,-44),n:'Kanat-kasa contaları',s:'İki sıra EPDM',at:[115,-46]});
+ g.push({m:'mem',p:Q(174,-49,180,-44)});
+ g.push({m:'mem',r:1,p:Q(152,-106,156,-94),n:'Cam contası',s:'Dış, EPDM',at:[154,-100]});
+ g.push({m:'mem',r:1,p:Q(124,-106,128,-94)});
+ // Isıcam
+ g.push({m:'cam',r:1,p:Q(128,-260,132,-80),n:'Isıcam',s:'4+16+4 mm, Low-E, argon',at:[130,-200]});
+ g.push({m:'cam',r:1,p:Q(148,-260,152,-80)});
+ g.push({m:'alu',p:Q(133,-98,147,-88),n:'Ara çıtası',s:'Sıcak kenar, nem alıcılı',at:[140,-93]});
+ g.push({m:'mem',p:Q(132,-88,148,-82),n:'İkincil yalıtım',s:'Polisülfür',at:[140,-85]});
+ g.push({m:'kop',p:Q(126,-80,154,-74),n:'Cam takozu',s:'Taşıyıcı takoz',at:[140,-77]});
+ // Montaj dübeli
+ g.push({m:'blt',r:1,p:Q(143,-12,147,110),n:'Kasa montaj dübeli',s:'Ø8, en fazla 70 cm aralıklı',at:[145,80]});
+ g.push({m:'blt',p:Q(139,-16,151,-12)});
+ // Dış denizlik
+ g.push({m:'eps',p:[[184,16.4],[295,22.6],[295,40],[184,40]],n:'Eğimli yalıtım takozu',s:'EPS, denizlik altı',at:[250,32]});
+ g.push({m:'alu',cut:1,p:[[176,12],[342,21.5],[342,42],[338,42],[338,25.5],[176,16]],n:'Alüminyum dış denizlik',s:'2 mm, %5 eğim, damlalıklı',at:[320,20.5]});
+ // Mantolama dübeli
+ g.push({m:'blt',p:Q(165,196,296,202),n:'Mantolama dübeli',s:'Tablalı, tuğlaya 50 mm',at:[230,199]});
+ g.push({m:'blt',r:1,p:Q(292,182,297,216)});
+ return g};
+const winEx=TT=>{const X=SX(TT),o=[];
+ o.push(X.dH([0,20,210,300],330,['20','190','90']),X.ln([0,300],[0,340],.4),X.ln([300,300],[300,340],.4));
+ o.push(X.dH([300,342],60,['40'],12));
+ o.push(X.dH([110,180],-300,['70']),X.ln([110,-45],[110,-310],.4),X.ln([180,-112],[180,-310],.4));
+ o.push(X.dH([128,152],-280,['24'],-10),X.tx([140,-335],'4 + 16 + 4'));
+ o.push(X.tx([300,6],'%5','middle',-3),X.brk([0,300],[300,300]),X.brk([128,-260],[152,-260]));
+ o.push(X.tx([-30,330],'1:5','start'));
+ return o.join('')};
+
+// CT-09 tam pafta: ters teras çatı parapeti, 1:10
+const parFull=()=>{const g=[];
+ g.push({m:'bet',cut:1,p:Q(-250,0,250,150),n:'Betonarme döşeme',s:'150 mm',at:[-150,75]});
+ g.push({m:'bet',cut:1,p:Q(100,-600,250,0),n:'Betonarme parapet',s:'150 mm',at:[175,-300]});
+ g.push({m:'sap',p:Q(-250,-50,100,0),n:'Eğim şapı',s:'Ortalama 50 mm, %2',at:[-150,-25]});
+ g.push({m:'har',p:[[50,-50],[100,-50],[100,-100]],n:'Köşe pahı',s:'Harç, 5 × 5 cm',at:[88,-62]});
+ g.push({m:'mem',p:band([[-250,-52],[48,-52],[98,-102],[98,-540]],4),n:'Membran, alt kat',s:'Bitümlü, 3 mm, tam yapışık',at:[-100,-52]});
+ g.push({m:'mem',p:band([[-250,-56],[46,-56],[94,-104],[94,-560]],4),n:'Membran, üst kat',s:'Bitümlü, 4 mm, kaplamadan en az 150 mm yukarı',at:[94,-400]});
+ g.push({m:'xps',cut:1,p:Q(-250,-158,32,-60),n:'XPS',s:'100 mm, gevşek serme',at:[-150,-110]});
+ g.push({m:'xps',r:1,p:[[32,-600],[90,-600],[90,-108],[42,-60],[32,-60]],n:'Parapet iç yalıtımı',s:'XPS 60 mm',at:[60,-450]});
+ g.push({m:'fol',p:Q(-250,-160,32,-158),n:'Geotekstil keçe',s:'200 g/m²',at:[-120,-159]});
+ g.push({m:'cak',p:Q(-250,-210,32,-160),n:'Çakıl',s:'16/32, 50 mm',at:[-200,-185]});
+ g.push({m:'alu',p:Q(90,-566,100,-552),n:'Sonlandırma profili',s:'Alüminyum, vidalı',at:[95,-559]});
+ g.push({m:'blt',p:Q(90,-561,150,-557)});
+ g.push({m:'kop',p:Q(84,-576,96,-566),n:'Mastik',s:'Poliüretan, profil üstü',at:[90,-571]});
+ g.push({m:'eps',cut:1,r:1,p:Q(250,-600,330,300),n:'EPS mantolama',s:'80 mm, parapeti sarar',at:[290,-150]});
+ g.push({m:'siv',r:1,p:Q(330,-600,335,300)});
+ g.push({m:'eps',p:[[32,-630],[335,-638],[335,-600],[32,-600]],n:'Parapet üstü yalıtım',s:'EPS 30 mm, içe eğimli',at:[180,-615]});
+ g.push({m:'alu',cut:1,p:[[20,-646],[350,-655],[350,-592],[344,-592],[344,-650],[26,-640],[26,-610],[20,-610]],n:'Parapet kapağı',s:'Alüminyum, içe %3 eğim, iki yanda damlalık',at:[200,-647]});
+ g.push({m:'tug',p:Q(60,150,250,300),n:'Tuğla duvar',at:[150,240]});
+ g.push({m:'siv',r:1,p:Q(40,165,60,300)});
+ g.push({m:'siv',p:Q(-250,150,40,165),n:'Tavan sıvası',at:[-150,158]});
+ // Donatılar (örnek)
+ g.push({m:'blt',p:band([[-240,125],[220,125],[220,40]],7),n:'Döşeme donatısı',s:'Ø10/15 alt ve üst, örnek',at:[-60,125]});
+ g.push({m:'blt',p:band([[-240,25],[220,25]],7)});
+ g.push({m:'blt',p:band([[125,110],[125,-575],[200,-575]],7),n:'Parapet düşey donatısı',s:'Ø10/20 iki yüzde, örnek',at:[125,-200]});
+ g.push({m:'blt',p:band([[225,110],[225,-575],[150,-575]],7)});
+ for(let y=-520;y<=-40;y+=120){g.push({m:'blt',p:CC(133,y,5)},{m:'blt',p:CC(217,y,5),...(y===-280?{n:'Yatay donatı',s:'Ø8/20, örnek',at:[217,y]}:{})})}
+ for(const x of[-180,-60,60])g.push({m:'blt',p:CC(x,115,5)},{m:'blt',p:CC(x,35,5)});
+ return g};
+const parEx=TT=>{const X=SX(TT),o=[];
+ o.push(X.dV([-210,-160,-58,0,150],-290,['50','102','58','150']),X.ln([-250,-210],[-300,-210],.4),X.ln([-250,150],[-300,150],.4));
+ o.push(X.dV([-210,-560,-655],-20,['350','95'],-10),X.ln([-20,-560],[90,-560],.4),X.ln([-20,-655],[20,-655],.4));
+ o.push(X.dH([100,250,330],-700,['150','80']),X.ln([100,-600],[100,-710],.4),X.ln([250,-600],[250,-710],.4),X.ln([330,-600],[330,-710],.4));
+ o.push(X.kot(-240,0,'±0,00'),X.kot(-240,-210,'+0,21'),X.kot(340,-655,'+0,66',-1));
+ o.push(X.brk([-250,-210],[-250,150]),X.brk([40,300],[335,300]));
+ o.push(X.tx([-290,300],'1:10','start'));
+ return o.join('')};
 D.push(
- {id:'pn-01',c:'Pencere',t:'Pencere denizlik detayı',s:'1:5',T:300,Tn:'Duvar',io:1,g:win({sill:1}),nt:['Kasa, yalıtım hattı içinde (duvar dış yüzüne yakın) konumlanır.','Dış denizlik kasanın altına girer; yan söveler denizlik uç kapağının üstüne biner.','İç bant hava ve buhar sızdırmaz, dış bant suya karşı korur ama buhara açıktır.'],tg:['pencere','denizlik','RAL montaj']},
+ {id:'pn-01',c:'Pencere',t:'Pencere denizlik detayı',s:'1:5',T:300,Tn:'Duvar',io:1,g:winFull(),sheet:1,ex:winEx,bb:[-60,-350,360,350],nt:['Kasa, yalıtım hattı içinde (duvar dış yüzüne yakın) konumlanır.','Dış denizlik kasanın altına girer; yan söveler denizlik uç kapağının üstüne biner.','İç bant hava ve buhar sızdırmaz, dış bant suya karşı korur ama buhara açıktır.'],tg:['pencere','denizlik','RAL montaj']},
  {id:'pn-02',c:'Pencere',t:'Pencere lento detayı',s:'1:5',T:300,Tn:'Duvar',io:1,g:fl(win({wm:'bet',wn:'Betonarme lento',ws:'Duvar kalınlığında',drip:1})),nt:['Mantolama lento altında söveye dönülerek ısı köprüsü kesilir.','Damlalıklı köşe profili suyun lento altından kasaya akmasını önler.','Panjur kutusu varsa yalıtımlı kutu tipi seçilir.'],tg:['pencere','lento','söve']},
  {id:'pn-03',c:'Pencere',t:'Pencere yan kasa detayı (plan)',s:'1:5',T:300,Tn:'Duvar',io:1,g:win(),nt:['Kasa-duvar ankrajları köşelerden 150 mm, aralarda en fazla 700 mm ile yapılır.','Söve yalıtımı kasa profiline 10 mm bindirilir, kanat açılımını engellemez.'],tg:['pencere','yan kasa','plan kesit']},
  {id:'kp-01',c:'Kapı',t:'Dış kapı eşik detayı',s:'1:5',T:273,Tn:'Döşeme',io:1,g:[
@@ -383,24 +486,7 @@ D.push(
 
 const mx=g=>g.flatMap(p=>[p,{m:p.m,r:p.r,p:p.p.map(([x,y])=>[-x,y])}]);
 D.push(
- {id:'ct-09',c:'Çatı',t:'Ters teras çatı parapet detayı',s:'1:10',T:600,Tn:'Parapet',io:1,g:[
-  {m:'cak',p:Q(-250,-210,32,-160),n:'Çakıl',s:'50 mm'},
-  {m:'fol',p:Q(-250,-160,32,-158)},
-  {m:'xps',p:Q(-250,-158,32,-58),n:'XPS',s:'100 mm'},
-  {m:'mem',p:Q(-250,-58,100,-50),n:'Su yalıtım membranı',s:'2 kat'},
-  {m:'sap',p:Q(-250,-50,100,0),n:'Eğim şapı'},
-  {m:'bet',p:Q(-250,0,250,150),n:'Betonarme döşeme',s:'150 mm'},
-  {m:'siv',p:Q(-250,150,40,165)},
-  {m:'xps',r:1,p:Q(32,-600,92,-58),n:'Parapet iç yalıtımı',s:'XPS 60 mm'},
-  {m:'mem',r:1,p:Q(92,-600,100,-58),n:'Membran yukarı dönüşü',s:'Kaplamadan en az 150 mm, kapak altına kadar',at:[96,-380]},
-  {m:'bet',r:1,p:Q(100,-600,250,0),n:'Betonarme parapet',s:'150 mm'},
-  {m:'eps',r:1,p:Q(250,-600,330,300),n:'EPS mantolama',s:'80 mm, parapeti sarar'},
-  {m:'siv',r:1,p:Q(330,-600,335,300)},
-  {m:'eps',p:Q(32,-630,335,-600),n:'Parapet üstü yalıtım',s:'30 mm, dışa eğimli',at:[200,-615]},
-  {m:'alu',p:[[20,-645],[350,-645],[350,-590],[344,-590],[344,-639],[26,-639],[26,-610],[20,-610]],n:'Parapet kapağı',s:'Alüminyum, iki yanda damlalıklı',at:[180,-642]},
-  {m:'tug',p:Q(60,150,250,300),n:'Tuğla duvar'},
-  {m:'siv',r:1,p:Q(40,165,60,300)}
- ],nt:['Parapet kapağı içe (teras tarafına) eğimli yapılır, cepheyi kirletmez.','Membran dönüşü kapak altında sonlanır; kapak yoksa sonlandırma profiliyle sabitlenir.','Parapet her yüzden yalıtılarak döşeme alnındaki ısı köprüsü kesilir.'],tg:['parapet','teras','ısı köprüsü']},
+ {id:'ct-09',c:'Çatı',t:'Ters teras çatı parapet detayı',s:'1:10',T:600,Tn:'Parapet',io:1,sheet:1,ex:parEx,bb:[-330,-720,360,310],g:parFull(),nt:['Parapet kapağı içe (teras tarafına) eğimli yapılır, cepheyi kirletmez.','Membran dönüşü kapak altında sonlanır; kapak yoksa sonlandırma profiliyle sabitlenir.','Parapet her yüzden yalıtılarak döşeme alnındaki ısı köprüsü kesilir.'],tg:['parapet','teras','ısı köprüsü']},
  {id:'ct-10',c:'Çatı',t:'Teras çatı süzgeci',s:'1:5',T:415,Tn:'Toplam',g:mx([
   {m:'cak',p:Q(70,-210,300,-160),n:'Çakıl',s:'50 mm'},
   {m:'fol',p:Q(70,-160,300,-158)},
@@ -430,7 +516,6 @@ const stair=()=>{const g=[
  return g};
 
 // Tam detay merdiven (1:10): katmanlar, donatı, ölçüler, kotlar
-const band=(pts,w)=>{const L=[],R=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,pts.length-1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*w/2,ny=dx/l*w/2;L.push([pts[i][0]+nx,pts[i][1]+ny]);R.push([pts[i][0]-nx,pts[i][1]-ny])}return[...L,...R.reverse()]};
 const stairFull=()=>{const R=170,B=280,n=3,E=1150,m=R/B,g=[];
  const p=[[0,0]];for(let k=1;k<=n;k++)p.push([B*(k-1),-R*k],[k<n?B*k:E,-R*k]);p.push([E,-R*n+170],[n*B,-R*n+170],[0,170]);
  g.push({m:'bet',cut:1,p,n:'Betonarme merdiven plağı',s:'150 mm, C30/37',at:[700,-420]});
@@ -1052,9 +1137,9 @@ const T=s=>lng==='en'?((window.EN||{})[s]??s):s;
 // Kesit çizimi. a = katman ekseni, c = enine eksen
 let uid=0;
 function drawG(d,lab){
- const SH=lab&&d.sheet,W=SH?1070:600,H=SH?640:lab?420:400,lc=SH?720:550,all=d.g.flatMap(p=>p.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const SH=lab&&d.sheet,NL=d.g.filter(p=>p.n).length,W=SH?1070:600,H=SH?Math.max(640,NL*32+40):lab?420:400,lc=SH?720:550,all=d.g.flatMap(p=>p.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
  let bx=Math.min(...xs),by=Math.min(...ys),bw=Math.max(...xs)-bx,bh=Math.max(...ys)-by;if(SH&&d.bb)[bx,by,bw,bh]=[d.bb[0],d.bb[1],d.bb[2]-d.bb[0],d.bb[3]-d.bb[1]];
- const[ax,ay,aw,ah]=SH?[16,20,680,600]:lab?[24,44,440,356]:[16,16,568,368];
+ const[ax,ay,aw,ah]=SH?[16,30,680,H-50]:lab?[24,44,440,356]:[16,16,568,368];
  const k=Math.min(aw/bw,ah/bh),ox=ax+(aw-bw*k)/2-bx*k,oy=ay+(ah-bh*k)/2-by*k;
  const TT=([x,y])=>[+(x*k+ox).toFixed(1),+(y*k+oy).toFixed(1)],ps=p=>p.map(q=>TT(q).join(',')).join(' ');
  let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(T(d.t))} ${u('drw')}">`;
