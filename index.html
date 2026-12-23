@@ -215,7 +215,7 @@ tbody tr{cursor:default}tbody tr:hover,tbody tr.on{background:var(--accs)}
     <div class="dw" id="ddraw"></div>
     <div>
       <div class="kv" id="dkv"></div>
-      <div style="overflow-x:auto"><table><thead><tr><th>No</th><th data-en="Layer">Katman</th><th id="dth">Kalınlık</th></tr></thead><tbody id="dtb"></tbody></table></div>
+      <div id="dtw" style="overflow-x:auto"><table><thead><tr><th>No</th><th data-en="Layer">Katman</th><th id="dth">Kalınlık</th></tr></thead><tbody id="dtb"></tbody></table></div>
       <h3 style="font-size:17px;margin-top:18px" data-en="Site notes">Uygulama notları</h3>
       <ul id="dnt"></ul>
       <div class="tags" id="dtg"></div>
@@ -1267,7 +1267,7 @@ const dlg=$('dlg');let cur=null;
 function open(id){
  const d=D.find(x=>x.id===id);if(!d)return;cur=d;
  $('dt').innerHTML=`<small>${d.id.toUpperCase()} · ${esc(T(d.c))} · ${d.s}</small>${esc(T(d.t))}`;
- $('ddraw').innerHTML=draw(d,true);$('ddraw').parentElement.classList.toggle('wide',!!d.sheet);
+ $('ddraw').innerHTML=draw(d,true);$('ddraw').parentElement.classList.toggle('wide',!!d.sheet);$('dtw').hidden=!!d.sheet;
  $('dkv').innerHTML=`<div><b>${fmt(d.T)}</b><span>mm ${esc(T(d.Tn)).toLocaleLowerCase(lng==='en'?'en':'tr')}</span></div><div><b>${d.L.length}</b><span>${u(d.g?'parça':'katman')}</span></div><div><b class="a">${d.U?U2(d.U):d.s}</b><span>${d.U?'U ≈ W/m²K':u('ölçek')}</span></div>`;
  const sub=t=>`<br><span style="color:var(--mut);font-size:13px">${esc(t)}</span>`;
  $('dtb').innerHTML=d.L.map((x,i)=>`<tr data-i="${i}"><td><span class="n">${i+1}</span></td><td>${esc(T(x.n))}${d.g?(x.s?sub(T(x.s)):''):x.n!==M[x.m].n?sub(T(M[x.m].n)):''}${code(x.m)?sub(code(x.m)):''}</td><td>${d.g?esc(T(M[x.m].n)):fmt(x.t)+' mm'}</td></tr>`).join('');
