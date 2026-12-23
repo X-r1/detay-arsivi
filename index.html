@@ -1580,6 +1580,90 @@ D.push(
   nt:['Ek, kirişte momentin en küçük olduğu bölgeye (mesnede yakın) yerleştirilir.','Kamalar karşılıklı çakılarak ek sıkıştırılır, bulonlar sonra sıkılır.','Ek boyu kiriş yüksekliğinin en az üç katı olur; uçlardaki omuzlar kaymayı önler.'],tg:['boy eki','kama','bulon']}
 );
 
+
+// ===== Yangın detayları =====
+const RB2=(g,x0,x1,y0,y1,n,s,dx=150,first=true)=>{const L=first?{n,s,at:[(x0+x1)/2,y1]}:{ref:n};g.push({m:'blt',p:band([[x0,y1],[x1,y1]],7),...L},{m:'blt',p:band([[x0,y0],[x1,y0]],7),ref:n});for(let x=x0+50;x<x1-20;x+=dx)g.push({m:'blt',p:CC(x,y0+9,5),ref:n},{m:'blt',p:CC(x,y1-9,5),ref:n})};
+const sym2=(g,parts)=>{for(const p of parts){g.push(p);g.push({...p,n:undefined,s:undefined,at:undefined,ref:p.n||p.ref,p:p.p.map(([x,y])=>[-x,y])})}};
+D.push(
+ {id:'yg-01',c:'Yangın',t:'Döşemeden plastik boru geçişi, yangın manşeti',s:'1:5',T:200,Tn:'Döşeme',sheet:1,bb:[-470,-560,470,570],g:(()=>{const g=[];
+  sym2(g,[{m:'ser',cut:1,p:Q(-400,-70,-60,-60),n:'Döşeme kaplaması',s:'10 mm',at:[-300,-65]},{m:'sap',p:Q(-400,-60,-60,0),n:'Şap',s:'60 mm',at:[-300,-30]},
+   {m:'kop',p:Q(-60,-70,-55,0),n:'Elastik dolgu',s:'Şap ile boru arası',at:[-57,-35]},
+   {m:'bet',cut:1,p:Q(-400,0,-75,200),n:'Betonarme döşeme',s:'200 mm, REI 90 (örnek)',at:[-300,100]},
+   {m:'sap',p:Q(-75,0,-55,200),n:'Yangın harcı',s:'Boru çevresi boşluk tam dolu',at:[-65,100]},
+   {m:'siv',p:Q(-400,200,-95,212),n:'Tavan sıvası',at:[-300,206]},
+   {m:'alu',cut:1,p:[[-95,200],[-55,200],[-55,262],[-95,262]],n:'Yangın manşeti',s:'Çelik gövde, döşeme altına dübelli',at:[-90,258]},
+   {m:'pur',p:Q(-90,204,-57,258),n:'Isıyla genleşen dolgu',s:'Yangında boruyu ezerek deliği kapatır',at:[-73,231]},
+   {m:'blt',r:1,p:Q(-82,150,-78,204),n:'Manşet dübeli',s:'Çelik dübel, en az 3 adet',at:[-80,170]},
+   {m:'pvc',cut:1,r:1,p:Q(-55,-520,-50,540),n:'Plastik boru',s:'PVC Ø110',at:[-52,-300]}]);
+  RB2(g,-390,-95,25,175,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',120);RB2(g,95,390,25,175,'Döşeme donatısı','',120,false);return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-550],[0,560],''));
+   o.push(X.dH([-75,75],-110,['Ø150']),X.ln([-75,0],[-75,-120],.4),X.ln([75,0],[75,-120],.4));
+   o.push(X.dH([-55,55],560,['Ø110'],14));
+   o.push(X.dV([-70,0,200],-430,['70','200']),X.ln([-400,-70],[-440,-70],.4),X.ln([-400,200],[-440,200],.4));
+   o.push(X.dV([200,262],140,['62'],14),X.ln([95,262],[150,262],.4));
+   o.push(X.brk([-400,-80],[-400,220]),X.brk([400,-80],[400,220]),X.brk([-55,-520],[55,-520]),X.brk([-55,540],[55,540]),X.tx([-460,560],'1:5','start'));return o.join('')},
+  nt:['Manşet, borunun çapına ve malzemesine göre onaylı yangın sınıfında seçilir; montaj üretici talimatına göre yapılır.','Boru çevresindeki boşluk yangın harcıyla tam doldurulur; manşet bu harcın altına dübellenir.','Yangın bölmesini geçen her boruya geçiş etiketi konur ve geçişler projede numaralanır.'],tg:['yangın manşeti','boru geçişi','yangın bölmesi']},
+ {id:'yg-02',c:'Yangın',t:'Duvardan kablo tavası geçişi',s:'1:5',T:200,Tn:'Duvar',io:['Bölme A','Bölme B'],sheet:1,bb:[-470,-440,670,480],g:[
+  {m:'bet',cut:1,r:1,p:Q(0,-400,200,-100),n:'Betonarme duvar',s:'200 mm, EI 90 (örnek)',at:[100,-300]},{m:'bet',cut:1,r:1,p:Q(0,100,200,400),ref:'Betonarme duvar'},
+  {m:'tas',cut:1,p:Q(0,-100,200,100),n:'Kaplamalı taşyünü levha',s:'2 × 50 mm, yüzleri yangın boyalı',at:[100,-60]},
+  {m:'kop',p:Q(0,-100,200,-94),n:'Yangın mastiği',s:'Levha ile duvar ve kablolar arası',at:[150,-97]},{m:'kop',p:Q(0,94,200,100),ref:'Yangın mastiği'},
+  {m:'cel',cut:1,p:Q(-420,40,620,46),n:'Kablo tavası',s:'Galvaniz, delikli',at:[-300,43]},{m:'cel',p:Q(-420,-20,620,-16),ref:'Kablo tavası'},
+  {m:'pvc',p:Q(-420,10,620,22),n:'Kablolar',s:'Tava üzerinde, demet hâlinde',at:[-300,16]},{m:'pvc',p:Q(-420,24,620,38),ref:'Kablolar'},
+  {m:'mem',p:Q(-200,6,0,10),n:'Ablatif kaplama',s:'Kablolara iki yanda 200 mm',at:[-100,8]},{m:'mem',p:Q(200,6,400,10),ref:'Ablatif kaplama'},
+  {m:'blt',r:1,p:Q(-302,-200,-298,-20),n:'Tava askısı',s:'Dişli çubuk, geçişten en fazla 500 mm',at:[-300,-120]},{m:'blt',r:1,p:Q(498,-200,502,-20),ref:'Tava askısı'}
+ ],ex:TT=>{const X=SX(TT),o=[];
+  o.push(X.dV([-100,100],260,['200'],14),X.ln([200,-100],[270,-100],.4),X.ln([200,100],[270,100],.4));
+  o.push(X.dH([0,200],440,['200']),X.dH([-200,0],-150,['200']),X.dH([200,400],-150,['200']),X.ln([-200,6],[-200,-160],.4),X.ln([400,6],[400,-160],.4));
+  o.push(X.brk([0,-400],[200,-400]),X.brk([0,400],[200,400]),X.brk([-420,-30],[-420,60]),X.brk([620,-30],[620,60]),X.tx([-460,470],'1:5','start'));return o.join('')},
+  nt:['Geçiş, sistemin onaylı test raporundaki kablo tipi, demet çapı ve doluluk sınırları içinde yapılır.','Kablolara levhanın iki yanında en az 200 mm ablatif kaplama sürülür.','Sonradan eklenen kablolar için levha kesilip yeniden mastiklenir ve geçiş etiketi güncellenir.'],tg:['kablo geçişi','yangın levhası','EI']},
+ {id:'yg-03',c:'Yangın',t:'Yangın duvarının çatıyla birleşimi',s:'1:10',T:200,Tn:'Duvar',io:['Bina A','Bina B'],sheet:1,bb:[-950,-760,950,450],g:(()=>{const g=[];
+  g.push({m:'bet',cut:1,r:1,p:Q(-100,-664,100,400),n:'Yangın duvarı',s:'Betonarme 200 mm, REI 90 (örnek)',at:[0,250]});
+  for(let y=-620;y<=360;y+=140)g.push({m:'blt',p:CC(-70,y,6),...(y===-60?{n:'Duvar donatısı',s:'Ø12/20 iki yüzde, örnek',at:[-70,y]}:{ref:'Duvar donatısı'})},{m:'blt',p:CC(70,y,6),ref:'Duvar donatısı'});
+  sym2(g,[{m:'bet',cut:1,p:Q(-900,0,-100,200),n:'Betonarme döşeme',s:'200 mm',at:[-700,100]},
+   {m:'fol',p:Q(-900,-3,-100,0),n:'Buhar kesici',at:[-750,-1.5]},
+   {m:'tas',cut:1,p:Q(-900,-150,-108,-3),n:'Taşyünü çatı levhası',s:'150 mm, yanmaz (A1)',at:[-600,-80]},
+   {m:'mem',p:Q(-900,-158,-108,-150),n:'Su yalıtım membranı',s:'2 kat',at:[-500,-154]},
+   {m:'mem',r:1,p:Q(-108,-450,-100,-150),n:'Membran yukarı dönüşü',s:'Duvara en az 300 mm',at:[-104,-300]},
+   {m:'alu',p:Q(-112,-466,-100,-450),n:'Sonlandırma profili',s:'Vidalı, mastikli',at:[-106,-458]},
+   {m:'kop',p:Q(-116,-476,-104,-466),n:'Mastik',s:'Profil üstünde',at:[-110,-471]}]);
+  g.push({m:'alu',cut:1,p:[[-120,-684],[120,-684],[120,-620],[114,-620],[114,-678],[-114,-678],[-114,-620],[-120,-620]],n:'Duvar başlığı',s:'Alüminyum, iki yanda damlalık',at:[0,-681]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([-664,-158],-200,['≥ 500']),X.ln([-120,-664],[-210,-664],.4),X.ln([-900,-158],[-210,-158],.0));
+   o.push(X.dV([-158,0,200],-860,['158','200']),X.ln([-900,-158],[-870,-158],.4));
+   o.push(X.dH([-100,100],-720,['200']),X.ln([-100,-684],[-100,-730],.4),X.ln([100,-684],[100,-730],.4));
+   o.push(X.brk([-900,-170],[-900,210]),X.brk([900,-170],[900,210]),X.brk([-100,400],[100,400]),X.tx([-940,440],'1:10','start'));return o.join('')},
+  nt:['Yangın duvarı çatı kaplamasının üstüne yükseltilir; yükseklik yerel yangın yönetmeliğine göre belirlenir (çizimde örnek 500 mm).','Duvarın her iki yanında çatı yalıtımı yanmaz (A1) malzemeden seçilir.','Duvar başlığı ve membran dönüşleri duvarın yangın direncini azaltmayacak şekilde mekanik tespitle yapılır.'],tg:['yangın duvarı','çatı','REI']},
+ {id:'yg-04',c:'Yangın',t:'Çelik kolonun alçıpanla yangın kaplaması (plan)',s:'1:5',T:260,Tn:'Kaplama',sheet:1,bb:[-200,-200,250,220],g:(()=>{const g=[];
+  g.push({m:'cel',cut:1,p:Q(-100,-95,100,-85),n:'Çelik kolon (HEA 200)',s:'Başlık 200 × 10 mm',at:[-60,-90]},{m:'cel',cut:1,p:Q(-100,85,100,95),ref:'Çelik kolon (HEA 200)'},{m:'cel',cut:1,p:Q(-3.25,-85,3.25,85),ref:'Çelik kolon (HEA 200)'});
+  const L1=[Q(-115,-110,100,-95),Q(100,-110,115,95),Q(-100,95,115,110),Q(-115,-95,-100,110)],L2=[Q(-130,-125,115,-110),Q(115,-125,130,110),Q(-115,110,130,125),Q(-130,-110,-115,125)];
+  L1.forEach((p,i)=>g.push({m:'alp',cut:1,r:i%2,p,...(i?{ref:'Yangına dayanıklı alçıpan, 1. kat'}:{n:'Yangına dayanıklı alçıpan, 1. kat',s:'15 mm, tip F / A2',at:[0,-102]})}));
+  L2.forEach((p,i)=>g.push({m:'alp',cut:1,r:i%2,p,...(i?{ref:'Yangına dayanıklı alçıpan, 2. kat'}:{n:'Yangına dayanıklı alçıpan, 2. kat',s:'15 mm, derzleri şaşırtmalı',at:[0,-118]})}));
+  for(const[x,y]of[[-100,-85],[100,-85],[100,85],[-100,85]])g.push({m:'cel',p:Q(x-(x>0?0:4),y-(y>0?0:10),x+(x>0?4:0),y+(y>0?10:0)),...(x<0&&y<0?{n:'Kaplama tutucu klips',s:'Başlık ucuna geçer',at:[x-2,y-5]}:{ref:'Kaplama tutucu klips'})});
+  for(const[x,y]of[[-130,-125],[130,-125],[130,125],[-130,125]])g.push({m:'alu',p:[[x,y],[x+(x<0?14:-14),y],[x+(x<0?14:-14),y+(y<0?2:-2)],[x+(x<0?2:-2),y+(y<0?2:-2)],[x+(x<0?2:-2),y+(y<0?14:-14)],[x,y+(y<0?14:-14)]],...(x<0&&y<0?{n:'Köşe profili',s:'Delikli, alçı macunla kapatılır',at:[x+4,y+4]}:{ref:'Köşe profili'})});
+  for(const[x,y]of[[-60,-118],[60,-118],[123,0],[-123,0],[60,118],[-60,118]])g.push({m:'blt',p:CC(x,y,2.5,8),...(x===-60&&y===-118?{n:'Vida',s:'İkinci kat birinci kata zımbalanır',at:[x,y]}:{ref:'Vida'})});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([-130,-100,100,130],165,['30','200','30']),X.ln([-130,125],[-130,175],.4),X.ln([130,125],[130,175],.4));
+   o.push(X.dV([-125,-95,95,125],185,['30','190','30'],14),X.ln([130,-125],[195,-125],.4),X.ln([130,125],[195,125],.4));
+   o.push(X.tx([0,-165],lng==='en'?'R 90 (sample, to the tested system)':'R 90 (örnek, test edilmiş sisteme göre)'),X.tx([-190,210],'1:5','start'));return o.join('')},
+  nt:['Kaplama kalınlığı kolonun kesit faktörüne (A/V) ve istenen yangın süresine göre üretici tablosundan seçilir.','İki kat levhanın derzleri en az 150 mm şaşırtılır; ikinci kat birinci kata zımbalanır.','Kaplama döşemeden döşemeye kesintisiz devam eder; tepede ve dipte boşluk kalmaz.'],tg:['yangın kaplaması','alçıpan','çelik kolon']},
+ {id:'yg-05',c:'Yangın',t:'Çelik kirişte yangın boyası',s:'1:5',T:300,Tn:'Kiriş',sheet:1,bb:[-470,-200,470,390],g:(()=>{const g=[];
+  g.push({m:'bet',cut:1,p:Q(-400,-150,400,0),n:'Betonarme döşeme',s:'150 mm',at:[-300,-75]});
+  RB2(g,-390,390,-130,-20,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',140);
+  g.push({m:'blt',r:1,p:Q(-9,-100,9,0),n:'Kayma çivisi',s:'Ø19',at:[0,-50]},{m:'blt',p:Q(-15,-110,15,-100),ref:'Kayma çivisi'});
+  g.push({m:'cel',cut:1,p:Q(-75,0,75,10.7),n:'Çelik kiriş (IPE 300)',s:'S275',at:[-50,5]},{m:'cel',cut:1,p:Q(-3.55,10.7,3.55,289.3),ref:'Çelik kiriş (IPE 300)'},{m:'cel',cut:1,p:Q(-75,289.3,75,300),ref:'Çelik kiriş (IPE 300)'});
+  const t=4,C=[Q(-75-t,0,-75,10.7+t),Q(75,0,75+t,10.7+t),Q(-75-t,10.7,-3.55,10.7+t),Q(3.55,10.7,75+t,10.7+t),Q(-3.55-t,10.7+t,-3.55,289.3-t),Q(3.55,10.7+t,3.55+t,289.3-t),Q(-75-t,289.3-t,-3.55,289.3),Q(3.55,289.3-t,75+t,289.3),Q(-75-t,289.3-t,-75,300+t),Q(75,289.3-t,75+t,300+t),Q(-75,300,75,300+t)];
+  C.forEach((p,i)=>g.push({m:'mem',p,...(i?{ref:'Yangın boyası (intümesan)'}:{n:'Yangın boyası (intümesan)',s:'Kuru film kalınlığı hesaba göre; ölçeksiz gösterildi',at:[-77,5]})}));
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dV([0,300],140,['300'],14),X.ln([79,300],[150,300],.4),X.ln([79,0],[150,0],.4));
+   o.push(X.dH([-75,75],350,['150'],14),X.dV([-150,0],-430,['150']),X.ln([-400,-150],[-440,-150],.4),X.ln([-400,0],[-440,0],.4));
+   o.push(X.tx([95,180],lng==='en'?'Swells many times its thickness':'Yangında kat kat köpürür','start'));
+   o.push(X.brk([-400,-160],[-400,10]),X.brk([400,-160],[400,10]),X.tx([-460,380],'1:5','start'));return o.join('')},
+  nt:['Boya kalınlığı kesit faktörüne, kritik sıcaklığa ve istenen yangın süresine göre üreticinin onaylı tablosundan belirlenir.','Yüzey kumlanır, uyumlu astar sürülür; kuru film kalınlığı ölçülerek kayıt altına alınır.','Döşemeye temas eden üst başlık yüzü boyanmaz; dış ortamda koruyucu son kat gerekir.'],tg:['intümesan','yangın boyası','çelik kiriş']}
+);
+
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
