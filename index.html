@@ -3531,7 +3531,7 @@ function i18n(){
 // Hero
 function drawHero(){
  $('heroDraw').innerHTML=draw(H0,'hero');
- $('heroLeg').innerHTML=H0.L.map(x=>`<li>${esc(T(x.n))}, ${fmt(x.t)} mm</li>`).join('');
+ $('heroLeg').innerHTML=H0.L.map(x=>`<li>${esc(T(x.n))}${H0.g?(x.s?', '+esc(T(x.s)):''):`, ${fmt(x.t)} mm`}</li>`).join('');
  $('heroTb').innerHTML=`<div class="t">${esc(T(H0.t))}</div><div><small>${u('Pafta')}</small>${H0.id.toUpperCase()}</div><div><small>${u('Ölçek')}</small>${H0.s}</div><div><small>${esc(T('Toplam'))}</small>${fmt(H0.T)} mm</div><div><small>U ≈</small>${U2(H0.U)} W/m²K</div>`;
  $('stats').innerHTML=[[D.length,u('sD')],[CATS.length-1,u('sC')],[Object.keys(REG).length,u('sR')]].map(([b,x])=>`<div><b>${b}</b><span>${x}</span></div>`).join('');
 }
