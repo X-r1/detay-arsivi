@@ -1109,5 +1109,18 @@ window.EN={
 "Parapet düşey donatısı": "Parapet vertical bars",
 "Ø10/20 iki yüzde, örnek": "Ø10 at 200 both faces, sample",
 "Yatay donatı": "Horizontal bars",
-"Ø8/20, örnek": "Ø8 at 200, sample"
+"Ø8/20, örnek": "Ø8 at 200, sample",
+"120 × 120 × 12 mm, galvaniz": "120 × 120 × 12 mm, galvanised",
+"Kapak rozeti": "Cover rosette",
+"Paslanmaz, plakayı örter": "Stainless, covers the plate",
+"M10, betona en az 90 mm, örnek": "M10, at least 90 mm into concrete, sample",
+"40 × 40 × 3 kutu profil": "40 × 40 × 3 box section",
+"Ø50 paslanmaz boru, tutulabilir": "Ø50 stainless tube, graspable",
+"Alt kuşak": "Bottom rail",
+"30 × 30 kutu profil": "30 × 30 box section",
+"Dolgu çubukları": "Infill balusters",
+"Ø16, eksen aralığı 110 mm (örnek)": "Ø16 at 110 mm centres (sample)",
+"Korkuluk dikmeleri taban plakasıyla betona kimyasal ankrajla bağlanır; plaka mermer döşenmeden önce kotuna oturtulur, mermer plaka çevresinde kesilir ve rozetle kapatılır.": "Balustrade posts are fixed to the concrete through base plates with chemical anchors; the plate is set to level before the marble is laid, the marble is cut around it and a rosette covers the joint.",
+"Korkuluk yüksekliği (burada merdivende 900, sahanlıkta 1000 mm) ve dolgu çubukları arasındaki boşluk yürürlükteki yönetmeliğe göre kontrol edilir; dikme ve ankrajlar yatay itme yüküne göre boyutlanır.": "Guarding height (here 900 mm on the flight and 1000 mm on the landing) and the gap between balusters are checked against current regulations; posts and anchors are sized for the horizontal barrier load.",
+"küpeşte": "handrail"
 };

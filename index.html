@@ -538,6 +538,20 @@ const stairFull=()=>{const R=170,B=280,n=3,E=1150,m=R/B,g=[];
  for(let x=60;x<n*B-20;x+=150){const y=145-m*x-15;g.push({m:'blt',p:C(x,y,5,10),...(x===510?{n:'Dağıtma donatısı',s:'Ø8/25, örnek',at:[x,y]}:{})})}
  for(const x of[-280,-130]){g.push({m:'blt',p:C(x,130,5,10)})}
  for(const x of[920,1060]){g.push({m:'blt',p:C(x,145-m*n*B-15,5,10)})}
+ // Korkuluk (görünüş): dikme, taban plakası, ankraj, küpeşte, alt kuşak, dolgu çubukları
+ const yn=x=>x<=510?-220-m*(x+50):-560;
+ const yh=x=>x<=510?yn(x)-875:x>=560?-1535:-1435-100*((x-510)/50);
+ const yb=x=>x<=510?yn(x)-100:-660;
+ const posts=[[100,-220],[380,-390],[720,-560],[1060,-560]];
+ posts.forEach(([x,y],i)=>{const L=i===0;
+  for(const dx of[-38,38])g.push({m:'blt',r:1,p:Q(x+dx-5,y-16,x+dx+5,y+110),...(L&&dx<0?{n:'Kimyasal ankraj',s:'M10, betona en az 90 mm, örnek',at:[x+dx,y+80]}:{})});
+  g.push({m:'cel',vw:1,p:Q(x-60,y-12,x+60,y),...(L?{n:'Taban plakası',s:'120 × 120 × 12 mm, galvaniz',at:[x+50,y-6]}:{})});
+  g.push({m:'cel',vw:1,p:[[x-34,y-12],[x+34,y-12],[x+26,y-30],[x-26,y-30]],...(L?{n:'Kapak rozeti',s:'Paslanmaz, plakayı örter',at:[x-22,y-21]}:{})});
+  g.push({m:'cel',vw:1,r:1,p:Q(x-20,yh(x)+25,x+20,y-30),...(L?{n:'Korkuluk dikmesi',s:'40 × 40 × 3 kutu profil',at:[x,y-300]}:{})});
+ });
+ g.push({m:'cel',vw:1,p:band([[-110,yh(-110)],[510,yh(510)],[560,yh(560)],[1130,yh(1130)]],50),n:'Küpeşte',s:'Ø50 paslanmaz boru, tutulabilir',at:[300,yh(300)]});
+ g.push({m:'cel',vw:1,p:band([[-90,yb(-90)],[510,yb(510)],[1110,-660]],30),n:'Alt kuşak',s:'30 × 30 kutu profil',at:[250,yb(250)]});
+ for(let x=-40;x<=1090;x+=110){if(posts.some(([px])=>Math.abs(px-x)<40))continue;g.push({m:'cel',vw:1,r:1,p:Q(x-8,yh(x)+25,x+8,yb(x)-15),...(x===290?{n:'Dolgu çubukları',s:'Ø16, eksen aralığı 110 mm (örnek)',at:[x,(yh(x)+yb(x))/2]}:{})})}
  return g};
 const stairEx=(TT,lw)=>{const R=170,B=280,m=R/B,f=12,P=q=>TT(q).join(','),o=[];
  const tx=(q,t,a='middle',rot=0)=>{const[x,y]=TT(q);return `<text x="${x}" y="${y}" font-size="${f}" font-family="Inter,sans-serif" fill="currentColor" text-anchor="${a}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`};
@@ -552,7 +566,7 @@ const stairEx=(TT,lw)=>{const R=170,B=280,m=R/B,f=12,P=q=>TT(q).join(','),o=[];
  // Basamak genişliği zinciri
  const nx=[-50,230,510];nx.forEach((x,i)=>{o.push(ext([x,-170*(i+1)-50],[x,-740]))});
  o.push(dH(-50,230,-720,String(B)),dH(230,510,-720,String(B)));
- o.push(tx([230,-790],lng==='en'?'2R + G = 2 × 170 + 280 = 620':'2R + B = 2 × 170 + 280 = 620'));
+ o.push(tx([-50,-1610],lng==='en'?'2R + G = 2 × 170 + 280 = 620':'2R + B = 2 × 170 + 280 = 620','start'));
  // Plak kalınlığı (dik)
  const p1=[420,170-m*420],nn=[-m/Math.hypot(1,m),-1/Math.hypot(1,m)],p2=[p1[0]+145*nn[0],p1[1]+145*nn[1]];
  o.push(`<path d="M${P(p1)}L${P(p2)}" stroke="currentColor" stroke-width=".6"/>`,tick(p1),tick(p2),tx([p2[0]-20,p2[1]-14],'150','end'));
@@ -564,6 +578,10 @@ const stairEx=(TT,lw)=>{const R=170,B=280,m=R/B,f=12,P=q=>TT(q).join(','),o=[];
  // Kırık çizgiler ve ölçek
  const brk=(x,y1,y2)=>{const a=TT([x,y1]),b=TT([x,y2]),m2=(a[1]+b[1])/2;return `<polyline points="${a[0]},${a[1]-6} ${a[0]},${m2-6} ${a[0]+6},${m2-2} ${a[0]-6},${m2+2} ${a[0]},${m2+6} ${b[0]},${b[1]+6}" fill="none" stroke="currentColor" stroke-width=".8"/>`};
  o.push(brk(-350,-50,185),brk(1150,-560,-325));
+ // Korkuluk yükseklikleri
+ o.push(dV(-390,-1290,230,'900'),ext([230,-1290],[290,-1290]));
+ o.push(dV(-560,-1560,895,'1000'),ext([895,-1560],[960,-1560]));
+ o.push(tx([-50,-1650],lng==='en'?'Handrail height is measured vertically from the pitch line (nosings)':'Korkuluk yüksekliği basamak burnu hizasından düşey ölçülür','start'));
  o.push(tx([-500,260],'1:10','start'));
  return o.join('')};
 D.push(
@@ -609,7 +627,7 @@ D.push(
   {m:'mem',p:Q(-260,115,550,123),n:'Su yalıtım membranı',s:'2 kat, kanal altından geçer',at:[420,119]},
   {m:'bet',p:Q(-260,123,550,273),n:'Betonarme döşeme'}
  ],nt:['Eşiksiz geçişte eşik önündeki drenaj kanalı zorunludur; yoksa dış kot en az 50 mm düşürülür.','Kanat kaldırılarak sürüldüğü için ray contaları kapalı konumda sürekli baskıdadır.','Gömme eşik altı, ısı köprüsünü kesmek için yük taşıyan yalıtımla doldurulur.'],tg:['sürme kapı','eşiksiz','drenaj kanalı']},
- {id:'mr-01',c:'Merdiven',t:'Betonarme merdiven, mermer kaplama',s:'1:10',T:170,Tn:'Rıht',g:stairFull(),sheet:1,ex:stairEx,bb:[-560,-820,1260,290],nt:['Donatı çapları ve aralıkları örnektir; statik projeye göre belirlenir. Paspayı en az 25 mm.','Mermer harç yatağına tam yatırılır; rıht kaplaması alttaki basamağın üstüne oturur, basamak burnu rıhtın 20 mm önüne taşar.','Basamak boyutları 2R + B = 60–64 cm kuralıyla seçilir: burada 2×17 + 28 = 62 cm.','Burun taşkını 20–30 mm, kaydırmaz şerit burundan 10–30 mm geride gömülür.','Kaplama derzleri rıht ve basamakta aynı hizada tutulur.'],tg:['merdiven','basamak','rıht','tam detay','donatı']},
+ {id:'mr-01',c:'Merdiven',t:'Betonarme merdiven, mermer kaplama',s:'1:10',T:170,Tn:'Rıht',g:stairFull(),sheet:1,ex:stairEx,bb:[-560,-1700,1260,290],H:900,nt:['Korkuluk dikmeleri taban plakasıyla betona kimyasal ankrajla bağlanır; plaka mermer döşenmeden önce kotuna oturtulur, mermer plaka çevresinde kesilir ve rozetle kapatılır.','Korkuluk yüksekliği (burada merdivende 900, sahanlıkta 1000 mm) ve dolgu çubukları arasındaki boşluk yürürlükteki yönetmeliğe göre kontrol edilir; dikme ve ankrajlar yatay itme yüküne göre boyutlanır.','Donatı çapları ve aralıkları örnektir; statik projeye göre belirlenir. Paspayı en az 25 mm.','Mermer harç yatağına tam yatırılır; rıht kaplaması alttaki basamağın üstüne oturur, basamak burnu rıhtın 20 mm önüne taşar.','Basamak boyutları 2R + B = 60–64 cm kuralıyla seçilir: burada 2×17 + 28 = 62 cm.','Burun taşkını 20–30 mm, kaydırmaz şerit burundan 10–30 mm geride gömülür.','Kaplama derzleri rıht ve basamakta aynı hizada tutulur.'],tg:['korkuluk','küpeşte','merdiven','basamak','rıht','tam detay','donatı']},
  {id:'dv-08',c:'Duvar',t:'Dilatasyon derzi (plan)',s:'1:5',T:355,Tn:'Duvar',io:1,g:sw([
   {m:'bet',p:Q(-350,15,-25,265),n:'Betonarme perde, A bloğu',at:[-190,140]},
   {m:'bet',p:Q(25,15,350,265),n:'Betonarme perde, B bloğu',at:[190,140]},
@@ -1137,13 +1155,13 @@ const T=s=>lng==='en'?((window.EN||{})[s]??s):s;
 // Kesit çizimi. a = katman ekseni, c = enine eksen
 let uid=0;
 function drawG(d,lab){
- const SH=lab&&d.sheet,NL=d.g.filter(p=>p.n).length,W=SH?1070:600,H=SH?Math.max(640,NL*32+40):lab?420:400,lc=SH?720:550,all=d.g.flatMap(p=>p.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const SH=lab&&d.sheet,NL=d.g.filter(p=>p.n).length,W=SH?1070:600,H=SH?Math.max(640,NL*32+40,d.H||0):lab?420:400,lc=SH?720:550,all=d.g.flatMap(p=>p.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
  let bx=Math.min(...xs),by=Math.min(...ys),bw=Math.max(...xs)-bx,bh=Math.max(...ys)-by;if(SH&&d.bb)[bx,by,bw,bh]=[d.bb[0],d.bb[1],d.bb[2]-d.bb[0],d.bb[3]-d.bb[1]];
  const[ax,ay,aw,ah]=SH?[16,30,680,H-50]:lab?[24,44,440,356]:[16,16,568,368];
  const k=Math.min(aw/bw,ah/bh),ox=ax+(aw-bw*k)/2-bx*k,oy=ay+(ah-bh*k)/2-by*k;
  const TT=([x,y])=>[+(x*k+ox).toFixed(1),+(y*k+oy).toFixed(1)],ps=p=>p.map(q=>TT(q).join(',')).join(' ');
  let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(T(d.t))} ${u('drw')}">`;
- for(const p of d.g){const pp=ps(p.p),kp=pk(p.m);let f=`fill="url(#p-${kp}-${p.r?'v':'h'})"`,z='';
+ for(const p of d.g){const pp=ps(p.p),kp=pk(p.m);let f=p.vw?'fill="none"':`fill="url(#p-${kp}-${p.r?'v':'h'})"`,z='';
   if(SPEC.has(kp)){const sc=p.p.map(TT),X=sc.map(q=>q[0]),Y=sc.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),cid='z'+(uid++);
    const ls=p.r?spec(kp,x1-x0,y1-y0).map(l=>l.map(([a,b])=>[x0+b,y0+a])):spec(kp,y1-y0,x1-x0).map(l=>l.map(([a,b])=>[x0+a,y0+b]));
    z=`<clipPath id="${cid}"><polygon points="${pp}"/></clipPath><g clip-path="url(#${cid})">${ls.map(l=>`<polyline points="${l.map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`).join('')}</g>`;f='fill="none"'}
