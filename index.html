@@ -1459,6 +1459,127 @@ D.push(
   {m:'cel',p:Q(-300,228,300,240)}
  ],nt:['Z aşıklar mesnetlerde bindirmeli yapılarak sürekli kiriş gibi çalıştırılır.','Aşıkların yanal burkulmasını önlemek için açıklık ortalarında gergi çubukları konur.','Kulak levhası makasa atölyede kaynaklanır; şantiyede yalnız bulonlu birleşim yapılır.'],tg:['aşık','makas','Z profil']}
 );
+
+// ===== Ahşap birleşimleri, tam pafta =====
+const clt=(x0,y0,x1,y1,k,vert,n,s,at)=>{const g=[];for(let i=0;i<k;i++){const p=vert?Q(x0+(x1-x0)*i/k,y0,x0+(x1-x0)*(i+1)/k,y1):Q(x0,y0+(y1-y0)*i/k,x1,y0+(y1-y0)*(i+1)/k);g.push({m:'ahs',cut:1,r:(i%2?1:0)^(vert?1:0),p,...(i===0?{n,s,at}:{ref:n})})}return g};
+const ahX={};
+D.push(
+ {id:'ah-01',c:'Ahşap',t:'Zıvanalı geçme, kavelalı',s:'1:2',T:120,Tn:'Kolon',sheet:1,bb:[-140,-340,540,380],g:[
+  {m:'ahs',cut:1,r:1,p:Q(-60,-300,60,300),n:'Kolon',s:'120×120 mm, masif',at:[-40,-200]},
+  {m:'ahs',cut:1,p:Q(60,-100,400,100),n:'Kiriş',s:'100×200 mm, masif veya lamine',at:[300,40]},
+  {m:'ahs',cut:1,p:Q(-20,-70,60,70),n:'Zıvana dili',s:'Kiriş kalınlığının 1/3’ü, 80 mm derin',at:[10,40]},
+  {m:'hav',p:Q(-23,-70,-20,70),n:'Uç boşluğu',s:'2–3 mm, rötre payı',at:[-21.5,-40]},
+  {m:'ahs',cut:1,p:C(20,0,10),n:'Ahşap kavela',s:'Ø20 meşe, 2 mm kaçık delikle sıkıştırır',at:[20,0]}
+ ],ex:TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[0,-330],[0,340],''));
+  o.push(X.dV([-100,-70,70,100],440,['30','140','30'],14),X.ln([400,-100],[450,-100],.4),X.ln([400,100],[450,100],.4));
+  o.push(X.dH([-20,20,60],-140,['40','40']),X.ln([-20,-70],[-20,-150],.4),X.ln([60,-100],[60,-150],.4));
+  o.push(X.dH([-60,60],330,['120']));
+  o.push(X.brk([-60,-300],[60,-300]),X.brk([-60,300],[60,300]),X.brk([400,-100],[400,100]),X.tx([-130,370],'1:2','start'));return o.join('')},
+  nt:['Zıvana kalınlığı kirişin yaklaşık 1/3’ü, omuzlar en az 25–30 mm bırakılır.','Kavela deliği zıvanada 2 mm kaçık açılır; kavela çakılınca omuzlar sıkıca oturur.','Kuru ahşap (nem %15 altı) kullanılır; dış ortamda zıvana tepesi su toplamayacak şekilde korunur.'],tg:['zıvana','kavela','geleneksel']},
+ {id:'ah-02',c:'Ahşap',t:'Kırlangıç kuyruklu kiriş geçmesi (plan)',s:'1:2',T:120,Tn:'Ana kiriş',sheet:1,bb:[-150,-340,470,340],g:[
+  {m:'ahs',cut:1,r:1,p:Q(-60,-300,60,300),n:'Ana kiriş',s:'120×240 mm',at:[-40,-200]},
+  {m:'ahs',cut:1,p:Q(60,-50,400,50),n:'Tali kiriş',s:'100×160 mm',at:[300,0]},
+  {m:'ahs',cut:1,p:[[60,-35],[0,-50],[0,50],[60,35]],n:'Kırlangıç kuyruğu',s:'1:6 eğim, 60 mm derin',at:[30,-25]},
+  {m:'hav',p:Q(-3,-50,0,50),n:'Uç boşluğu',s:'2–3 mm, rötre payı',at:[-1.5,20]},
+  {m:'blt',p:CC(30,10,5,10),n:'Güvenlik vidası',s:'Ø8 tam dişli, üstten, kuyruğu tutar',at:[30,10]}
+ ],ex:TT=>{const X=SX(TT),o=[];
+  o.push(X.dH([0,60],-90,['60']),X.ln([0,-50],[0,-100],.4),X.ln([60,-50],[60,-100],.4));
+  o.push(X.dV([-50,50],-110,['100']),X.ln([0,-50],[-120,-50],.4),X.ln([0,50],[-120,50],.4));
+  o.push(X.dV([-35,35],100,['70'],14),X.tx([35,80],'1:6'));
+  o.push(X.brk([-60,-300],[60,-300]),X.brk([-60,300],[60,300]),X.brk([400,-50],[400,50]),X.tx([-140,330],'1:2','start'));return o.join('')},
+  nt:['Kırlangıç eğimi sert ağaçta 1:8, yumuşak ağaçta 1:6 alınır.','Kuyruk yuvası kuyruktan dar kesilmez; sıkılık eğimle sağlanır.','Kuyruğun yerinden kalkmaması için üstten tam dişli güvenlik vidası atılır.'],tg:['kırlangıç','geçme','plan']},
+ {id:'ah-03',c:'Ahşap',t:'Gizli çelik levhalı kiriş-kolon bağlantısı',s:'1:5',T:200,Tn:'Kolon',sheet:1,bb:[-190,-560,910,560],g:[
+  {m:'ahs',cut:1,r:1,p:Q(-100,-500,100,500),n:'Lamine kolon',s:'200×200 mm, GL24h',at:[-50,350]},
+  {m:'ahs',cut:1,p:Q(112,-200,800,200),n:'Lamine kiriş',s:'160×400 mm, GL24h',at:[600,0]},
+  {m:'cel',p:Q(112,-170,370,170),n:'Gizli levha',s:'10 mm, kiriş yarığında',at:[340,-140]},
+  {m:'cel',cut:1,p:Q(100,-180,112,180),n:'Alın levhası',s:'12 mm, gizli levhaya kaynaklı',at:[106,150]},
+  ...bH(-100,112,-120,{d:8,h:16,n:'Bulon',s:'M16, kolondan geçen, pullu'}),...bH(-100,112,120,{d:8,h:16}),
+  ...[160,230,300].flatMap(x=>[-90,90].map((y,i)=>({m:'blt',p:CC(x,y,6,12),...(x===230&&i===0?{n:'Çelik pim',s:'Ø12, levha ve ahşaptan geçer',at:[x,y]}:{ref:'Çelik pim'})}))),
+  {m:'ahs',p:Q(104,195,112,200),n:'Ahşap tıpa',s:'Pim uçlarını yangına karşı örter',at:[108,197]}
+ ],ex:TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[0,-540],[0,540],'1'));
+  o.push(X.dH([112,160,230,300,370],-250,['48','70','70','70']),X.ln([112,-200],[112,-260],.4),X.ln([370,-170],[370,-260],.4));
+  o.push(X.dV([-200,-90,90,200],850,['110','180','110'],14),X.ln([800,-200],[860,-200],.4),X.ln([800,200],[860,200],.4));
+  o.push(X.dH([-100,100],540,['200']));
+  o.push(X.brk([-100,-500],[100,-500]),X.brk([-100,500],[100,500]),X.brk([800,-200],[800,200]),X.tx([-180,550],'1:5','start'));return o.join('')},
+  nt:['Pim aralıkları ve kenar mesafeleri EN 1995-1-1’e göre (lif yönünde en az 5d, kenara en az 3d) kontrol edilir.','Levha ahşabın içinde kaldığı için yangında korunur; pim uçları ahşap tıpayla kapatılır.','Levha yarığı pimden 1–2 mm geniş açılır; pimler delik içinde sıkı oturur.'],tg:['lamine','çelik levha','pim','GL24h']},
+ {id:'ah-04',c:'Ahşap',t:'Kiriş askısıyla tali kiriş bağlantısı',s:'1:5',T:300,Tn:'Ana kiriş',sheet:1,bb:[-200,-210,800,210],g:[
+  {m:'ahs',cut:1,p:Q(-100,-150,100,150),n:'Ana kiriş (kesit)',s:'Lamine, 200×300 mm',at:[-50,80]},
+  {m:'ahs',p:Q(103,-150,700,130),n:'Tali kiriş',s:'100×280 mm',at:[500,0]},
+  {m:'alu',p:Q(103,-100,165,136),n:'Kiriş askısı',s:'Galvaniz sac 2 mm, iki yanda',at:[150,-80]},
+  {m:'alu',cut:1,p:Q(100,-110,103,136),ref:'Kiriş askısı'},{m:'alu',cut:1,p:Q(103,130,165,136),ref:'Kiriş askısı'},
+  ...[[122,-60],[122,0],[122,60],[146,-30],[146,30],[146,90]].map(([x,y],i)=>({m:'blt',p:CC(x,y,3.5,8),...(i?{ref:'Ankraj çivisi'}:{n:'Ankraj çivisi',s:'Ø4×50, her deliğe',at:[x,y]})})),
+  ...[-80,-20,40,100].map(y=>({m:'blt',p:Q(50,y-2,100,y+2),ref:'Ankraj çivisi'}))
+ ],ex:TT=>{const X=SX(TT),o=[];
+  o.push(X.dV([-150,130],760,['280'],14),X.ln([700,130],[770,130],.4));
+  o.push(X.dV([-150,150],-140,['300']),X.ln([-100,-150],[-150,-150],.4),X.ln([-100,150],[-150,150],.4));
+  o.push(X.dV([-100,136],200,['236'],14),X.dH([103,165],180,['62'],14));
+  o.push(X.brk([700,-160],[700,140]),X.tx([-190,200],'1:5','start'));return o.join('')},
+  nt:['Askıdaki bütün çivi delikleri üreticinin tablosuna göre doldurulur; eksik çivi taşıma gücünü düşürür.','Tali kiriş askıya oturtulmadan önce boyuna kesilir; alın ile ana kiriş arasında en fazla 3 mm boşluk kalır.','Dış ortamda paslanmaz veya sıcak daldırma galvaniz askı ve çivi kullanılır.'],tg:['kiriş askısı','çivi','tali kiriş']},
+ {id:'ah-05',c:'Ahşap',t:'Kuşgözü mertek-yastık birleşimi',s:'1:5',T:200,Tn:'Mertek',io:1,sheet:1,bb:[-460,-570,460,540],g:[
+  {m:'ahs',cut:1,p:[[-400,-533],[400,-71.7],[400,159.3],[124,0],[20,0],[20,-60],[-400,-302.3]],n:'Mertek',s:'80×200 mm, 30° eğim',at:[-200,-300]},
+  {m:'ahs',cut:1,p:Q(0,0,140,100),n:'Yastık kirişi',s:'140×100 mm, emprenyeli',at:[40,60]},
+  {m:'fol',p:Q(0,100,140,103),n:'Ayırıcı bant',s:'Ahşap ile beton arasında nem kesici',at:[100,101.5]},
+  {m:'bet',cut:1,p:Q(-60,103,200,300),n:'Betonarme hatıl',s:'Duvar üstünde',at:[0,220]},
+  {m:'tug',cut:1,p:Q(-60,300,200,500),n:'Tuğla duvar',at:[60,420]},
+  {m:'blt',r:1,p:Q(98,-90,102,75),n:'Mertek vidası',s:'Ø8×260, mertekten yastığa',at:[100,-60]},
+  ...[[-35,130],[175,130],[-35,275],[175,275]].map(([x,y],i)=>({m:'blt',p:CC(x,y,6),...(i?{ref:'Hatıl donatısı'}:{n:'Hatıl donatısı',s:'4Ø12, örnek',at:[x,y]})}))
+ ],ex:TT=>{const X=SX(TT),o=[];
+  o.push(X.dV([-60,0],-30,['60']),X.ln([20,-60],[-40,-60],.4),X.ln([0,0],[-40,0],.4));
+  o.push(X.dH([0,20,124,140],530,['20','104','16']),X.ln([0,100],[0,540],.4),X.ln([140,100],[140,540],.4),X.ln([20,0],[20,540],.3),X.ln([124,0],[124,540],.3));
+  o.push(X.tx([-260,-170],'30°'),X.tx([-210,-460],lng==='en'?'Notch depth ≤ 1/3 of rafter depth':'Çentik ≤ mertek yüksekliğinin 1/3’ü','start'));
+  o.push(X.brk([-60,500],[200,500]),X.tx([-450,530],'1:5','start'));return o.join('')},
+  nt:['Kuşgözü çentiğinin derinliği mertek yüksekliğinin üçte birini geçmez.','Yastık kirişi hatıla mertek aralarından M12 ankrajlarla bağlanır; ahşap betona doğrudan değmez.','Mertek rüzgâr emmesine karşı ayrıca vida veya bağlantı sacıyla yastığa bağlanır.'],tg:['mertek','kuşgözü','çatı']},
+ {id:'ah-06',c:'Ahşap',t:'Ahşap kolon ayağı, çelik pabuç',s:'1:5',T:140,Tn:'Kolon',sheet:1,bb:[-370,-690,360,300],g:[
+  {m:'ahs',cut:1,r:1,p:Q(-70,-600,70,-62),n:'Lamine kolon',s:'140×140 mm',at:[-40,-450]},
+  {m:'kop',p:Q(-70,-62,70,-60),n:'Uç koruması',s:'Alt yüz emprenye ve boyayla kapatılır',at:[-40,-61]},
+  {m:'cel',r:1,p:Q(-5,-300,5,-60),n:'Gizli levha',s:'10 mm, kolon yarığında',at:[0,-280]},
+  ...[-120,-190,-260].map((y,i)=>({m:'blt',p:Q(-70,y-3,70,y+3),...(i?{ref:'Çelik pim'}:{n:'Çelik pim',s:'Ø12, kolon ve levhadan geçer',at:[45,y]})})),
+  {m:'cel',cut:1,r:1,p:Q(-20,-60,20,-35),n:'Ara parça',s:'Kolonu betondan en az 30 mm uzak tutar',at:[0,-48]},
+  {m:'cel',cut:1,p:Q(-110,-35,110,-20),n:'Taban plakası',s:'15 mm, galvaniz',at:[-60,-27]},
+  {m:'har',p:Q(-110,-20,110,0),n:'Rötresiz harç',s:'20 mm',at:[60,-10]},
+  {m:'blt',r:1,p:Q(-85,-35,-77,180),n:'Ankraj bulonu',s:'M16, temele gömülü',at:[-81,120]},{m:'blt',r:1,p:Q(77,-35,85,180),ref:'Ankraj bulonu'},
+  {m:'blt',p:Q(-94,-45,-68,-35),n:'Somun ve rondela',at:[-81,-40]},{m:'blt',p:Q(68,-45,94,-35),ref:'Somun ve rondela'},
+  {m:'bet',cut:1,p:Q(-300,0,300,250),n:'Betonarme temel',at:[-200,150]},
+  ...(()=>{const g=[];RBR(g,-290,290,40,225,'Temel donatısı','Ø16/20, örnek',140);return g})()
+ ],ex:TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[0,-650],[0,280],''));
+  o.push(X.dV([-60,0],-140,['60']),X.ln([-70,-60],[-150,-60],.4),X.ln([-300,0],[-150,0],.0));
+  o.push(X.dH([-70,70],-640,['140']),X.dH([-110,110],280,['220']),X.ln([-110,-20],[-110,290],.4),X.ln([110,-20],[110,290],.4));
+  o.push(X.kot(-260,0,'±0,00'));
+  o.push(X.brk([-70,-600],[70,-600]),X.brk([-300,10],[-300,240]),X.brk([300,10],[300,240]),X.tx([-360,290],'1:5','start'));return o.join('')},
+  nt:['Ahşap kolon betona değmez; alt yüz ile beton arasında en az 30 mm boşluk bırakılır.','Dış ortamda kolon alt ucu sıçrayan sudan korunmak için zeminden en az 30 cm yüksekte tutulur.','Çelik pabuç sıcak daldırma galvaniz olur; pimler paslanmaz veya galvaniz seçilir.'],tg:['kolon ayağı','pabuç','lamine']},
+ {id:'ah-07',c:'Ahşap',t:'CLT duvar-döşeme birleşimi',s:'1:5',T:160,Tn:'Döşeme',io:1,sheet:1,bb:[-470,-610,300,470],g:[
+  ...clt(0,0,100,400,5,1,'CLT alt duvar','100 mm, 5 katman',[20,300]),
+  ...clt(-400,-160,100,0,5,0,'CLT döşeme','160 mm, 5 katman',[-300,-144]),
+  {m:'kop',p:Q(0,-172,100,-160),n:'Elastomer şerit',s:'Ses köprüsünü keser',at:[50,-166]},
+  ...clt(0,-560,100,-172,5,1,'CLT üst duvar','100 mm, 5 katman',[20,-450]),
+  {m:'blt',p:band([[15,-235],[62,-110]],6),n:'Tam dişli vida, açılı',s:'Ø8×240, 45°, üst duvardan döşemeye',at:[38,-172]},
+  {m:'blt',r:1,p:Q(47,-150,53,120),n:'Bağlantı vidası',s:'Ø8×280, döşemeden alt duvara',at:[50,60]},
+  {m:'cel',cut:1,p:Q(-90,-163,0,-160),n:'Köşebent',s:'Çelik, çivili, kayma ve çekmeye karşı',at:[-60,-161.5]},{m:'cel',cut:1,p:Q(-3,-260,0,-163),ref:'Köşebent'},
+  {m:'blt',p:Q(-62,-163,-58,-123),n:'Ankraj çivisi',s:'Ø4×60, her deliğe',at:[-60,-140]},{m:'blt',p:Q(-30,-163,-26,-123),ref:'Ankraj çivisi'},{m:'blt',p:Q(-3,-222,37,-218),ref:'Ankraj çivisi'},
+  {m:'tas',cut:1,r:1,p:Q(100,-560,240,400),n:'Taşyünü dış yalıtım',s:'140 mm',at:[170,250]},
+  {m:'fol',r:1,p:Q(240,-560,243,400),n:'Rüzgâr bariyeri',s:'Buhara açık',at:[241.5,-300]},
+  {m:'mem',r:1,p:Q(97,-180,103,10),n:'Hava sızdırmazlık bandı',s:'Döşeme alnı boyunca, iç tarafta',at:[100,-80]}
+ ],ex:TT=>{const X=SX(TT),o=[];
+  o.push(X.dH([0,100,243],440,['100','143']),X.ln([0,400],[0,450],.4),X.ln([243,400],[243,450],.4));
+  o.push(X.dV([-160,0],-430,['160']),X.ln([-400,-160],[-440,-160],.4),X.ln([-400,0],[-440,0],.4));
+  o.push(X.tx([-20,-250],'45°','end'));
+  o.push(X.brk([-400,-170],[-400,10]),X.brk([-10,-560],[243,-560]),X.brk([-10,400],[243,400]),X.tx([-460,460],'1:5','start'));return o.join('')},
+  nt:['Platform sistemde döşeme alt duvarın üstüne oturur, üst duvar döşemenin üstünde başlar.','Açılı vidalar ve köşebentler kayma ile çekme kuvvetlerini, elastomer şerit ses köprüsünü karşılar.','Döşeme alnındaki hava sızdırmazlık bandı, katlar arasında kesintisiz devam ettirilir.'],tg:['CLT','çapraz lamine','platform']},
+ {id:'ah-08',c:'Ahşap',t:'Bulonlu eğik boy eki, kamalı',s:'1:5',T:200,Tn:'Kiriş',sheet:1,bb:[-690,-200,690,190],g:[
+  {m:'ahs',cut:1,p:[[-600,-100],[300,-100],[300,-70],[-300,70],[-300,100],[-600,100]],n:'Kiriş, sol parça',s:'120×200 mm',at:[-480,0]},
+  {m:'ahs',cut:1,p:[[300,-100],[600,-100],[600,100],[-300,100],[-300,70],[300,-70]],n:'Kiriş, sağ parça',s:'120×200 mm',at:[480,0]},
+  {m:'ahs',cut:1,r:1,p:[[-16,-40],[16,-40],[12,40],[-12,40]],n:'Sıkıştırma kamaları',s:'Meşe, çift kama, eki sıkar',at:[0,-20]},
+  ...bV(-180,-100,100,{n:'Bulon',s:'M16, pullu, iki adet'}),...bV(180,-100,100)
+ ],ex:TT=>{const X=SX(TT),o=[];
+  o.push(X.dH([-300,300],-150,['600']),X.ln([-300,100],[-300,-160],.4),X.ln([300,-100],[300,-160],.4),X.tx([0,-175],lng==='en'?'Scarf length ≥ 3 × depth':'Ek boyu ≥ 3 × kiriş yüksekliği'));
+  o.push(X.dV([-100,-70],330,['30'],14),X.dV([-100,100],-640,['200']));
+  o.push(X.brk([-600,-110],[-600,110]),X.brk([600,-110],[600,110]),X.tx([-680,180],'1:5','start'));return o.join('')},
+  nt:['Ek, kirişte momentin en küçük olduğu bölgeye (mesnede yakın) yerleştirilir.','Kamalar karşılıklı çakılarak ek sıkıştırılır, bulonlar sonra sıkılır.','Ek boyu kiriş yüksekliğinin en az üç katı olur; uçlardaki omuzlar kaymayı önler.'],tg:['boy eki','kama','bulon']}
+);
+
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
