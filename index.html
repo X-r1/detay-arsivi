@@ -873,6 +873,56 @@ const clX={
   o.push(X.brk([-300,-290],[-300,245]),X.brk([300,-290],[300,245]),X.tx([-360,270],'1:5','start'));
   return o.join('')}};
 
+
+// ===== Bodrum ve balkon, tam pafta =====
+const bd05Add=()=>{const g=[];
+ // Perde donatısı (iki yüz, radyeye filiz) ve radye donatısı
+ g.push({m:'blt',p:band([[40,-790],[40,340],[180,340]],7),n:'Perde düşey donatısı',s:'Ø12/20 iki yüzde, radyeye kancalı, örnek',at:[40,-400]});
+ g.push({m:'blt',p:band([[260,-790],[260,340],[120,340]],7),ref:'Perde düşey donatısı'});
+ for(let y=-740;y<=-80;y+=110)g.push({m:'blt',p:CC(52,y,5),...(y===-410?{n:'Perde yatay donatısı',s:'Ø10/20, örnek',at:[52,y]}:{ref:'Perde yatay donatısı'})},{m:'blt',p:CC(248,y,5),ref:'Perde yatay donatısı'});
+ RBR(g,-590,290,40,370,'Radye donatısı','Ø16/15 alt ve üst, örnek',170);
+ g.push({m:'mem',p:band([[312,330],[312,462],[470,462]],4),n:'Köşe takviye şeridi',s:'Membranlar en az 15 cm bindirilir',at:[312,400]});
+ g.push({m:'fol',p:CC(530,460,55,24),n:'Filtre keçesi',s:'Borunun çevresinde',at:[485,460]});
+ return g};
+const bd05Ex=TT=>{const X=SX(TT),o=[];
+ o.push(X.dV([-70,0,400],-650,['70','400']),X.ln([-600,-70],[-660,-70],.4),X.ln([-600,400],[-660,400],.4));
+ o.push(X.dV([400,450,538,638],-650,['50','88','100']),X.ln([-600,638],[-660,638],.4));
+ o.push(X.dH([0,300,396],-850,['300','96']),X.ln([0,-800],[0,-860],.4),X.ln([396,-800],[396,-860],.4));
+ o.push(X.kot(-560,-70,'-3,00'));
+ o.push(X.brk([-600,-80],[-600,648]),X.brk([-20,-800],[396,-800]),X.brk([700,-800],[700,648]),X.tx([-690,690],'1:10','start'));
+ return o.join('')};
+const bl01=()=>{const g=[];
+ g.push({m:'bet',cut:1,p:Q(-400,0,0,200),n:'Betonarme balkon döşemesi',s:'200 mm, konsol',at:[-250,100]});
+ RBR(g,-390,-10,28,172,'Döşeme donatısı','Ana donatı üstte, konsol, örnek',90);
+ g.push({m:'siv',p:Q(-400,200,64,212),n:'Alt yüz sıvası',s:'12 mm',at:[-250,206]});
+ g.push({m:'mem',p:Q(-400,-8,0,0),n:'Su yalıtımı',s:'Profil altından geçer, ankraj delikleri mastikli',at:[-300,-4]});
+ g.push({m:'mem',r:1,p:Q(0,-8,4,40),ref:'Su yalıtımı'});
+ g.push({m:'sap',p:Q(-400,-45,-95,-8),n:'Eğim şapı',s:'Dışa %1,5',at:[-250,-26]});
+ g.push({m:'har',p:Q(-400,-50,-95,-45),n:'Seramik yapıştırıcısı',s:'5 mm, esnek',at:[-300,-47.5]});
+ g.push({m:'ser',cut:1,p:Q(-400,-60,-95,-50),n:'Balkon kaplaması',s:'Don dayanımlı seramik, 10 mm',at:[-250,-55]});
+ g.push({m:'kop',p:Q(-95,-60,-90,-8),n:'Elastik derz',s:'Kaplama ile profil arası',at:[-92,-35]});
+ g.push({m:'alu',cut:1,p:[[-90,-8],[-10,-8],[-10,-150],[-20,-150],[-20,-18],[-80,-18],[-80,-150],[-90,-150]],n:'Alüminyum U taban profili',s:'Döşeme üstüne sabitli',at:[-15,-80]});
+ g.push({m:'blt',r:1,p:Q(-54,-18,-46,110),n:'Kimyasal ankraj',s:'M10, statik hesaba göre aralıklı',at:[-50,60]});
+ g.push({m:'blt',p:Q(-60,-24,-40,-18),n:'Somun ve rondela',at:[-50,-21]});
+ g.push({m:'kop',p:Q(-58,-12,-42,-4),n:'Ankraj mastiği',s:'Membranın delindiği yerde',at:[-50,-8]});
+ g.push({m:'kop',p:Q(-60,-32,-40,-24),n:'Oturma takozu',s:'Cam altında, sert EPDM',at:[-50,-28]});
+ g.push({m:'kop',r:1,p:Q(-80,-140,-60,-32),n:'Sıkıştırma takozu ve conta',at:[-70,-110]},{m:'kop',r:1,p:Q(-40,-140,-20,-32),ref:'Sıkıştırma takozu ve conta'});
+ g.push({m:'cam',cut:1,r:1,p:Q(-60,-600,-51,-32),n:'Lamine temperli cam',s:'10+10 mm, PVB ara katlı',at:[-55,-400]},{m:'cam',cut:1,r:1,p:Q(-49,-600,-40,-32),ref:'Lamine temperli cam'});
+ g.push({m:'fol',r:1,p:Q(-51,-600,-49,-32),n:'PVB ara katı',s:'Kırılınca camı bir arada tutar',at:[-50,-300]});
+ g.push({m:'alu',cut:1,p:C(-50,-625,26),n:'Küpeşte',s:'Paslanmaz boru, cam üstüne geçmeli',at:[-30,-640]},{m:'hav',p:C(-50,-625,21)});
+ g.push({m:'mem',p:Q(-62,-606,-38,-598),n:'Küpeşte contası',s:'Cam üst kenarında',at:[-50,-602]});
+ g.push({m:'eps',cut:1,r:1,p:Q(4,-8,60,200),n:'Döşeme alnı yalıtımı',s:'EPS 56 mm',at:[32,120]});
+ g.push({m:'siv',r:1,p:Q(60,-8,64,200)});
+ g.push({m:'alu',p:[[-10,-12],[70,-12],[70,10],[66,10],[66,-8],[-10,-8]],n:'Alın kapak profili',s:'Damlalıklı',at:[40,-10]});
+ return g};
+const bl01Ex=TT=>{const X=SX(TT),o=[];
+ o.push(X.dV([-60,0,200],-460,['60','200']),X.ln([-400,-60],[-470,-60],.4),X.ln([-400,200],[-470,200],.4));
+ o.push(X.dV([-651,-60],-200,['≥ 1100']),X.ln([-50,-651],[-210,-651],.4),X.ln([-400,-60],[-210,-60],.0));
+ o.push(X.dH([-90,-10,0,64],260,['80','10','64']),X.ln([-90,-8],[-90,270],.4),X.ln([64,212],[64,270],.4));
+ o.push(X.kot(-350,-60,'±0,00'),X.tx([-250,-72],'%1,5'));
+ o.push(X.brk([-400,-70],[-400,222]),X.brk([-75,-350],[-25,-350]),X.tx([-490,280],'1:5','start'));
+ return o.join('')};
+
 D.push(
  {id:'pn-01',c:'Pencere',t:'Pencere denizlik detayı',s:'1:5',T:300,Tn:'Duvar',io:1,g:winFull(),sheet:1,ex:winEx,bb:[-60,-350,360,350],nt:['Kasa, yalıtım hattı içinde (duvar dış yüzüne yakın) konumlanır.','Dış denizlik kasanın altına girer; yan söveler denizlik uç kapağının üstüne biner.','İç bant hava ve buhar sızdırmaz, dış bant suya karşı korur ama buhara açıktır.'],tg:['pencere','denizlik','RAL montaj']},
  {id:'pn-02',c:'Pencere',t:'Pencere lento detayı',s:'1:5',T:300,Tn:'Duvar',io:1,g:[...fl(winJ({wm:'bet',wn:'Betonarme lento',ws:'Duvar kalınlığında',drip:1})),...lntP()],sheet:1,ex:pn02Ex,bb:[-40,-255,355,380],nt:['Mantolama lento altında söveye dönülerek ısı köprüsü kesilir.','Damlalıklı köşe profili suyun lento altından kasaya akmasını önler.','Panjur kutusu varsa yalıtımlı kutu tipi seçilir.'],tg:['pencere','lento','söve']},
@@ -1045,23 +1095,7 @@ D.push(
   {m:'siv',p:Q(-300,200,20,215),n:'Tavan sıvası'},
   {m:'siv',r:1,p:Q(0,215,20,600)}
  ],nt:['Mantolamanın döşeme alnında kesintisiz geçmesi bu noktadaki ısı köprüsünü ve iç köşede küflenmeyi önler.','Döşeme alnı duvardan dışa taşıyorsa (konsol), yalıtım konsolu da her yüzden sarar.'],tg:['ısı köprüsü','döşeme alnı','mantolama']},
- {id:'bl-01',c:'Balkon',t:'Cam korkuluk bağlantısı',s:'1:5',T:200,Tn:'Döşeme',io:['Balkon','Dış'],g:[
-  {m:'bet',p:Q(-400,0,0,200),n:'Betonarme balkon döşemesi',at:[-250,100]},
-  {m:'mem',p:Q(-400,-8,0,0),n:'Su yalıtımı',s:'Profil altından geçer, ankraj delikleri mastikli'},
-  {m:'sap',p:Q(-400,-45,-95,-8),n:'Eğim şapı',s:'Dışa %1,5'},
-  {m:'har',p:Q(-400,-50,-95,-45)},
-  {m:'ser',p:Q(-400,-60,-95,-50),n:'Balkon kaplaması'},
-  {m:'alu',p:[[-90,-8],[-10,-8],[-10,-150],[-20,-150],[-20,-18],[-80,-18],[-80,-150],[-90,-150]],n:'Alüminyum U taban profili',s:'Döşeme üstüne sabitli',at:[-15,-80]},
-  {m:'alu',r:1,p:Q(-54,-8,-46,110),n:'Kimyasal ankraj',s:'M10, statik hesaba göre aralıklı',at:[-50,60]},
-  {m:'kop',p:Q(-60,-30,-40,-18),n:'Oturma takozu',at:[-50,-24]},
-  {m:'kop',r:1,p:Q(-80,-140,-60,-30),n:'Sıkıştırma takozu ve conta',at:[-70,-110]},
-  {m:'kop',r:1,p:Q(-40,-140,-20,-30)},
-  {m:'cam',r:1,p:Q(-60,-600,-40,-30),n:'Lamine temperli cam',s:'10+10 mm, PVB ara katlı',at:[-50,-400]},
-  {m:'alu',p:C(-50,-625,26),n:'Küpeşte',s:'Paslanmaz, cam üstüne geçmeli'},
-  {m:'eps',r:1,p:Q(0,-8,60,200),n:'Döşeme alnı yalıtımı'},
-  {m:'siv',r:1,p:Q(60,-8,64,200)},
-  {m:'alu',p:[[-10,-12],[70,-12],[70,10],[66,10],[66,-8],[-10,-8]],n:'Alın kapak profili',s:'Damlalıklı',at:[40,-10]}
- ],nt:['Korkuluk yüksekliği bitmiş döşemeden en az 110 cm olmalı; konutlarda boşluklar 10 cm’yi geçmemelidir.','Cam, kırıldığında yerinde kalması için lamine temperli seçilir.','Ankraj delikleri membranı deldiği için her delik mastikle sızdırmaz yapılır.'],tg:['korkuluk','cam','balkon']},
+ {id:'bl-01',c:'Balkon',t:'Cam korkuluk bağlantısı',s:'1:5',T:200,Tn:'Döşeme',io:['Balkon','Dış'],sheet:1,ex:bl01Ex,bb:[-500,-700,140,290],g:bl01(),nt:['Korkuluk yüksekliği bitmiş döşemeden en az 110 cm olmalı; konutlarda boşluklar 10 cm’yi geçmemelidir.','Cam, kırıldığında yerinde kalması için lamine temperli seçilir.','Ankraj delikleri membranı deldiği için her delik mastikle sızdırmaz yapılır.'],tg:['korkuluk','cam','balkon']},
  {id:'kp-04',c:'Kapı',t:'Yangın kapısı kasa detayı (plan)',s:'1:2',T:200,Tn:'Duvar',g:kp04(),sheet:1,ex:kp04Ex,bb:[-65,-450,240,210],nt:['Kapı, kasa, conta, kilit ve menteşe birlikte test edilmiş sistem olarak belgelenir.','Yangın kapıları kapı kapatıcılı olur ve açık tutulacaksa yangın alarmına bağlı tutucu kullanılır.'],tg:['yangın kapısı','çelik kasa','EI']}
 );
 
@@ -1100,9 +1134,9 @@ D.push(
   {m:'kop',r:1,p:Q(50,0,55,150),n:'Sızdırmaz geçiş dolgusu',at:[52,75]},
   {m:'pvc',r:1,p:Q(40,-520,50,260),n:'Havalandırma borusu',s:'Ø80 mm',at:[45,-450]}
  ]),nt:['Geçişler süzgeçlerden ve parapetten en az 30 cm uzakta tutulur.','Hazır membran manşetleri (fabrika yapımı) yerinde yapılanlara göre daha güvenlidir.'],tg:['boru geçişi','teras','manşet']},
- {id:'bd-05',c:'Bodrum',t:'Bodrum perde-radye birleşimi',s:'1:10',T:400,Tn:'Radye',io:1,g:[
+ {id:'bd-05',c:'Bodrum',t:'Bodrum perde-radye birleşimi',s:'1:10',T:400,Tn:'Radye',io:1,sheet:1,ex:bd05Ex,bb:[-700,-900,760,710],g:[
   {m:'ser',p:Q(-600,-70,0,-60),n:'Döşeme kaplaması'},
-  {m:'sap',p:Q(-600,-60,0,0)},
+  {m:'sap',p:Q(-600,-60,0,0),n:'Şap',s:'60 mm'},
   {m:'siv',r:1,p:Q(-15,-800,0,-70)},
   {m:'bet',r:1,p:Q(0,-800,300,0),n:'Betonarme perde',at:[80,-500]},
   {m:'bet',p:Q(-600,0,300,400),n:'Betonarme radye',at:[-300,200]},
@@ -1116,7 +1150,8 @@ D.push(
   {m:'grb',p:Q(-600,538,700,638),n:'Grobeton'},
   {m:'dlg',r:1,p:Q(396,-800,700,380),n:'Geri dolgu',at:[600,-500]},
   {m:'cak',p:Q(388,380,700,538),n:'Drenaj çakılı'},
-  {m:'pvc',p:C(530,460,48),n:'Drenaj borusu',s:'Filtre keçeli, %0,5 eğimli'}
+  {m:'pvc',p:C(530,460,48),n:'Drenaj borusu',s:'Filtre keçeli, %0,5 eğimli',at:[530,425]},{m:'hav',p:C(530,460,40)},
+  ...bd05Add()
  ],nt:['Radye altı ve perde dışı membranlar köşede en az 15 cm bindirilir, köşeye takviye şeridi konur.','Çalışma derzindeki su tutucu bant, membrana ek ikinci savunma hattıdır.','Drenaj borusu temel tabanının üstüne gelmeyecek kotta döşenir.'],tg:['bodrum','radye','drenaj','su tutucu bant']}
 );
 
