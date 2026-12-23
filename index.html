@@ -200,7 +200,8 @@ tbody tr{cursor:default}tbody tr:hover,tbody tr.on{background:var(--accs)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);min-height:44px;padding:0 16px;cursor:pointer;font-weight:600}
 .btn.o{background:var(--bg);color:var(--ink)}
-.hl.on{fill:var(--acc);fill-opacity:.28;stroke:var(--acc);stroke-width:2}
+.hl.on{fill:var(--acc);fill-opacity:.35;stroke:var(--acc);stroke-width:2.5;filter:drop-shadow(0 0 5px var(--acc))}
+.lb{cursor:pointer}.lb text{transition:fill .12s}.lb.on text{fill:var(--acc);opacity:1}.hl{cursor:pointer}
 @media(max-width:820px){.db{grid-template-columns:minmax(0,1fr)}}
 </style>
 <dialog id="dlg" aria-labelledby="dt">
@@ -382,27 +383,27 @@ const winFull=()=>{const g=[];
  // Kanat profili
  g.push({m:'pvc',cut:1,p:Q(116,-74,180,-45),n:'Kanat profili',s:'PVC, odacıklı',at:[170,-60]});
  for(const q of[[120,-70,146,-50],[149,-70,176,-50]])g.push({m:'hav',p:Q(...q)});
- g.push({m:'pvc',cut:1,p:Q(156,-112,180,-74)});
+ g.push({m:'pvc',cut:1,p:Q(156,-112,180,-74),ref:'Kanat profili'});
  g.push({m:'pvc',cut:1,p:Q(116,-112,124,-74),n:'Cam çıtası',s:'PVC, içten takılır',at:[120,-100]});
  g.push({m:'mem',p:Q(112,-49,118,-44),n:'Kanat-kasa contaları',s:'İki sıra EPDM',at:[115,-46]});
- g.push({m:'mem',p:Q(174,-49,180,-44)});
+ g.push({m:'mem',p:Q(174,-49,180,-44),ref:'Kanat-kasa contaları'});
  g.push({m:'mem',r:1,p:Q(152,-106,156,-94),n:'Cam contası',s:'Dış, EPDM',at:[154,-100]});
- g.push({m:'mem',r:1,p:Q(124,-106,128,-94)});
+ g.push({m:'mem',r:1,p:Q(124,-106,128,-94),ref:'Cam contası'});
  // Isıcam
  g.push({m:'cam',r:1,p:Q(128,-260,132,-80),n:'Isıcam',s:'4+16+4 mm, Low-E, argon',at:[130,-200]});
- g.push({m:'cam',r:1,p:Q(148,-260,152,-80)});
+ g.push({m:'cam',r:1,p:Q(148,-260,152,-80),ref:'Isıcam'});
  g.push({m:'alu',p:Q(133,-98,147,-88),n:'Ara çıtası',s:'Sıcak kenar, nem alıcılı',at:[140,-93]});
  g.push({m:'mem',p:Q(132,-88,148,-82),n:'İkincil yalıtım',s:'Polisülfür',at:[140,-85]});
  g.push({m:'kop',p:Q(126,-80,154,-74),n:'Cam takozu',s:'Taşıyıcı takoz',at:[140,-77]});
  // Montaj dübeli
  g.push({m:'blt',r:1,p:Q(143,-12,147,110),n:'Kasa montaj dübeli',s:'Ø8, en fazla 70 cm aralıklı',at:[145,80]});
- g.push({m:'blt',p:Q(139,-16,151,-12)});
+ g.push({m:'blt',p:Q(139,-16,151,-12),ref:'Kasa montaj dübeli'});
  // Dış denizlik
  g.push({m:'eps',p:[[184,16.4],[295,22.6],[295,40],[184,40]],n:'Eğimli yalıtım takozu',s:'EPS, denizlik altı',at:[250,32]});
  g.push({m:'alu',cut:1,p:[[176,12],[342,21.5],[342,42],[338,42],[338,25.5],[176,16]],n:'Alüminyum dış denizlik',s:'2 mm, %5 eğim, damlalıklı',at:[320,20.5]});
  // Mantolama dübeli
  g.push({m:'blt',p:Q(165,196,296,202),n:'Mantolama dübeli',s:'Tablalı, tuğlaya 50 mm',at:[230,199]});
- g.push({m:'blt',r:1,p:Q(292,182,297,216)});
+ g.push({m:'blt',r:1,p:Q(292,182,297,216),ref:'Mantolama dübeli'});
  return g};
 const winEx=TT=>{const X=SX(TT),o=[];
  o.push(X.dH([0,20,210,300],330,['20','190','90']),X.ln([0,300],[0,340],.4),X.ln([300,300],[300,340],.4));
@@ -426,10 +427,10 @@ const parFull=()=>{const g=[];
  g.push({m:'fol',p:Q(-250,-160,32,-158),n:'Geotekstil keçe',s:'200 g/m²',at:[-120,-159]});
  g.push({m:'cak',p:Q(-250,-210,32,-160),n:'Çakıl',s:'16/32, 50 mm',at:[-200,-185]});
  g.push({m:'alu',p:Q(90,-566,100,-552),n:'Sonlandırma profili',s:'Alüminyum, vidalı',at:[95,-559]});
- g.push({m:'blt',p:Q(90,-561,150,-557)});
+ g.push({m:'blt',p:Q(90,-561,150,-557),ref:'Sonlandırma profili'});
  g.push({m:'kop',p:Q(84,-576,96,-566),n:'Mastik',s:'Poliüretan, profil üstü',at:[90,-571]});
  g.push({m:'eps',cut:1,r:1,p:Q(250,-600,330,300),n:'EPS mantolama',s:'80 mm, parapeti sarar',at:[290,-150]});
- g.push({m:'siv',r:1,p:Q(330,-600,335,300)});
+ g.push({m:'siv',r:1,p:Q(330,-600,335,300),ref:'EPS mantolama'});
  g.push({m:'eps',p:[[32,-630],[335,-638],[335,-600],[32,-600]],n:'Parapet üstü yalıtım',s:'EPS 30 mm, içe eğimli',at:[180,-615]});
  g.push({m:'alu',cut:1,p:[[20,-646],[350,-655],[350,-592],[344,-592],[344,-650],[26,-640],[26,-610],[20,-610]],n:'Parapet kapağı',s:'Alüminyum, içe %3 eğim, iki yanda damlalık',at:[200,-647]});
  g.push({m:'tug',p:Q(60,150,250,300),n:'Tuğla duvar',at:[150,240]});
@@ -437,11 +438,11 @@ const parFull=()=>{const g=[];
  g.push({m:'siv',p:Q(-250,150,40,165),n:'Tavan sıvası',at:[-150,158]});
  // Donatılar (örnek)
  g.push({m:'blt',p:band([[-240,125],[220,125],[220,40]],7),n:'Döşeme donatısı',s:'Ø10/15 alt ve üst, örnek',at:[-60,125]});
- g.push({m:'blt',p:band([[-240,25],[220,25]],7)});
+ g.push({m:'blt',p:band([[-240,25],[220,25]],7),ref:'Döşeme donatısı'});
  g.push({m:'blt',p:band([[125,110],[125,-575],[200,-575]],7),n:'Parapet düşey donatısı',s:'Ø10/20 iki yüzde, örnek',at:[125,-200]});
- g.push({m:'blt',p:band([[225,110],[225,-575],[150,-575]],7)});
- for(let y=-520;y<=-40;y+=120){g.push({m:'blt',p:CC(133,y,5)},{m:'blt',p:CC(217,y,5),...(y===-280?{n:'Yatay donatı',s:'Ø8/20, örnek',at:[217,y]}:{})})}
- for(const x of[-180,-60,60])g.push({m:'blt',p:CC(x,115,5)},{m:'blt',p:CC(x,35,5)});
+ g.push({m:'blt',p:band([[225,110],[225,-575],[150,-575]],7),ref:'Parapet düşey donatısı'});
+ for(let y=-520;y<=-40;y+=120){g.push({m:'blt',p:CC(133,y,5),ref:'Yatay donatı'},{m:'blt',p:CC(217,y,5),...(y===-280?{n:'Yatay donatı',s:'Ø8/20, örnek',at:[217,y]}:{ref:'Yatay donatı'})})}
+ for(const x of[-180,-60,60])g.push({m:'blt',p:CC(x,115,5),ref:'Döşeme donatısı'},{m:'blt',p:CC(x,35,5),ref:'Döşeme donatısı'});
  return g};
 const parEx=TT=>{const X=SX(TT),o=[];
  o.push(X.dV([-210,-160,-58,0,150],-290,['50','102','58','150']),X.ln([-250,-210],[-300,-210],.4),X.ln([-250,150],[-300,150],.4));
@@ -544,14 +545,14 @@ const stairFull=()=>{const R=170,B=280,n=3,E=1150,m=R/B,g=[];
  const yb=x=>x<=510?yn(x)-100:-660;
  const posts=[[100,-220],[380,-390],[720,-560],[1060,-560]];
  posts.forEach(([x,y],i)=>{const L=i===0;
-  for(const dx of[-38,38])g.push({m:'blt',r:1,p:Q(x+dx-5,y-16,x+dx+5,y+110),...(L&&dx<0?{n:'Kimyasal ankraj',s:'M10, betona en az 90 mm, örnek',at:[x+dx,y+80]}:{})});
-  g.push({m:'cel',vw:1,p:Q(x-60,y-12,x+60,y),...(L?{n:'Taban plakası',s:'120 × 120 × 12 mm, galvaniz',at:[x+50,y-6]}:{})});
-  g.push({m:'cel',vw:1,p:[[x-34,y-12],[x+34,y-12],[x+26,y-30],[x-26,y-30]],...(L?{n:'Kapak rozeti',s:'Paslanmaz, plakayı örter',at:[x-22,y-21]}:{})});
-  g.push({m:'cel',vw:1,r:1,p:Q(x-20,yh(x)+25,x+20,y-30),...(L?{n:'Korkuluk dikmesi',s:'40 × 40 × 3 kutu profil',at:[x,y-300]}:{})});
+  for(const dx of[-38,38])g.push({m:'blt',r:1,p:Q(x+dx-5,y-16,x+dx+5,y+110),...(L&&dx<0?{n:'Kimyasal ankraj',s:'M10, betona en az 90 mm, örnek',at:[x+dx,y+80]}:{ref:'Kimyasal ankraj'})});
+  g.push({m:'cel',vw:1,p:Q(x-60,y-12,x+60,y),...(L?{n:'Taban plakası',s:'120 × 120 × 12 mm, galvaniz',at:[x+50,y-6]}:{ref:'Taban plakası'})});
+  g.push({m:'cel',vw:1,p:[[x-34,y-12],[x+34,y-12],[x+26,y-30],[x-26,y-30]],...(L?{n:'Kapak rozeti',s:'Paslanmaz, plakayı örter',at:[x-22,y-21]}:{ref:'Kapak rozeti'})});
+  g.push({m:'cel',vw:1,r:1,p:Q(x-20,yh(x)+25,x+20,y-30),...(L?{n:'Korkuluk dikmesi',s:'40 × 40 × 3 kutu profil',at:[x,y-300]}:{ref:'Korkuluk dikmesi'})});
  });
  g.push({m:'cel',vw:1,p:band([[-110,yh(-110)],[510,yh(510)],[560,yh(560)],[1130,yh(1130)]],50),n:'Küpeşte',s:'Ø50 paslanmaz boru, tutulabilir',at:[300,yh(300)]});
  g.push({m:'cel',vw:1,p:band([[-90,yb(-90)],[510,yb(510)],[1110,-660]],30),n:'Alt kuşak',s:'30 × 30 kutu profil',at:[250,yb(250)]});
- for(let x=-40;x<=1090;x+=110){if(posts.some(([px])=>Math.abs(px-x)<40))continue;g.push({m:'cel',vw:1,r:1,p:Q(x-8,yh(x)+25,x+8,yb(x)-15),...(x===290?{n:'Dolgu çubukları',s:'Ø16, eksen aralığı 110 mm (örnek)',at:[x,(yh(x)+yb(x))/2]}:{})})}
+ for(let x=-40;x<=1090;x+=110){if(posts.some(([px])=>Math.abs(px-x)<40))continue;g.push({m:'cel',vw:1,r:1,p:Q(x-8,yh(x)+25,x+8,yb(x)-15),...(x===290?{n:'Dolgu çubukları',s:'Ø16, eksen aralığı 110 mm (örnek)',at:[x,(yh(x)+yb(x))/2]}:{ref:'Dolgu çubukları'})})}
  return g};
 const stairEx=(TT,lw)=>{const R=170,B=280,m=R/B,f=12,P=q=>TT(q).join(','),o=[];
  const tx=(q,t,a='middle',rot=0)=>{const[x,y]=TT(q);return `<text x="${x}" y="${y}" font-size="${f}" font-family="Inter,sans-serif" fill="currentColor" text-anchor="${a}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`};
@@ -1020,7 +1021,7 @@ D.push(
 );
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
-  lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
+  lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
  d.L=d.k.map(([m,t,n])=>({m,t,n:n||M[m].n}));d.T=d.L.reduce((s,x)=>s+x.t,0);d.Tn='Toplam';
  if(d.u){let L=d.L;if(d.v){const i=L.findIndex(x=>x.m==='hav');L=d.o==='v'?L.slice(0,i):L.slice(i+1)}
   let R=d.u;for(const x of L){const l=M[x.m].l;if(l)R+=x.t/1000/l}d.U=1/R}});
@@ -1169,7 +1170,7 @@ function drawG(d,lab){
  if(lab){
   if(d.io){const y=20,[l,r]=Array.isArray(d.io)?d.io.map(T):[u('İç'),u('Dış')];s+=`<text x="${ax}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6">${l}</text><text x="${ax+aw}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6" text-anchor="end">${r}</text>`}
   const lb=d.g.filter(p=>p.n).sort((a,b)=>a.li-b.li),n=lb.length,st=(H-40)/n;
-  if(SH){if(d.ex)s+=d.ex(TT);lb.forEach((p,i)=>{const[x,y]=TT(p.at),ly=24+st*(i+.5);s+=`<polyline points="${x},${y} ${lc-60},${ly} ${lc-8},${ly}" fill="none" stroke="var(--acc)" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)"/><text x="${lc}" y="${ly-2}" font-size="14" font-weight="600" font-family="Inter,sans-serif" fill="currentColor">${i+1}  ${esc(T(p.n))}</text>${p.s?`<text x="${lc+18}" y="${ly+14}" font-size="12" font-family="Inter,sans-serif" fill="currentColor" opacity=".7">${esc(T(p.s))}</text>`:''}`});return s+'</svg>'}
+  if(SH){if(d.ex)s+=d.ex(TT);lb.forEach((p,i)=>{const[x,y]=TT(p.at),ly=24+st*(i+.5);s+=`<g class="lb" data-i="${i}"><rect x="${lc-6}" y="${ly-18}" width="${W-lc}" height="${st}" fill="transparent"/><text x="${lc}" y="${ly-2}" font-size="14" font-weight="600" font-family="Inter,sans-serif" fill="currentColor">${i+1}  ${esc(T(p.n))}</text>${p.s?`<text x="${lc+18}" y="${ly+14}" font-size="12" font-family="Inter,sans-serif" fill="currentColor" opacity=".7">${esc(T(p.s))}</text>`:''}</g>`});return s+'</svg>'}
   lb.forEach((p,i)=>{const[x,y]=TT(p.at),ly=24+st*(i+.5);
    s+=`<line x1="${x}" y1="${y}" x2="${lc-17}" y2="${ly}" stroke="var(--acc)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)"/><circle cx="${lc}" cy="${ly}" r="${Math.min(16,st/2-1)}" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/><text x="${lc}" y="${ly+5}" font-size="${st<34?13:16}" font-weight="600" font-family="Inter,sans-serif" fill="currentColor" text-anchor="middle">${i+1}</text>`});
  }
@@ -1285,10 +1286,11 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const step=s=>{const i=D.indexOf(cur);location.hash=D[(i+s+D.length)%D.length].id};
 $('pv').addEventListener('click',()=>step(-1));$('nx').addEventListener('click',()=>step(1));
 dlg.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}});
-const hl=i=>{for(const r of $('ddraw').querySelectorAll('.hl'))r.classList.toggle('on',r.dataset.i==i);for(const r of $('dtb').rows)r.classList.toggle('on',r.dataset.i==i)};
+const hl=i=>{for(const r of $('ddraw').querySelectorAll('.hl,.lb'))r.classList.toggle('on',r.dataset.i==i);for(const r of $('dtb').rows)r.classList.toggle('on',r.dataset.i==i)};
 $('dtb').addEventListener('mouseover',e=>{const r=e.target.closest('tr');if(r)hl(r.dataset.i)});
 $('dtb').addEventListener('mouseleave',()=>hl(-1));
-$('ddraw').addEventListener('mouseover',e=>{const r=e.target.closest('.hl');hl(r?r.dataset.i:-1)});
+$('ddraw').addEventListener('mouseover',e=>{const r=e.target.closest('.hl,.lb');hl(r?r.dataset.i:-1)});
+$('ddraw').addEventListener('click',e=>{const r=e.target.closest('.hl,.lb');hl(r?r.dataset.i:-1)});
 $('ddraw').addEventListener('mouseleave',()=>hl(-1));
 $('bfav').addEventListener('click',()=>{fav.has(cur.id)?fav.delete(cur.id):fav.add(cur.id);saveFav();favBtn();render()});
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);$('msg').textContent=m}catch(e){$('msg').textContent=u('cpNo')}};
