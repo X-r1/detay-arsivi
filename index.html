@@ -63,17 +63,17 @@ nav a:hover{color:var(--ink)}
 .stats b{display:block;font:800 34px/1 Archivo,sans-serif}
 .stats span{color:var(--mut);font-size:14px}
 .sheet{background:var(--bg);border:1.5px solid var(--ink);padding:10px;box-shadow:10px 10px 0 var(--line)}
-.sheet .in{border:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 190px}
-.sheet .leg{border-left:1px solid var(--ink);font-size:13px;display:flex;flex-direction:column}
-.sheet ol{margin:0;padding:12px 12px 12px 34px;flex:1}
-.sheet li{margin-bottom:3px}
-.tb{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.sheet .in{border:1px solid var(--ink);display:block}
+.sheet .leg{border-top:1px solid var(--ink);font-size:13px}
+.sheet ol{margin:0;padding:12px 12px 12px 34px;columns:2;column-gap:36px}
+.sheet li{margin-bottom:3px;break-inside:avoid}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
 .tb div{padding:5px 8px;border-top:1px solid var(--line);font-size:13px}
-.tb div:nth-child(odd){border-right:1px solid var(--line)}
+.tb div:not(:last-child){border-right:1px solid var(--line)}
 .tb small{display:block;color:var(--mut);font-size:13px}
 .tb .t{grid-column:1/-1;border-right:0!important;font:700 15px Archivo,sans-serif;border-top:0}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.sheet .in{grid-template-columns:minmax(0,1fr)}.sheet .leg{border-left:0;border-top:1px solid var(--ink)}}
+@media(max-width:560px){.tb{grid-template-columns:1fr 1fr}.sheet ol{column-gap:28px;padding-right:8px}}
 </style>
 <section class="hero band">
   <div class="wrap">
