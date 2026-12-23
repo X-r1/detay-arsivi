@@ -2014,6 +2014,82 @@ D.push(
   nt:['Membran kaide üstüne kadar, çatı kaplamasından en az 150 mm yukarı çıkarılır ve çerçeve altında sonlanır.','Kaide dış yüzü yalıtılarak ısı köprüsü kesilir; buhar kesici kaide dibinde yukarı döndürülür.','Işıklık camı yoğuşma suyunun akması için en az %5 eğimli olur; düşmeye karşı lamine iç cam kullanılır.'],tg:['ışıklık','teras çatı','kaide']}
 );
 
+
+// ===== Cephe tamamlayıcıları =====
+D.push(
+ {id:'dv-19',c:'Duvar',t:'Kompozit panel cephe dış köşesi (plan)',s:'1:5',T:346,Tn:'Duvar',sheet:1,bb:[-660,-660,270,270],g:(()=>{const g=[];
+  g.push({m:'bet',cut:1,p:[[-620,0],[0,0],[0,-620],[-200,-620],[-200,-200],[-620,-200]],n:'Betonarme perde',s:'200 mm',at:[-450,-100]});
+  g.push({m:'siv',cut:1,p:[[-620,-200],[-200,-200],[-200,-620],[-215,-620],[-215,-215],[-620,-215]],n:'İç sıva',at:[-450,-207]});
+  g.push({m:'tas',cut:1,p:Q(-620,0,0,100),n:'Taşyünü levha',s:'100 mm, rüzgâr bariyerli',at:[-450,50]},{m:'tas',cut:1,r:1,p:Q(0,-620,100,100),ref:'Taşyünü levha'});
+  g.push({m:'hav',p:Q(-600,100,124,124),n:'Havalandırma boşluğu',s:'En az 20–40 mm',at:[-450,112]},{m:'hav',p:Q(100,-600,124,100),ref:'Havalandırma boşluğu'});
+  for(const[a,b,v]of[[[0,-320],[120,-320],1],[[-320,0],[-320,120],0]]){const hz=v===1;
+   g.push({m:'cel',cut:1,p:hz?Q(0,-330,124,-322):Q(-330,0,-322,124),...(hz?{n:'Konsol',s:'Alüminyum L, duvara dübelli',at:[60,-326]}:{ref:'Konsol'})});
+   g.push({m:'kop',p:hz?Q(0,-334,6,-310):Q(-334,0,-310,6),...(hz?{n:'Isı yalıtım pedi',s:'Konsol altında',at:[3,-322]}:{ref:'Isı yalıtım pedi'})});
+   g.push({m:'blt',p:hz?Q(-70,-328,6,-324):Q(-328,-70,-324,6),...(hz?{n:'Dübel',s:'Paslanmaz, betona',at:[-40,-326]}:{ref:'Dübel'})});
+   g.push({m:'alu',cut:1,p:hz?[[118,-350],[124,-350],[124,-300],[118,-300]]:[[-350,118],[-300,118],[-300,124],[-350,124]],...(hz?{n:'Düşey taşıyıcı profil',s:'Alüminyum T',at:[121,-340]}:{ref:'Düşey taşıyıcı profil'})})}
+  g.push({m:'alu',cut:1,p:band([[-600,146],[146,146],[146,-600]],6),n:'Kompozit panel (kaset)',s:'4 mm, köşede tek parça bükümlü',at:[-450,146]});
+  g.push({m:'alu',cut:1,p:band([[-600,146],[-600,124]],4),ref:'Kompozit panel (kaset)'},{m:'alu',cut:1,p:band([[146,-600],[124,-600]],4),ref:'Kompozit panel (kaset)'});
+  g.push({m:'blt',p:CC(121,-300,4,8),n:'Perçin / askı pimi',s:'Kaseti profile asar',at:[121,-300]},{m:'blt',p:CC(-300,121,4,8),ref:'Perçin / askı pimi'});
+    return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([-200,0,100,149],230,['200','100','49']),X.ln([-200,-200],[-200,240],.4),X.ln([149,149],[149,240],.4));
+   o.push(X.dV([-200,0,100,149],230,['200','100','49'],14),X.ln([-200,-200],[240,-200],.0));
+   o.push(X.brk([-620,-210],[-620,160]),X.brk([-210,-620],[160,-620]),X.tx([-650,260],'1:5','start'));return o.join('')},
+  nt:['Köşede kaset tek parça bükülerek derzsiz köşe elde edilir; derzler köşeden en az 100 mm uzakta başlar.','Konsollar altına ısı yalıtım pedi konur; alt konstrüksiyon sabit ve kayar noktalarla genleşmeye izin verir.','Kat hizalarında havalandırma boşluğuna yatay yangın bariyeri yerleştirilir; panel çekirdeği yangın sınıfına uygun seçilir.'],tg:['kompozit panel','köşe','havalandırmalı cephe']},
+ {id:'dv-20',c:'Duvar',t:'Doğal taş kaplama, pimli ankraj',s:'1:5',T:360,Tn:'Duvar',io:1,sheet:1,bb:[-270,-670,280,710],g:(()=>{const g=[];
+  g.push({m:'siv',cut:1,r:1,p:Q(-215,-620,-200,620),n:'İç sıva',at:[-207,400]});
+  g.push({m:'bet',cut:1,r:1,p:Q(-200,-620,0,620),n:'Betonarme perde',s:'200 mm',at:[-100,400]});
+  g.push({m:'tas',cut:1,r:1,p:Q(0,-620,100,620),n:'Taşyünü levha',s:'100 mm, dübelli',at:[50,400]});
+  g.push({m:'hav',p:Q(100,-620,130,620),n:'Havalandırma boşluğu',s:'30 mm',at:[115,400]});
+  g.push({m:'mer',cut:1,r:1,p:Q(130,-620,160,-4),n:'Doğal taş plaka',s:'30 mm, granit',at:[145,-400]},{m:'mer',cut:1,r:1,p:Q(130,4,160,620),ref:'Doğal taş plaka'});
+  g.push({m:'hav',p:Q(130,-4,160,4),n:'Açık derz',s:'8 mm',at:[145,0]});
+  g.push({m:'cel',cut:1,p:[[-60,-8],[136,-8],[136,8],[-60,8]],n:'Pimli taş ankrajı',s:'Paslanmaz A4',at:[60,0]});
+  g.push({m:'blt',r:1,p:Q(142,-30,148,30),n:'Ankraj pimi',s:'Ø5, taşa 25 mm girer',at:[145,20]});
+  g.push({m:'kop',p:Q(-70,-14,0,14),n:'Ankraj harcı',s:'Hızlı priz, yuvada',at:[-35,0]});
+  g.push({m:'kop',p:Q(140,-36,150,-28),n:'Elastik dolgu',s:'Pim deliğinde, alt taşta harç yok',at:[145,-32]});
+  g.push({m:'blt',p:Q(50,300,104,306),n:'Yalıtım dübeli',s:'Tablalı',at:[80,303]},{m:'blt',r:1,p:Q(98,286,104,320),ref:'Yalıtım dübeli'});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([-200,0,100,130,160],660,['200','100','30','30']),X.ln([-200,620],[-200,670],.4),X.ln([160,620],[160,670],.4));
+   o.push(X.dV([-30,-4,4,30],210,['26','8','26'],14),X.ln([160,-30],[220,-30],.4),X.ln([160,30],[220,30],.4));
+   o.push(X.brk([-215,-620],[160,-620]),X.brk([-215,620],[160,620]),X.tx([-260,700],'1:5','start'));return o.join('')},
+  nt:['Her taş plaka en az dört noktadan taşınır; ankraj tipi ve yeri plaka boyutu ile rüzgâr yüküne göre hesaplanır.','Ankraj, pim ve dübeller paslanmaz çelik (A4) olur; taşa giren pim deliği alt taşta harçsız, elastik dolgulu bırakılır.','Derzler açık bırakılarak arkadaki boşluğun havalanması sağlanır.'],tg:['doğal taş','ankraj','havalandırmalı cephe']},
+ {id:'dv-21',c:'Duvar',t:'Giydirme cephe köşe dikmesi (plan)',s:'1:2',T:100,Tn:'Dikme',io:['İç','Dış'],sheet:1,bb:[-560,-130,190,560],g:(()=>{const g=[];
+  g.push({m:'alu',cut:1,p:Q(-110,10,-10,110),n:'Köşe dikmesi',s:'Alüminyum kutu, 100 × 100',at:[-60,100]},{m:'hav',p:Q(-104,16,-16,104)});
+  g.push({m:'cam',cut:1,p:Q(-520,-30,-12,-24),n:'Isıcam',s:'6 + 16 + 6, Low-E',at:[-400,-27]},{m:'cam',cut:1,p:Q(-520,-8,-12,-2),ref:'Isıcam'},{m:'alu',p:Q(-34,-24,-14,-8),n:'Ara çıtası',s:'Sıcak kenar',at:[-24,-16]});
+  g.push({m:'cam',cut:1,p:Q(12,14,18,520),ref:'Isıcam'},{m:'cam',cut:1,p:Q(34,14,40,520),ref:'Isıcam'},{m:'alu',p:Q(18,16,34,36),ref:'Ara çıtası'});
+  g.push({m:'mem',p:Q(-100,-2,-20,4),n:'İç conta',s:'EPDM',at:[-60,1]},{m:'mem',p:Q(6,20,12,100),ref:'İç conta'});
+  g.push({m:'kop',p:[[-12,-30],[12,-30],[40,-2],[40,14],[12,14],[-12,-2]],n:'Yapısal silikon köşe derzi',s:'Fitil üstünde, iki cam arası',at:[10,-8]});
+  g.push({m:'pvc',p:Q(-12,-2,12,14),n:'Derz fitili',s:'Silikon arkasında',at:[0,6]});
+  g.push({m:'pvc',p:[[-70,-46],[-40,-46],[-40,-30],[-70,-30]],n:'Isı kesici',s:'Baskı profili altında',at:[-55,-38]});
+  g.push({m:'alu',cut:1,p:band([[-90,-56],[56,-56],[56,90]],8),n:'Baskı profili',s:'Köşe açılı, vidalı',at:[-60,-56]});
+  g.push({m:'alu',cut:1,p:band([[-96,-66],[66,-66],[66,96]],5),n:'Kapak profili',s:'Klipsli',at:[-60,-66]});
+  g.push({m:'blt',p:band([[-55,-52],[-55,24]],5),n:'Baskı vidası',s:'Paslanmaz, dikmeye',at:[-55,-10]});
+  g.push({m:'mem',p:Q(-90,-52,-40,-46),n:'Dış conta',s:'EPDM',at:[-80,-49]});
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([-110,-10],140,['100'],14),X.dV([-30,-2],-540,['28']),X.ln([-520,-30],[-550,-30],.4),X.ln([-520,-2],[-550,-2],.4));
+   o.push(X.brk([-520,-35],[-520,5]),X.brk([10,520],[45,520]),X.tx([-550,550],'1:2','start'));return o.join('')},
+  nt:['Köşede iki cam yapısal silikonla birleştirilir; silikon tipi ve derz boyutu cam ve rüzgâr yüküne göre hesaplanır.','Baskı profili altına ısı kesici konarak köşe dikmesindeki ısı köprüsü kesilir.','İç ve dış contalar köşede kesintisiz birleştirilir (vulkanize köşe).'],tg:['giydirme cephe','köşe','yapısal silikon']},
+ {id:'dv-22',c:'Duvar',t:'Güneş kırıcı konsol bağlantısı',s:'1:10',T:300,Tn:'Duvar',io:1,sheet:1,bb:[-270,-560,900,450],g:(()=>{const g=[];
+  g.push({m:'siv',cut:1,r:1,p:Q(-215,-500,-200,400),n:'İç sıva',at:[-207,300]});
+  g.push({m:'bet',cut:1,r:1,p:Q(-200,-500,0,400),n:'Betonarme perde',s:'200 mm',at:[-100,300]});
+  g.push({m:'eps',cut:1,r:1,p:Q(0,-500,100,400),n:'EPS mantolama',s:'100 mm',at:[50,300]},{m:'siv',r:1,p:Q(100,-500,105,400),n:'Donatılı dış sıva',at:[102,300]});
+  g.push({m:'cel',cut:1,r:1,p:Q(0,-90,12,90),n:'Ankraj plakası',s:'12 mm, galvaniz',at:[6,-70]});
+  g.push({m:'kop',r:1,p:Q(12,-90,24,90),n:'Isı yalıtım pedi',s:'Plaka ile kol arasında',at:[18,70]});
+  g.push({m:'blt',p:Q(-150,-62,12,-54),n:'Kimyasal ankraj',s:'M12, en az 120 mm',at:[-90,-58]},{m:'blt',p:Q(-150,54,12,62),ref:'Kimyasal ankraj'});
+  g.push({m:'cel',cut:1,p:[[24,-40],[820,-40],[820,-20],[60,-20],[60,40],[24,40]],n:'Konsol kolu',s:'Galvaniz, boyalı, 1–1,5 m arayla',at:[500,-30]});
+  for(const[x,i]of[[250,0],[480,1],[710,2]]){const bl=rot([{m:'alu',cut:1,p:C(0,0,0,24).length?Array.from({length:24},(_,j)=>[95*Math.cos(j*Math.PI/12),18*Math.sin(j*Math.PI/12)]):[]}],30).map(p=>({...p,p:p.p.map(([u,v])=>[u+x,v+50])}));
+   g.push({...bl[0],...(i===0?{n:'Güneş kırıcı kanat',s:'Alüminyum ekstrüzyon, 30° eğik',at:[x,50]}:{ref:'Güneş kırıcı kanat'})});
+   g.push({m:'cel',p:Q(x-6,-20,x+6,45),...(i===0?{n:'Kanat taşıyıcı',s:'Kola vidalı',at:[x,10]}:{ref:'Kanat taşıyıcı'})})}
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([0,105,820],-120,['105','715']),X.ln([0,-90],[0,-130],.4),X.ln([820,-40],[820,-130],.4));
+   o.push(X.dH([250,480,710],170,['230','230'],14),X.tx([600,240],'30°'));
+   o.push(X.brk([-215,-500],[105,-500]),X.brk([-215,400],[105,400]),X.tx([-260,440],'1:10','start'));return o.join('')},
+  nt:['Konsol plakası ile kol arasına ısı yalıtım pedi konur; ankrajlar mantolama içinden taşıyıcıya iner.','Kanat aralığı ve açısı güneş açılarına göre belirlenir; kanatlar genleşme için tek uçtan sabitlenir.','Konsol rüzgâr ve kar yüküne göre boyutlanır; delinen mantolama yerleri sızdırmaz kapatılır.'],tg:['güneş kırıcı','konsol','ısı köprüsü']}
+);
+
 D.forEach(d=>{
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
