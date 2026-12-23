@@ -2295,7 +2295,7 @@ D.push(
   g.push({m:'pvc',p:CC(0,900,50,16),n:'Delikli drenaj borusu',s:'Ø100, taşkın ve yavaş boşaltım için',at:[0,900]},{m:'hav',p:CC(0,900,42,16)});
   g.push({m:'pvc',cut:1,r:1,p:Q(-55,-150,55,850),n:'Taşkın bacası',s:'Ø110, ızgaralı ağız, göllenme sınırında',at:[0,-50]},{m:'hav',p:Q(-45,-140,45,850)});
   g.push({m:'izg',p:Q(-70,-170,70,-150),n:'Baca ızgarası',at:[0,-160]});
-  for(const x of[-900,-450,350,800])g.push({m:'ahs',vw:1,p:[[x-30,0+(Math.abs(x)>500?-(Math.abs(x)-500)*.35:0)],[x,-260+(Math.abs(x)>500?-(Math.abs(x)-500)*.35:0)],[x+30,0+(Math.abs(x)>500?-(Math.abs(x)-500)*.35:0)]],...(x===-900?{n:'Bitki',s:'Hem ıslağa hem kuraklığa dayanıklı türler',at:[x,-120-(400*.35)]}:{ref:'Bitki'})});
+  for(const x of[-900,-450,350,800])g.push({m:'hav',vw:1,p:[[x-30,0+(Math.abs(x)>500?-(Math.abs(x)-500)*.35:0)],[x,-260+(Math.abs(x)>500?-(Math.abs(x)-500)*.35:0)],[x+30,0+(Math.abs(x)>500?-(Math.abs(x)-500)*.35:0)]],...(x===-900?{n:'Bitki',s:'Hem ıslağa hem kuraklığa dayanıklı türler',at:[x,-120-(400*.35)]}:{ref:'Bitki'})});
   return g})(),
   ex:TT=>{const X=SX(TT),o=[];
    o.push(X.dV([-210,-150],-1450,['≤ 150']),X.tx([-1380,-300],lng==='en'?'Ponding depth':'Göllenme derinliği','start'));
@@ -2856,7 +2856,7 @@ D.push(
   g.push({m:'pvc',r:1,p:Q(448,-200,472,300),n:'Süzgeç gövdesi',s:'Flanşlı, membran kenetli',at:[460,100]});
   g.push({m:'alu',cut:1,p:[[580,-730],[790,-742],[790,-680],[784,-680],[784,-736],[586,-724],[586,-680],[580,-680]],n:'Parapet kapağı',s:'İçe eğimli',at:[680,-733]});
   g.push({m:'eps',cut:1,r:1,p:Q(750,-700,830,150),n:'Cephe mantolaması',at:[790,-300]});
-  for(const x of[-520,-380,-220,-60,120,240])g.push({m:'ahs',vw:1,p:[[x-30,-202-(x+600)*.015],[x,-260-(x+600)*.015],[x+30,-202-(x+600)*.015]],...(x===-380?{n:'Sedum bitki örtüsü',at:[x,-240]}:{ref:'Sedum bitki örtüsü'})});
+  for(const x of[-520,-380,-220,-60,120,240])g.push({m:'hav',vw:1,p:[[x-30,-202-(x+600)*.015],[x,-260-(x+600)*.015],[x+30,-202-(x+600)*.015]],...(x===-380?{n:'Sedum bitki örtüsü',s:'Kuraklığa dayanıklı, az bakımlı',at:[x,-240]}:{ref:'Sedum bitki örtüsü'})});
   RBR(g,-590,580,15,135,'Döşeme donatısı','Örnek',220);
   return g})(),
   ex:TT=>{const X=SX(TT),o=[];
@@ -2992,6 +2992,107 @@ D.push(
   for(const x of[40,260])g.push({m:'blt',p:band([[x,-990],[x,320]],12),...(x===40?{n:'Perde donatısı ve filizler',s:'Örnek',at:[x,-850]}:{ref:'Perde donatısı ve filizler'})});
   return g})(),
   nt:['Beyaz küvette su yalıtımını betonun kendisi sağlar; beton sınıfı, donatı ve derz detayları sınırlı çatlak genişliğine göre birlikte tasarlanır (Alman WU yönergesi uygulaması).','Döküm derzlerinde sac su tutucu bant ve gerektiğinde enjeksiyon hortumu kullanılır; kalıp bağlantı delikleri sızdırmaz tapalarla kapatılır.','Bodrum iç mekânı yaşam alanıysa iç yüzde nem ve havalandırma ayrıca kontrol edilir.']})}
+
+
+// ===== Yeşil çatı ekleri =====
+const ct04t=x=>-70+(x+700)*.02;
+const ct04=()=>{const g=[],t=ct04t,L=(x0,x1,a,b)=>[[x0,t(x0)-a],[x1,t(x1)-a],[x1,t(x1)-b],[x0,t(x0)-b]];
+ g.push({m:'bet',cut:1,p:Q(-700,0,200,150),n:'Betonarme döşeme',s:'150 mm',at:[-500,75]});
+ g.push({m:'grb',cut:1,p:[[-700,t(-700)],[200,t(200)],[200,0],[-700,0]],n:'Eğim betonu',s:'Saçağa doğru %2',at:[-500,-30]});
+ g.push({m:'fol',p:L(-700,200,3,0),n:'Buhar dengeleyici',at:[-600,t(-600)-1]});
+ g.push({m:'xps',cut:1,p:L(-700,196,103,3),n:'XPS',s:'100 mm',at:[-450,t(-450)-53]});
+ g.push({m:'mem',p:band([[-700,t(-700)-107],[196,t(196)-107],[196,t(196)-3],[210,t(196)-3]],8),n:'Kök tutucu membran',s:'Saçak sacının altına kadar',at:[-250,t(-250)-107]});
+ g.push({m:'fol',p:L(-700,170,114,111),n:'Koruma keçesi',at:[-620,t(-620)-112]});
+ g.push({m:'drn',p:L(-700,170,139,114),n:'Su tutucu drenaj levhası',s:'25 mm',at:[-600,t(-600)-127]});
+ g.push({m:'fol',p:L(-700,170,141,139),n:'Filtre keçe',at:[-560,t(-560)-140]});
+ g.push({m:'top',p:L(-700,-346,221,141),n:'Bitki substratı',s:'Ekstansif, 80 mm',at:[-560,t(-560)-180]});
+ g.push({m:'alu',r:1,p:[[-346,t(-346)-226],[-340,t(-340)-226],[-340,t(-340)-141],[-346,t(-346)-141]],n:'Delikli ayırıcı profil',at:[-343,t(-343)-200]});
+ g.push({m:'cak',p:L(-340,164,221,141),n:'Bitkisiz çakıl şerit',s:'16/32',at:[-100,t(-100)-180]});
+ g.push({m:'alu',r:1,p:[[164,t(164)-230],[170,t(170)-230],[170,t(170)-141],[164,t(164)-141]],n:'Çakıl tutucu kenar profili',s:'Delikli, su geçirir',at:[167,t(167)-210]});
+ g.push({m:'alu',cut:1,p:[[150,t(150)-113],[296,t(296)-113],[296,-10],[290,-10],[290,t(290)-107],[150,t(150)-107]],n:'Saçak sacı (damlalık)',s:'Membran altında başlar, oluğa iner',at:[230,t(230)-110]});
+ g.push({m:'eps',cut:1,r:1,p:Q(200,t(200)-103,280,520),n:'Cephe mantolaması',s:'Döşeme alnını sarar',at:[240,300]});
+ g.push({m:'siv',r:1,p:Q(280,90,285,520),ref:'Cephe mantolaması'});
+ g.push({m:'tug',cut:1,p:Q(10,150,200,520),n:'Tuğla duvar',at:[105,350]});
+ g.push({m:'siv',p:Q(-700,150,10,165),n:'Tavan sıvası',at:[-500,158]});
+ const gp=[];for(let a=0;a<=180;a+=15){const r=a*Math.PI/180;gp.push([380+70*Math.cos(r),-20+70*Math.sin(r)])}
+ g.push({m:'alu',p:band(gp.reverse(),3),n:'Yağmur oluğu',s:'Kapasitesi çatı alanına göre',at:[380,50]});
+ g.push({m:'cel',p:band([[296,-60],[315,-60],[330,-20],[340,20]],5),n:'Oluk kancası',s:'Mantolama içinden taşıyıcıya',at:[318,-55]});
+ for(const x of[-650,-560,-470,-390])g.push({m:'hav',vw:1,p:[[x-25,t(x)-221],[x,t(x)-275],[x+25,t(x)-221]],...(x===-560?{n:'Sedum bitki örtüsü',s:'Kuraklığa dayanıklı, az bakımlı',at:[x,t(x)-245]}:{ref:'Sedum bitki örtüsü'})});
+ RBR(g,-690,190,15,135,'Döşeme donatısı','Örnek',220);
+ return g};
+const ct04Ex=TT=>{const X=SX(TT),o=[],t=ct04t;
+ o.push(X.dV([t(-700)-221,t(-700),0,150],-730,['221','70','150'],14),X.ln([-700,150],[-740,150],.4));
+ o.push(X.dH([-340,164],t(-100)-300,['500']),X.ln([-340,t(-340)-230],[-340,t(-340)-310],.4),X.ln([164,t(164)-230],[164,t(164)-310],.4),X.tx([-90,t(-90)-340],lng==='en'?'Vegetation-free zone':'Bitkisiz şerit'));
+ o.push(X.brk([-700,-300],[-700,175]),X.brk([10,520],[285,520]),X.tx([-740,520],'1:10','start'));return o.join('')};
+D.push(
+ {id:'ct-26',c:'Çatı',t:'Eğimli yeşil çatı, kayma bariyeri ve saçak',s:'1:10',T:418,Tn:'Toplam',sheet:1,bb:[-760,-560,820,520],g:rot([
+   {m:'top',p:Q(-700,-100,436,0),n:'Bitki substratı',s:'Ekstansif, 100 mm',at:[-450,-50]},
+   ...[-640,-480,-320,-160,0,160,320].map((x,i)=>({m:'drn',p:Q(x,-100,x+6,0),...(i===2?{n:'Kayma önleyici petek',s:'Substratı eğimde tutar',at:[x+3,-60]}:{ref:'Kayma önleyici petek'})})),
+   {m:'fol',p:Q(-700,0,600,2),n:'Filtre keçe',at:[-600,1]},
+   {m:'fol',p:Q(-700,2,600,8),n:'Su tutucu koruma keçesi',at:[-300,5]},
+   {m:'mem',p:Q(-700,8,640,14),n:'Kök tutucu membran',s:'Saçakta damlalığın altına iner',at:[-100,11]},
+   {m:'pur',cut:1,p:Q(-700,14,600,134),n:'PIR ısı yalıtımı',s:'120 mm',at:[-450,74]},
+   {m:'fol',p:Q(-700,134,600,136),n:'Buhar kesici',at:[-200,135]},
+   {m:'ahs',cut:1,gr:'l',p:Q(-700,136,600,158),n:'Ahşap kaplama tahtası',s:'22 mm',at:[-450,147]},
+   {m:'ahs',cut:1,gr:'l',p:Q(-700,158,560,318),n:'Mertek',s:'Kesit hesapla',at:[-300,238]},
+   {m:'cel',cut:1,p:[[436,-110],[446,-110],[446,8],[380,8],[380,2],[436,2]],n:'Kayma bariyeri',s:'Çelik eşik profili, taşıyıcıya bağlı',at:[441,-60]},
+   {m:'blt',r:1,p:Q(400,8,406,260),n:'Bağlantı vidası',s:'Mertege, membran üstünden sızdırmaz',at:[403,200]},
+   {m:'cak',p:Q(446,-60,560,0),n:'Çakıl şerit',s:'Saçakta, su geçirir',at:[503,-30]},
+   {m:'alu',r:1,p:Q(560,-70,566,2),n:'Delikli kenar profili',at:[563,-40]},
+   {m:'alu',cut:1,p:[[566,2],[640,2],[640,60],[634,60],[634,8],[566,8]],n:'Saçak damlalık sacı',at:[600,5]},
+   {m:'ahs',cut:1,gr:'l',r:1,p:Q(560,158,580,330),n:'Alın tahtası',at:[570,250]},
+   ...(()=>{const gp=[];for(let a=0;a<=180;a+=15){const r=a*Math.PI/180;gp.push([700+60*Math.cos(r),100+60*Math.sin(r)])}return[{m:'alu',p:band(gp.reverse(),3),n:'Yağmur oluğu',at:[700,160]}]})(),
+   ...[-600,-430,-260,-90,80,250].map((x,i)=>({m:'hav',vw:1,p:[[x-25,-100],[x,-150],[x+25,-100]],...(i?{ref:'Sedum bitki örtüsü'}:{n:'Sedum bitki örtüsü',s:'Kuraklığa dayanıklı, az bakımlı',at:[x,-120]})}))],20),
+  ex:TT=>{const X=SX(TT),o=[];o.push(X.tx([-740,-500],lng==='en'?'Roof pitch 20° (example)':'Çatı eğimi 20° (örnek)','start'),X.tx([-740,510],'1:10','start'));return o.join('')},
+  nt:['Eğim arttıkça substratın kaymasını önlemek için kayma önleyici petek ve saçakta taşıyıcıya bağlı kayma bariyeri kullanılır; sınır eğimler sistem üreticisine ve FLL yeşil çatı kılavuzuna göre belirlenir.','Kayma bariyeri substratın kayma kuvvetini membrana değil taşıyıcıya aktarır; bağlantılar sızdırmaz yapılır.','Eğimli yeşil çatıda su daha hızlı aktığı için su tutucu keçe ve kuraklığa dayanıklı bitki seçilir.'],tg:['yeşil çatı','eğimli','kayma bariyeri']},
+ {id:'ct-27',c:'Çatı',t:'İntensif çatı bahçesinde ağaç, kök topu ankrajı ve sulama',s:'1:20',T:1015,Tn:'Toplam',sheet:1,bb:[-1300,-1700,1300,330],g:(()=>{const g=[];
+  g.push({m:'bet',cut:1,p:Q(-1200,0,1200,250),n:'Betonarme döşeme',s:'Doygun toprak ve ağaç yüküne göre',at:[-900,125]});
+  g.push({m:'fol',p:Q(-1200,-2,1200,0),n:'Buhar kesici',at:[-1100,-1]});
+  g.push({m:'xps',cut:1,p:Q(-1200,-142,1200,-2),n:'XPS',s:'140 mm, basınç dayanımı yüksek',at:[-900,-72]});
+  g.push({m:'mem',p:Q(-1200,-150,1200,-142),n:'Kök tutucu membran',s:'2 kat, saksı duvarı içinde yukarı döner',at:[-700,-146]});
+  g.push({m:'fol',p:Q(-1200,-154,1200,-150),n:'Koruma keçesi',at:[-1100,-152]});
+  g.push({m:'drn',p:Q(-1000,-214,1000,-154),n:'Drenaj ve su depolama elemanı',s:'60 mm',at:[-700,-184]});
+  g.push({m:'fol',p:Q(-1000,-216,1000,-214),n:'Filtre keçe',at:[-850,-215]});
+  g.push({m:'bet',cut:1,p:Q(-1150,-1100,-1000,-154),n:'Saksı duvarı',s:'Prekast beton, dipte su tahliye delikli',at:[-1075,-700]},{m:'bet',cut:1,p:Q(1000,-1100,1150,-154),ref:'Saksı duvarı'});
+  g.push({m:'hav',p:Q(-1150,-210,-1000,-160),n:'Su tahliye deliği',s:'Saksı dibinde, aralıklı',at:[-1075,-185]},{m:'hav',p:Q(1000,-210,1150,-160),ref:'Su tahliye deliği'});
+  g.push({m:'top',p:Q(-1000,-1015,1000,-216),n:'Bahçe toprağı',s:'Çatı bahçesi substratı, 800 mm',at:[-750,-500]});
+  g.push({m:'top',p:[[-330,-950],[330,-950],[280,-400],[-280,-400]],n:'Kök topu',s:'Ankraj kayışlarıyla sabitlenir',at:[0,-650]});
+  g.push({m:'ahs',r:1,p:Q(-55,-1650,55,-950),n:'Ağaç gövdesi',s:'Kök boğazı toprak kotunda',at:[0,-1300]});
+  g.push({m:'cel',p:Q(-850,-226,850,-216),n:'Ankraj ızgarası',s:'Drenaj üstünde, kök topu ankrajını taşır',at:[600,-221]});
+  g.push({m:'blt',p:band([[-300,-930],[-760,-226]],8),n:'Kök topu ankraj kayışı',s:'Toprak altı, gerdirilebilir',at:[-530,-578]},{m:'blt',p:band([[300,-930],[760,-226]],8),ref:'Kök topu ankraj kayışı'});
+  g.push({m:'blt',p:band([[-320,-935],[320,-935]],8),ref:'Kök topu ankraj kayışı'});
+  g.push({m:'pvc',p:CC(-550,-1000,16,12),n:'Damla sulama hattı',s:'Nem sensörlü, otomatik',at:[-550,-1000]},{m:'pvc',p:CC(550,-1000,16,12),ref:'Damla sulama hattı'});
+  g.push({m:'cak',p:Q(-1000,-1040,-400,-1015),n:'Malç',at:[-700,-1027]},{m:'cak',p:Q(400,-1040,1000,-1015),ref:'Malç'});
+  g.push({m:'alu',cut:1,p:[[-1170,-1120],[-980,-1120],[-980,-1060],[-986,-1060],[-986,-1114],[-1164,-1114],[-1164,-1060],[-1170,-1060]],n:'Duvar kapağı',at:[-1075,-1117]});
+  RBR(g,-1190,1190,20,230,'Döşeme donatısı','Örnek',300);
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];o.push(AX(TT,[0,-1690],[0,320],''));
+   o.push(X.dV([-1015,-216,-154,-2,0,250],1250,['800','62','152','','250'],14),X.ln([1150,-1015],[1260,-1015],.4),X.ln([1200,250],[1260,250],.4));
+   o.push(X.brk([-1200,-160],[-1200,275]),X.brk([1200,-160],[1200,275]),X.brk([-70,-1650],[70,-1650]),X.tx([-1290,320],'1:20','start'));return o.join('')},
+  nt:['Doygun toprak, ağaç ve kar yükü statik hesapta dikkate alınır; ağaçlar mümkünse kolon ve kiriş hizasına yerleştirilir.','Ağaç rüzgâra karşı toprak altı kök topu ankrajıyla sabitlenir; ankraj membrana değil drenaj üstündeki ızgaraya bağlanır.','Kök tutucu membran ağaç türüne dayanıklı seçilir (FLL kök dayanım testi); sulama nem sensörlü otomatik sistemle yapılır.'],tg:['intensif yeşil çatı','çatı bahçesi','ağaç ankrajı']},
+ {id:'ct-28',c:'Çatı',t:'Yeşil çatıda takozlu bakım yolu',s:'1:10',T:260,Tn:'Toplam',sheet:1,bb:[-780,-340,780,200],g:(()=>{const g=[];
+  g.push({m:'bet',cut:1,p:Q(-720,0,720,150),n:'Betonarme döşeme',at:[-550,75]});
+  g.push({m:'fol',p:Q(-720,-2,720,0),n:'Buhar kesici',at:[-650,-1]});
+  g.push({m:'xps',cut:1,p:Q(-720,-122,720,-2),n:'XPS',s:'120 mm',at:[-550,-62]});
+  g.push({m:'mem',p:Q(-720,-130,720,-122),n:'Kök tutucu membran',at:[-450,-126]});
+  g.push({m:'fol',p:Q(-720,-133,720,-130),n:'Koruma keçesi',s:'Takozların altında da devam eder',at:[-350,-131]});
+  sym2(g,[{m:'drn',p:Q(306,-158,720,-133),n:'Drenaj levhası',s:'25 mm',at:[550,-145]},
+   {m:'fol',p:Q(306,-160,720,-158),n:'Filtre keçe',at:[600,-159]},
+   {m:'top',p:Q(306,-260,720,-160),n:'Bitki substratı',s:'100 mm',at:[520,-210]},
+   {m:'alu',r:1,p:Q(300,-270,306,-133),n:'Delikli kenar profili',s:'Substratı yoldan ayırır',at:[303,-200]},
+   {m:'pvc',p:[[180,-220],[280,-220],[280,-210],[245,-210],[245,-145],[270,-133],[190,-133],[215,-145],[215,-210],[180,-210]],n:'Ayarlı plastik takoz',s:'Koruma keçesi üstüne oturur',at:[230,-180]},
+   {m:'mer',cut:1,p:Q(2,-260,298,-220),n:'Beton plak',s:'40 mm, kaymaz yüzey',at:[150,-240]}]);
+  for(const x of[-650,-520,-400,400,520,650])g.push({m:'hav',vw:1,p:[[x-25,-260],[x,-310],[x+25,-260]],...(x===-520?{n:'Sedum bitki örtüsü',s:'Kuraklığa dayanıklı, az bakımlı',at:[x,-280]}:{ref:'Sedum bitki örtüsü'})});
+  g.push({m:'pvc',p:[[-20,-220],[20,-220],[20,-210],[15,-210],[15,-145],[40,-133],[-40,-133],[-15,-145],[-15,-210],[-20,-210]],ref:'Ayarlı plastik takoz'});
+  RBR(g,-710,710,15,135,'Döşeme donatısı','Örnek',240);
+  return g})(),
+  ex:TT=>{const X=SX(TT),o=[];
+   o.push(X.dH([-300,300],-300,['600']),X.ln([-300,-270],[-300,-310],.4),X.ln([300,-270],[300,-310],.4));
+   o.push(X.dV([-260,-133,0,150],760,['127','133','150'],14),X.ln([720,-260],[770,-260],.4),X.ln([720,150],[770,150],.4));
+   o.push(X.brk([-720,-270],[-720,175]),X.brk([720,-270],[720,175]),X.tx([-770,190],'1:10','start'));return o.join('')},
+  nt:['Süzgeçlere, tesisat cihazlarına ve kapılara giden bakım yolları bitki örtüsüne basmadan erişim sağlar.','Takozlar koruma keçesi üzerine oturur; drenaj levhası takoz altında kesilir, su yolun altından serbestçe geçer.','Plak üst kotu substrat kotuyla eşit tutulur; kenar profili substratın yola taşmasını önler.'],tg:['yeşil çatı','bakım yolu','takoz']}
+);
+{const d=D.find(x=>x.id==='ct-04');Object.assign(d,{t:'Ekstansif yeşil çatı, saçak ve oluk birleşimi',g:ct04(),ex:ct04Ex,sheet:1,T:371,Tn:'Toplam',bb:[-760,-380,470,540]})}
 
 // DV-01 / CT-01 tam pafta
 const dv01=()=>{const g=[];
