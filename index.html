@@ -1156,9 +1156,9 @@ const T=s=>lng==='en'?((window.EN||{})[s]??s):s;
 // Kesit çizimi. a = katman ekseni, c = enine eksen
 let uid=0;
 function drawG(d,lab){
- const SH=lab&&d.sheet,NL=d.g.filter(p=>p.n).length,W=SH?1120:600,H=SH?Math.max(640,NL*32+40,d.H||0):lab?420:400,lc=SH?720:550,all=d.g.flatMap(p=>p.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const SH=lab===true,NL=d.g.filter(p=>p.n).length,W=SH?1120:600,H=SH?Math.max(640,NL*36+40,d.H||0):lab?420:400,lc=SH?720:550,all=d.g.flatMap(p=>p.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
  let bx=Math.min(...xs),by=Math.min(...ys),bw=Math.max(...xs)-bx,bh=Math.max(...ys)-by;if(SH&&d.bb)[bx,by,bw,bh]=[d.bb[0],d.bb[1],d.bb[2]-d.bb[0],d.bb[3]-d.bb[1]];
- const[ax,ay,aw,ah]=SH?[16,30,680,H-50]:lab?[24,44,440,356]:[16,16,568,368];
+ const[ax,ay,aw,ah]=SH?[16,30,680,H-72]:lab?[24,44,440,356]:[16,16,568,368];
  const k=Math.min(aw/bw,ah/bh),ox=ax+(aw-bw*k)/2-bx*k,oy=ay+(ah-bh*k)/2-by*k;
  const TT=([x,y])=>[+(x*k+ox).toFixed(1),+(y*k+oy).toFixed(1)],ps=p=>p.map(q=>TT(q).join(',')).join(' ');
  let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(T(d.t))} ${u('drw')}">`;
@@ -1170,7 +1170,7 @@ function drawG(d,lab){
  if(lab){
   if(d.io){const y=20,[l,r]=Array.isArray(d.io)?d.io.map(T):[u('İç'),u('Dış')];s+=`<text x="${ax}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6">${l}</text><text x="${ax+aw}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6" text-anchor="end">${r}</text>`}
   const lb=d.g.filter(p=>p.n).sort((a,b)=>a.li-b.li),n=lb.length,st=(H-40)/n;
-  if(SH){if(d.ex)s+=d.ex(TT);lb.forEach((p,i)=>{const[x,y]=TT(p.at),ly=24+st*(i+.5);s+=`<g class="lb" data-i="${i}"><rect x="${lc-6}" y="${ly-18}" width="${W-lc}" height="${st}" fill="transparent"/><text x="${lc}" y="${ly-2}" font-size="14" font-weight="600" font-family="Inter,sans-serif" fill="currentColor">${i+1}  ${esc(T(p.n))}${code(p.m)?`<tspan dx="10" font-size="11" font-weight="400" opacity=".6">${esc(code(p.m))}</tspan>`:''}</text>${p.s?`<text x="${lc+18}" y="${ly+14}" font-size="12" font-family="Inter,sans-serif" fill="currentColor" opacity=".7">${esc(T(p.s))}</text>`:''}</g>`});return s+'</svg>'}
+  if(SH){if(d.ex)s+=d.ex(TT);const YS=ROWS(lb.map(p=>[T(p.n),code(p.m),p.s?T(p.s):T(M[p.m].n)]),lc,W,H);lb.forEach((p,i)=>{const ly=YS[i];s+=`<g class="lb" data-i="${i}"><rect x="${lc-6}" y="${ly-18}" width="${W-lc}" height="${st}" fill="transparent"/>${LBL(lc,ly,i,T(p.n),code(p.m),p.s?T(p.s):T(M[p.m].n),W)}</g>`});if(!d.ex)s+=`<text x="16" y="${H-14}" font-size="12" font-family="Inter,sans-serif" fill="currentColor">${d.s}</text>`;return s+'</svg>'}
   lb.forEach((p,i)=>{const[x,y]=TT(p.at),ly=24+st*(i+.5);
    s+=`<line x1="${x}" y1="${y}" x2="${lc-17}" y2="${ly}" stroke="var(--acc)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)"/><circle cx="${lc}" cy="${ly}" r="${Math.min(16,st/2-1)}" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/><text x="${lc}" y="${ly+5}" font-size="${st<34?13:16}" font-weight="600" font-family="Inter,sans-serif" fill="currentColor" text-anchor="middle">${i+1}</text>`});
  }
@@ -1178,6 +1178,7 @@ function drawG(d,lab){
 }
 function draw(d,lab){
  if(d.g)return drawG(d,lab);
+ if(lab===true)return drawS(d);
  const V=d.o==='v',W=600,H=V?(lab?420:400):(lab?420:400),n=d.L.length,id='c'+(uid++);
  const g=lab?(V?{a0:60,a1:560,c0:50,c1:300,lc:360}:{a0:40,a1:380,c0:64,c1:470,lc:525}):(V?{a0:16,a1:584,c0:16,c1:384}:{a0:16,a1:384,c0:16,c1:584});
  const A=g.a1-g.a0,mn=lab?5:4;let k=A/d.T,sz;
@@ -1211,6 +1212,56 @@ function draw(d,lab){
  return s+'</svg>'
 }
 
+// Liste satırı: ad ve standart kodu sığmazsa kod alt satıra iner
+const cw=(t,l,c)=>[...t].reduce((s,ch)=>s+(ch.charCodeAt(0)>0x2e80?c:l),0);
+const ROWS=(rows,lc,W,H)=>{const ln=rows.map(([nm,cd,sub],i)=>{const a=`${i+1}  ${nm}`;return !cd||lc+cw(a,8.4,14)+10+cw(cd,6.3,11)<=W-4||lc+18+cw([sub,cd].join(' · '),6.4,12)<=W-4?1:1.45}),tot=ln.reduce((a,b)=>a+b,0),st=(H-40)/tot;let c=0;return ln.map(w=>{const y=24+st*(c+w/2)-(w>1?7:0);c+=w;return y})};
+const LBL=(lc,ly,i,n,cd,sub,W)=>{const nm=`${i+1}  ${n}`,fit=!cd||lc+cw(nm,8.4,14)+10+cw(cd,6.3,11)<=W-4,f2=!fit&&lc+18+cw([sub,cd].join(' · '),6.4,12)<=W-4,s2=fit||!f2?sub:[sub,cd].filter(Boolean).join(' · ');
+ const l3=!fit&&!f2?`<text x="${lc+18}" y="${ly+28}" font-size="11" font-family="Inter,sans-serif" fill="currentColor" opacity=".6">${esc(cd)}</text>`:'';
+ return `<text x="${lc}" y="${ly-2}" font-size="14" font-weight="600" font-family="Inter,sans-serif" fill="currentColor">${esc(nm)}${fit&&cd?`<tspan dx="10" font-size="11" font-weight="400" opacity=".6">${esc(cd)}</tspan>`:''}</text><text x="${lc+18}" y="${ly+14}" font-size="12" font-family="Inter,sans-serif" fill="currentColor" opacity=".7">${esc(s2)}</text>${l3}`};
+
+// Katmanlı detayların tam pafta görünümü: ölçekli katmanlar, ölçü zinciri, sağda liste
+function drawS(d){
+ const V=d.o==='v',n=d.L.length,W=1120,H=Math.max(640,n*46+40),id='c'+(uid++),lc=720;
+ const g=V?{a0:90,a1:610,c0:100,c1:H-80}:{a0:80,a1:H-80,c0:110,c1:650};
+ const A=g.a1-g.a0,mn=5;let k=A/d.T,sz;
+ for(let i=0;i<3;i++){sz=d.L.map(x=>Math.max(x.t*k,mn));const t=sz.reduce((a,b)=>a+b,0);k*=A/t}
+ sz=d.L.map(x=>Math.max(x.t*k,mn));const tot=sz.reduce((a,b)=>a+b,0),f=A/tot;sz=sz.map(v=>v*f);
+ const pt=(a,c)=>V?`${a.toFixed(1)},${c.toFixed(1)}`:`${c.toFixed(1)},${a.toFixed(1)}`;
+ const XY=(a,c)=>V?[a,c]:[c,a];
+ const R=(a,c,da,dc)=>V?`x="${a}" y="${c}" width="${da}" height="${dc}"`:`x="${c}" y="${a}" width="${dc}" height="${da}"`;
+ const am=(g.a0+g.a1)/2,z=9,edge=c=>[[g.a0,c],[am-14,c],[am-6,c+z],[am+6,c-z],[am+14,c],[g.a1,c]];
+ const clip=[...edge(g.c1),...edge(g.c0).reverse()].map(p=>pt(p[0],p[1])).join(' ');
+ let s=`<svg class="dr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(T(d.t))} ${u('cut')}"><clipPath id="${id}"><polygon points="${clip}"/></clipPath><g clip-path="url(#${id})">`;
+ let a=g.a0;const st0=[];
+ d.L.forEach((x,i)=>{const p=pk(x.m);st0.push(a);s+=`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="var(--bg)"/>`+(SPEC.has(p)?spec(p,sz[i],g.c1-g.c0+40).map(l=>`<polyline points="${l.map(([uu,vv])=>pt(a+vv,g.c0-20+uu)).join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`).join(''):`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="url(#p-${p}-${V?'v':'h'})"/>`)+`<rect class="hl" data-i="${i}" ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="transparent"/>`;
+  if(i)s+=`<path d="M${pt(a,g.c0-20)}L${pt(a,g.c1+20)}" stroke="currentColor" stroke-width="1"/>`;a+=sz[i]});st0.push(a);
+ s+=`</g>`;
+ const ext=c=>[[g.a0-8,c],...edge(c).slice(1,-1),[g.a1+8,c]].map(p=>pt(p[0],p[1])).join(' ');
+ s+=`<polyline points="${ext(g.c0)}" fill="none" stroke="currentColor" stroke-width=".8"/><polyline points="${ext(g.c1)}" fill="none" stroke="currentColor" stroke-width=".8"/>`;
+ s+=`<path d="M${pt(g.a0,g.c0)}L${pt(g.a0,g.c1)}M${pt(g.a1,g.c0)}L${pt(g.a1,g.c1)}" stroke="currentColor" stroke-width="1.8"/>`;
+ // Ölçü zincirleri: katman kalınlıkları ve toplam
+ const T0=(x,y,t,rot,an='middle')=>`<text x="${x}" y="${y}" font-size="12" font-family="Inter,sans-serif" fill="currentColor" text-anchor="${an}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`;
+ const tick=(a,c)=>{const[x,y]=XY(a,c);return `<path d="M${x-4},${y+4}L${x+4},${y-4}" stroke="currentColor" stroke-width="1.4"/>`};
+ const chain=(c,ts,off)=>{let o=`<path d="M${pt(g.a0,c)}L${pt(g.a1,c)}" stroke="currentColor" stroke-width=".6"/>`;
+  ts.forEach(([a0,a1,t])=>{o+=tick(a0,c)+tick(a1,c);const L=a1-a0,m=(a0+a1)/2,w=String(t).length*7+6;
+   if(L>=w){const[x,y]=XY(m,c+off);o+=V?T0(x,y+4,t):T0(x+4,y,t,-90)}
+   else if(L>=11){const[x,y]=XY(m,c+off);o+=V?T0(x+4,y,t,-90,off<0?'start':'end'):T0(x,y+4,t,0,off<0?'end':'start')}});
+  return o};
+ const cA=g.c0-34,cB=g.c1+34;
+ s+=`<path d="M${pt(g.a0,g.c0-6)}L${pt(g.a0,cA-8)}M${pt(g.a1,g.c0-6)}L${pt(g.a1,cA-8)}" stroke="currentColor" stroke-width=".4"/>`;
+ for(let i=1;i<n;i++)s+=`<path d="M${pt(st0[i],g.c0-6)}L${pt(st0[i],cA-6)}" stroke="currentColor" stroke-width=".4"/>`;
+ s+=chain(cA,d.L.map((x,i)=>[st0[i],st0[i+1],fmt(x.t)]),-10);
+ s+=`<path d="M${pt(g.a0,g.c1+6)}L${pt(g.a0,cB+8)}M${pt(g.a1,g.c1+6)}L${pt(g.a1,cB+8)}" stroke="currentColor" stroke-width=".4"/>`;
+ s+=chain(cB,[[g.a0,g.a1,fmt(d.T)+' mm']],-10);
+ if(V)s+=T0(g.a0-14,cA-24,u('İç'),0,'start').replace('font-size="12"','font-size="14" opacity=".6"')+T0(g.a1+14,cA-24,u('Dış'),0,'end').replace('font-size="12"','font-size="14" opacity=".6"');
+ s+=`<text x="16" y="${H-14}" font-size="12" font-family="Inter,sans-serif" fill="currentColor">${d.s}</text>`;
+ // Liste
+ const SUB=x=>[fmt(x.t)+' mm',x.n!==M[x.m].n?T(M[x.m].n):''].filter(Boolean).join(' · '),YS=ROWS(d.L.map(x=>[T(x.n),code(x.m),SUB(x)]),lc,W,H),st=(H-40)/n;
+ d.L.forEach((x,i)=>{const ly=YS[i],sub=SUB(x);
+  s+=`<g class="lb" data-i="${i}"><rect x="${lc-6}" y="${ly-18}" width="${W-lc}" height="${st}" fill="transparent"/>${LBL(lc,ly,i,T(x.n),code(x.m),sub,W)}</g>`});
+ return s+'</svg>'
+}
+
 // Durum
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('detay-fav')||'[]'))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('detay-fav',JSON.stringify([...fav]))}catch(e){}};
@@ -1231,7 +1282,7 @@ function i18n(){
 
 // Hero
 function drawHero(){
- $('heroDraw').innerHTML=draw(H0,true);
+ $('heroDraw').innerHTML=draw(H0,'hero');
  $('heroLeg').innerHTML=H0.L.map(x=>`<li>${esc(T(x.n))}, ${fmt(x.t)} mm</li>`).join('');
  $('heroTb').innerHTML=`<div class="t">${esc(T(H0.t))}</div><div><small>${u('Pafta')}</small>${H0.id.toUpperCase()}</div><div><small>${u('Ölçek')}</small>${H0.s}</div><div><small>${esc(T('Toplam'))}</small>${fmt(H0.T)} mm</div><div><small>U ≈</small>${U2(H0.U)} W/m²K</div>`;
  $('stats').innerHTML=[[D.length,u('sD')],[CATS.length-1,u('sC')],[Object.keys(REG).length,u('sR')]].map(([b,x])=>`<div><b>${b}</b><span>${x}</span></div>`).join('');
@@ -1267,7 +1318,7 @@ const dlg=$('dlg');let cur=null;
 function open(id){
  const d=D.find(x=>x.id===id);if(!d)return;cur=d;
  $('dt').innerHTML=`<small>${d.id.toUpperCase()} · ${esc(T(d.c))} · ${d.s}</small>${esc(T(d.t))}`;
- $('ddraw').innerHTML=draw(d,true);$('ddraw').parentElement.classList.toggle('wide',!!d.sheet);$('dtw').hidden=!!d.sheet;
+ $('ddraw').innerHTML=draw(d,true);$('ddraw').parentElement.classList.add('wide');narrow();
  $('dkv').innerHTML=`<div><b>${fmt(d.T)}</b><span>mm ${esc(T(d.Tn)).toLocaleLowerCase(lng==='en'?'en':'tr')}</span></div><div><b>${d.L.length}</b><span>${u(d.g?'parça':'katman')}</span></div><div><b class="a">${d.U?U2(d.U):d.s}</b><span>${d.U?'U ≈ W/m²K':u('ölçek')}</span></div>`;
  const sub=t=>`<br><span style="color:var(--mut);font-size:13px">${esc(t)}</span>`;
  $('dtb').innerHTML=d.L.map((x,i)=>`<tr data-i="${i}"><td><span class="n">${i+1}</span></td><td>${esc(T(x.n))}${d.g?(x.s?sub(T(x.s)):''):x.n!==M[x.m].n?sub(T(M[x.m].n)):''}${code(x.m)?sub(code(x.m)):''}</td><td>${d.g?esc(T(M[x.m].n)):fmt(x.t)+' mm'}</td></tr>`).join('');
@@ -1286,6 +1337,10 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const step=s=>{const i=D.indexOf(cur);location.hash=D[(i+s+D.length)%D.length].id};
 $('pv').addEventListener('click',()=>step(-1));$('nx').addEventListener('click',()=>step(1));
 dlg.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}});
+// Dar ekranda pafta listesi okunmaz: çizimi kırp, listeyi tablo olarak göster
+const MQ=matchMedia('(max-width:720px)');
+const narrow=()=>{const sv=$('ddraw').querySelector('svg');if(!sv)return;const n=MQ.matches,vb=sv.viewBox.baseVal;if(!sv.dataset.w)sv.dataset.w=vb.width;sv.setAttribute('viewBox',`0 0 ${n?706:sv.dataset.w} ${vb.height}`);$('dtw').hidden=!n};
+MQ.addEventListener('change',narrow);
 const hl=i=>{for(const r of $('ddraw').querySelectorAll('.hl,.lb'))r.classList.toggle('on',r.dataset.i==i);for(const r of $('dtb').rows)r.classList.toggle('on',r.dataset.i==i)};
 $('dtb').addEventListener('mouseover',e=>{const r=e.target.closest('tr');if(r)hl(r.dataset.i)});
 $('dtb').addEventListener('mouseleave',()=>hl(-1));

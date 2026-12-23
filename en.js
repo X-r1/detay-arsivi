@@ -370,7 +370,7 @@ window.EN={
 "Basınçsız zemin nemi ve sızıntı suyunda uygulanır; basınçlı suda membran veya beyaz küvet tercih edilir.": "For non-pressurised ground moisture and seepage; for water under pressure a membrane or white tank is preferred.",
 "Kat kalınlığı kuru filmde en az 3–4 mm olacak şekilde kontrol edilir.": "The dry film thickness is checked to be at least 3–4 mm.",
 "zemin nemi": "ground moisture",
-"Polimer bitümlü kalın sürme, 2 kat": "Polymer-modified thick bitumen coating, 2 coats",
+"Polimer bitümlü kalın sürme, 2 kat": "Bitumen thick coating (PMBC), 2 coats",
 "Pencere denizlik detayı": "Window sill detail",
 "Pencere": "Windows",
 "Kasa, yalıtım hattı içinde (duvar dış yüzüne yakın) konumlanır.": "The frame sits within the insulation zone (near the outer face of the wall).",
