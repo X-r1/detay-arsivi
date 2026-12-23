@@ -1176,10 +1176,58 @@ const sST=o=>{const{R=180,B=260,n=4,tm,tt,tn,ts}=o,L=n*B,top=x=>-(R/B)*x-R*.6,g=
  g.push({m:'cel',r:1,p:Q(L+80,-R*n-30,L+240,-R*n+170),n:'Sahanlık kirişi',s:o.ks||'HEA 160',at:[L+160,-R*n+70]});
  g.push({m:tm,p:Q(L+80,-R*n-tt,L+420,-R*n),n:'Sahanlık kaplaması',at:[L+330,-R*n-tt/2]});
  return g};
+
+// ===== Merdivenler, tam pafta =====
+// Rıht/basamak ölçüleri ve kotlar: lv = bitmiş kotlar (y), nx = basamak burunları (x)
+const SD=(X,o)=>{const{lv,nx,cx,gy,R,B,k0,k1,kx1}=o,out=[];
+ const ts=lv.slice(1).map((y,i)=>String(Math.round(lv[i]-y)));
+ out.push(X.dV(lv,cx,ts));lv.forEach(y=>out.push(X.ln([cx+20,y],[cx-10,y],.4)));
+ if(nx.length>1)out.push(X.dH(nx,gy,nx.slice(1).map((x,i)=>String(Math.round(x-nx[i])))));
+ nx.forEach((x,i)=>out.push(X.ln([x,lv[i+1]-8],[x,gy-8],.4)));
+ out.push(X.tx([nx[0],gy-40],(lng==='en'?'2R + G = 2 × ':'2R + B = 2 × ')+R+' + '+B+' = '+(2*R+B),'start'));
+ out.push(X.kot(o.kx0,lv[0],k0),X.kot(kx1,lv[lv.length-1],k1,-1));
+ return out.join('')};
+const mrRC=(o)=>{const g=sRC(o),{R=170,B=280,n=3}=o,E=B*(n-1)+440,m=R/B;
+ g.push({m:'blt',p:band([[-280,145],[0,145],[n*B,145-m*n*B],[E-20,145-m*n*B]],7),n:'Ana donatı (alt)',s:'Ø12/15, örnek',at:[300,145-m*300]});
+ g.push({m:'blt',p:band([[-280,25],[0,25],[(n-1)*B+100,25-m*((n-1)*B+100)]],7),n:'Mesnet donatısı (üst)',s:'Ø10/20, örnek',at:[100,25-m*100]});
+ for(let x=80;x<n*B-20;x+=140)g.push({m:'blt',p:CC(x,145-m*x-14,5),...(x===360?{n:'Dağıtma donatısı',s:'Ø8/25, örnek',at:[x,145-m*x-14]}:{ref:'Dağıtma donatısı'})});
+ g.push({m:'har',p:Q(-300,-o.tt-3,-o.rt,-o.tt)});
+ return g};
+const mrST=(o)=>{const g=sST(o),{R=180,B=260,n=4,tt}=o;
+ for(let k=1;k<=n;k++){const x=B*(k-1),y=-R*k;g.push({m:'blt',r:1,p:Q(x+B/2-18,y-tt+8,x+B/2-12,y+10),...(k===2?{n:'Basamak montaj vidası',s:'Alttan, köşebent içinden',at:[x+B/2-15,y-tt/2]}:{ref:'Basamak montaj vidası'})})}
+ g.push({m:'blt',r:1,p:Q(-34,-12,-26,110),n:'Kimyasal ankraj',s:'M12, taban plakasından betona',at:[-30,80]},{m:'blt',r:1,p:Q(126,-12,134,110),ref:'Kimyasal ankraj'});
+ g.push({m:'kop',r:1,p:Q(L0(o)+240,-R*n-30,L0(o)+250,-R*n+170),n:'Titreşim ayırıcı',s:'Elastomer, kiriş ile duvar arası',at:[L0(o)+245,-R*n+100]});
+ return g};
+const L0=o=>(o.n||4)*(o.B||260);
+const mrX={
+ 'mr-02':TT=>{const X=SX(TT),R=180,B=260,t=45,o=[];o.push(SD(X,{lv:[0,-R-t,-2*R-t,-3*R-t,-4*R-t],nx:[-30,230,490,750],cx:-380,gy:-4*R-160,R,B,kx0:-260,k0:'±0,00',kx1:1400,k1:'+0,77'}));
+  o.push(X.brk([-300,-10],[-300,170]),X.brk([1280,-760],[1280,-500]),X.tx([-440,240],'1:10','start'));return o.join('')},
+ 'mr-08':TT=>{const X=SX(TT),R=180,B=260,t=30,o=[];o.push(SD(X,{lv:[0,-R-t,-2*R-t,-3*R-t,-4*R-t],nx:[-30,230,490,750],cx:-380,gy:-4*R-160,R,B,kx0:-260,k0:'±0,00',kx1:1400,k1:'+0,75'}));
+  o.push(X.brk([-300,-10],[-300,170]),X.brk([1280,-760],[1280,-500]),X.tx([-440,240],'1:10','start'));return o.join('')},
+ 'mr-03':TT=>{const X=SX(TT),R=170,B=280,t=40,o=[];o.push(SD(X,{lv:[-t,-R-t,-2*R-t,-3*R-t],nx:[-45,235,515],cx:-380,gy:-3*R-170,R,B,kx0:-260,k0:'±0,00',kx1:960,k1:'+0,51'}));
+  o.push(X.brk([-300,-50],[-300,195]),X.brk([1000,-560],[1000,-310]),X.tx([-440,250],'1:10','start'));return o.join('')},
+ 'mr-04':TT=>{const X=SX(TT),o=[];o.push(SD(X,{lv:[-30,-200,-370,-540],nx:[-40,240,520],cx:-360,gy:-640,R:170,B:280,kx0:-250,k0:'±0,00',kx1:1080,k1:'+0,51'}));
+  o.push(X.ln([825,-560],[825,-620],.4),X.tx([835,-600],lng==='en'?'Separation joint 30 mm':'Ayrılma derzi 30 mm','start'));
+  o.push(X.brk([-300,-40],[-300,180]),X.brk([1100,-550],[1100,-330]),X.tx([-420,230],'1:10','start'));return o.join('')},
+ 'mr-06':TT=>{const X=SX(TT),o=[];o.push(SD(X,{lv:[-40,-190,-340,-490],nx:[-50,270,590],cx:-380,gy:-590,R:150,B:320,kx0:-260,k0:'±0,00',kx1:980,k1:'+0,45'}));
+  o.push(X.dV([150,250,400],1060,['100','150'],14),X.ln([1000,250],[1070,250],.4),X.ln([1000,400],[1070,400],.4),X.tx([1110,330],lng==='en'?'to frost depth':'don seviyesine','start',0));
+  o.push(X.brk([-300,-50],[-300,470]),X.brk([1000,-500],[1000,470]),X.tx([-440,470],'1:10','start'));return o.join('')},
+ 'mr-05':TT=>{const X=SX(TT),o=[];
+  o.push(X.dV([0,50,100,150],-740,['50','50','50']),X.ln([-700,0],[-750,0],.4),X.ln([-700,150],[-750,150],.4));
+  o.push(X.dH([-130,0],-80,['130']),X.ln([-130,44],[-130,-90],.4),X.ln([0,-30],[0,-90],.4));
+  o.push(X.dV([-958,-30],120,['≥ 900'],14),X.ln([45,-958],[130,-958],.4),X.ln([27,-30],[130,-30],.4));
+  o.push(X.kot(-600,-30,'±0,00'));
+  o.push(X.brk([-700,-40],[-700,175]),X.tx([-770,230],'1:5','start'));return o.join('')},
+ 'mr-07':TT=>{const X=SX(TT),o=[];
+  o.push(X.dH([0,900],90,['900']),X.ln([0,15],[0,100],.4),X.ln([900,0],[900,100],.4));
+  o.push(X.dH([-200,0],-110,['200']),X.ln([-200,-35],[-200,-120],.4),X.ln([0,-60],[0,-120],.4));
+  o.push(X.dV([-60,0],950,['60'],14),X.ln([900,-60],[960,-60],.4));
+  o.push(X.brk([-250,-300],[15,-300]),X.brk([-250,300],[15,300]),X.tx([-290,350],'1:5','start'));return o.join('')}};
+
 D.push(
- {id:'mr-02',c:'Merdiven',t:'Çelik limonlu merdiven, ahşap basamak',s:'1:10',T:180,Tn:'Rıht',g:sST({tm:'ahs',tt:45,tn:'Masif ahşap basamak',ts:'45 mm, meşe veya dişbudak'}),nt:['Rıhtsız (açık) merdivenlerde basamaklar arasındaki boşluk 12 cm’yi geçmeyecek şekilde düzenlenir.','Ahşap basamak köşebente alttan vidalanır; vida başları görünmez.','Limon ile duvar arasında 10 mm boşluk bırakılarak titreşim duvara iletilmez.'],tg:['çelik merdiven','ahşap basamak','rıhtsız']},
- {id:'mr-03',c:'Merdiven',t:'Betonarme merdiven, ahşap kaplama',s:'1:10',T:170,Tn:'Rıht',g:sRC({tm:'ahs',tt:40,rm:'ahs',rt:20,no:25,tn:'Ahşap basamak',ts:'40 mm, yapıştırma ve vida ile',rn:'Ahşap rıht',rs:'20 mm'}),nt:['Ahşap kaplamadan önce beton basamak nemi ölçülür; yapıştırıcı esnek poliüretan olmalıdır.','Basamak burnu yuvarlatılır, kenarına kaydırmaz oluk açılabilir.','2R + B = 2×17 + 28 = 62 cm.'],tg:['ahşap kaplama','betonarme','iç merdiven']},
- {id:'mr-04',c:'Merdiven',t:'Ses yalıtımlı merdiven mesnedi',s:'1:10',T:170,Tn:'Rıht',g:[
+ {id:'mr-02',c:'Merdiven',t:'Çelik limonlu merdiven, ahşap basamak',s:'1:10',T:180,Tn:'Rıht',sheet:1,ex:mrX['mr-02'],bb:[-450,-930,1440,250],g:mrST({tm:'ahs',tt:45,tn:'Masif ahşap basamak',ts:'45 mm, meşe veya dişbudak'}),nt:['Rıhtsız (açık) merdivenlerde basamaklar arasındaki boşluk 12 cm’yi geçmeyecek şekilde düzenlenir.','Ahşap basamak köşebente alttan vidalanır; vida başları görünmez.','Limon ile duvar arasında 10 mm boşluk bırakılarak titreşim duvara iletilmez.'],tg:['çelik merdiven','ahşap basamak','rıhtsız']},
+ {id:'mr-03',c:'Merdiven',t:'Betonarme merdiven, ahşap kaplama',s:'1:10',T:170,Tn:'Rıht',sheet:1,ex:mrX['mr-03'],bb:[-450,-730,1060,260],g:mrRC({tm:'ahs',tt:40,rm:'ahs',rt:20,no:25,tn:'Ahşap basamak',ts:'40 mm, yapıştırma ve vida ile',rn:'Ahşap rıht',rs:'20 mm'}),nt:['Ahşap kaplamadan önce beton basamak nemi ölçülür; yapıştırıcı esnek poliüretan olmalıdır.','Basamak burnu yuvarlatılır, kenarına kaydırmaz oluk açılabilir.','2R + B = 2×17 + 28 = 62 cm.'],tg:['ahşap kaplama','betonarme','iç merdiven']},
+ {id:'mr-04',c:'Merdiven',t:'Ses yalıtımlı merdiven mesnedi',s:'1:10',T:170,Tn:'Rıht',sheet:1,ex:mrX['mr-04'],bb:[-430,-700,1150,240],g:[
   {m:'bet',p:[[0,0],[0,-170],[280,-170],[280,-340],[560,-340],[560,-510],[810,-510],[810,-322],[0,170]],n:'Betonarme merdiven kolu',s:'Sahanlıktan ayrık',at:[380,-150]},
   {m:'kop',r:1,p:Q(-15,0,0,170),n:'Alt elastomer ayırıcı',s:'Kol ile zemin arası',at:[-8,85]},
   {m:'bet',p:Q(-300,0,-15,170),n:'Zemin döşemesi',at:[-160,85]},
@@ -1190,37 +1238,44 @@ D.push(
   ...[1,2].flatMap(k=>{const x=280*(k-1),y=-170*k;return[{m:'mer',p:Q(x-40,y-30,x+280,y),...(k===2?{n:'Basamak kaplaması',at:[x+150,y-15]}:{})},{m:'mer',r:1,p:Q(x-20,y,x,-170*(k-1)-30)}]}),
   {m:'mer',p:Q(520,-540,825,-510)},{m:'mer',r:1,p:Q(540,-510,560,-370)},
   {m:'kop',p:Q(825,-540,845,-510),n:'Kaplamada esnek derz',s:'Ayrıklık kaplamada da sürer',at:[835,-525]},
-  {m:'mer',p:Q(845,-540,1100,-510),n:'Sahanlık kaplaması',at:[980,-525]}
+  {m:'mer',p:Q(845,-540,1100,-510),n:'Sahanlık kaplaması',at:[980,-525]},
+  {m:'blt',p:band([[20,133],[780,145-.607*780]],7),n:'Ana donatı (alt)',s:'Ø12/15, örnek',at:[300,145-.607*300]},{m:'blt',p:band([[0,25],[640,25-.607*640]],7),n:'Mesnet donatısı (üst)',s:'Ø10/20, örnek',at:[120,25-.607*120]},
+  {m:'blt',p:band([[860,-488],[1090,-488]],7),n:'Sahanlık donatısı',s:'Ø10/15, örnek',at:[1000,-488]},{m:'blt',p:band([[860,-362],[1090,-362]],7),ref:'Sahanlık donatısı'},{m:'blt',p:band([[660,-172],[860,-172],[860,-320]],7),n:'Diş donatısı',s:'Mesnet dişinde, örnek',at:[760,-172]}
  ],nt:['Merdiven kolu sahanlık ve zeminden elastomer mesnetlerle ayrılarak darbe sesinin yapıya iletimi azaltılır.','Hiçbir noktada beton, harç veya kaplama ile rijit köprü kurulmamalıdır.','Mesnet elemanları statik yük ve hedeflenen ses azaltımına göre üretici tablosundan seçilir.'],tg:['ses yalıtımı','mesnet','sahanlık']},
- {id:'mr-05',c:'Merdiven',t:'Yandan bağlantılı korkuluk ankrajı',s:'1:5',T:150,Tn:'Plak',g:[
+ {id:'mr-05',c:'Merdiven',t:'Yandan bağlantılı korkuluk ankrajı',s:'1:5',T:150,Tn:'Plak',sheet:1,ex:mrX['mr-05'],bb:[-790,-1000,170,240],g:[
   {m:'mer',p:Q(-700,-30,0,0),n:'Basamak kaplaması'},
   {m:'bet',p:Q(-700,0,0,150),n:'Merdiven plağı, enine kesit',at:[-450,75]},
   {m:'siv',p:Q(-700,150,0,165)},
-  {m:'alu',p:Q(-130,50,0,62),n:'Kimyasal ankraj',s:'M12, plak kenarından en az 70 mm',at:[-80,56]},
-  {m:'alu',p:Q(-130,95,0,107)},
+  {m:'blt',p:Q(-130,44,0,56),n:'Kimyasal ankraj',s:'M12, plak kenarından en az 70 mm',at:[-80,50]},
+  {m:'blt',p:Q(-130,94,0,106),ref:'Kimyasal ankraj'},
+  {m:'blt',p:band([[-220,22],[-28,22],[-28,128],[-220,128]],6),n:'Kenar donatısı (U)',s:'Ankraj bölgesinde, örnek',at:[-150,22]},
+  {m:'kyn',p:[[15,15],[3,15],[15,3]],n:'Köşe kaynağı',s:'Dikme-plaka, atölyede',at:[11,11]},
   {m:'alu',r:1,p:Q(0,15,15,140),n:'Ankraj plakası',s:'15 mm, galvaniz',at:[8,120]},
   {m:'alu',r:1,p:Q(15,-900,27,135),n:'Korkuluk dikmesi',s:'Lama 12×60 mm',at:[21,-600]},
   {m:'alu',p:Q(27,-520,60,-508),n:'Dolgu çubuğu bağlantısı',at:[45,-514]},
   {m:'alu',p:C(21,-930,28),n:'Küpeşte',s:'Ø50 mm, tutulabilir'}
  ],nt:['Yandan bağlantı, basamak genişliğini daraltmadığı için dar merdivenlerde tercih edilir.','Korkuluk yüksekliği basamak burnu hizasından düşey olarak ölçülür; yürürlükteki yönetmeliğe göre kontrol edilir.','Ankraj aralığı ve dikme kesiti yatay itme yüküne göre statik olarak boyutlandırılır.'],tg:['korkuluk','ankraj','yandan bağlantı']},
- {id:'mr-06',c:'Merdiven',t:'Zemine oturan dış merdiven',s:'1:10',T:150,Tn:'Rıht',io:['Alt','Giriş'],g:[
+ {id:'mr-06',c:'Merdiven',t:'Zemine oturan dış merdiven',s:'1:10',T:150,Tn:'Rıht',io:['Alt','Giriş'],sheet:1,ex:mrX['mr-06'],bb:[-460,-660,1290,480],g:[
   {m:'bet',p:[[0,0],[0,-150],[320,-150],[320,-300],[640,-300],[640,-450],[1000,-450],[1000,150],[0,150]],n:'Donatılı beton gövde',s:'Zemine oturan',at:[500,-50]},
   {m:'grb',p:Q(-300,0,0,150),n:'Dış zemin betonu',at:[-150,75]},
   {m:'mer',p:Q(-300,-40,-30,0),n:'Dış zemin kaplaması',at:[-160,-20]},
   ...[1,2,3].flatMap(k=>{const x=320*(k-1),y=-150*k;return[{m:'mer',p:Q(x-50,y-40,k<3?x+320:1000,y),...(k===2?{n:'Taş basamak',s:'40 mm, öne %1 eğimli, pürüzlü yüzey',at:[x+160,y-20]}:{})},{m:'mer',r:1,p:Q(x-30,y,x,-150*(k-1)-40),...(k===2?{n:'Taş rıht',s:'30 mm',at:[x-15,y+60]}:{})}]}),
   {m:'grb',p:Q(-300,150,1000,250),n:'Grobeton'},
   {m:'cak',p:Q(-300,250,1000,400),n:'Sıkıştırılmış çakıl',s:'Don seviyesine kadar'},
-  {m:'top',p:Q(-300,400,1000,460),n:'Doğal zemin'}
+  {m:'top',p:Q(-300,400,1000,460),n:'Doğal zemin'},
+  {m:'blt',p:band([[25,125],[25,-110],[345,-110],[345,-260],[665,-260],[665,-410],[975,-410],[975,125],[25,125]],6),n:'Donatı (hasır)',s:'Q188, çevresel, örnek',at:[500,125]}
  ],nt:['Dış merdivenlerde rıht 15 cm, basamak 32 cm gibi daha yatık oranlar tercih edilir: 2×15 + 32 = 62 cm.','Basamaklara suyun birikmemesi için öne doğru %1 eğim verilir.','Bina ile merdiven gövdesi arasında oturma farkına karşı derz bırakılır.'],tg:['dış merdiven','giriş','don']},
- {id:'mr-07',c:'Merdiven',t:'Duvardan konsol basamak',s:'1:5',T:60,Tn:'Basamak',g:[
-  {m:'bet',r:1,p:Q(-250,-500,0,500),n:'Betonarme perde',s:'En az 200 mm',at:[-150,250]},
-  {m:'siv',r:1,p:Q(0,-500,15,-60)},{m:'siv',r:1,p:Q(0,0,15,500),n:'Sıva',at:[8,250]},
+ {id:'mr-07',c:'Merdiven',t:'Duvardan konsol basamak',s:'1:5',T:60,Tn:'Basamak',sheet:1,ex:mrX['mr-07'],bb:[-310,-360,1000,370],g:[
+  {m:'bet',r:1,p:Q(-250,-300,0,300),n:'Betonarme perde',s:'En az 200 mm',at:[-150,200]},
+  {m:'siv',r:1,p:Q(0,-300,15,-60)},{m:'siv',r:1,p:Q(0,0,15,300),n:'Sıva',at:[8,200]},
   {m:'kop',p:Q(-210,-42,0,-18),n:'Ankraj harcı',s:'Rötresiz dolgu harcı',at:[-180,-30]},
   {m:'ahs',p:Q(0,-60,900,0),n:'Masif ahşap basamak',s:'60 mm, alttan yivli',at:[700,-30]},
   {m:'alu',p:Q(-200,-35,620,-25),n:'Gömülü çelik taşıyıcı',s:'Lama veya boru, perdeye ankrajlı',at:[300,-30]},
-  {m:'kop',r:1,p:Q(15,-60,21,0),n:'Elastomer ses kesici',at:[18,-30]}
+  {m:'kop',r:1,p:Q(15,-60,21,0),n:'Elastomer ses kesici',at:[18,-30]},
+  {m:'blt',r:1,p:Q(148,-25,152,0),n:'Basamak vidası',s:'Alttan, taşıyıcıya',at:[150,-10]},{m:'blt',r:1,p:Q(448,-25,452,0),ref:'Basamak vidası'},
+  ...[-260,-180,-90,60,150,240].flatMap((y,i)=>[{m:'blt',p:CC(-215,y,5),...(i===4?{n:'Perde donatısı',s:'Ø12/20 iki yüzde, örnek',at:[-215,y]}:{ref:'Perde donatısı'})},{m:'blt',p:CC(-35,y,5),ref:'Perde donatısı'}])
  ],nt:['Konsol basamağın taşıyıcısı perdeye döküm sırasında gömülür veya sonradan kimyasal ankrajla bağlanır.','Konsol boyu ve kesiti sehim ve titreşim kontrolüyle statik olarak belirlenir.','Serbest kenarda korkuluk ya da tavandan askılı bir koruma gereklidir.'],tg:['konsol','yüzen basamak','ahşap']},
- {id:'mr-08',c:'Merdiven',t:'Çelik ızgara basamaklı dış yangın merdiveni',s:'1:10',T:180,Tn:'Rıht',g:sST({tm:'izg',tt:30,tn:'Izgara basamak',ts:'Galvaniz, kaydırmaz burunlu, 30 mm',ls:'UPN 200, galvaniz',ks:'HEA 160, galvaniz'}),nt:['Izgara basamak kar ve suyu tutmadığı için dış yangın merdivenlerinde kullanılır.','Basamak burunlarında kontrast renkli kaydırmaz profil bulunur.','Kaçış merdiveninin genişliği, eğimi ve bağlandığı çıkışlar yangın yönetmeliğine göre belirlenir.'],tg:['yangın merdiveni','çelik','ızgara']}
+ {id:'mr-08',c:'Merdiven',t:'Çelik ızgara basamaklı dış yangın merdiveni',s:'1:10',T:180,Tn:'Rıht',sheet:1,ex:mrX['mr-08'],bb:[-450,-930,1440,250],g:mrST({tm:'izg',tt:30,tn:'Izgara basamak',ts:'Galvaniz, kaydırmaz burunlu, 30 mm',ls:'UPN 200, galvaniz',ks:'HEA 160, galvaniz'}),nt:['Izgara basamak kar ve suyu tutmadığı için dış yangın merdivenlerinde kullanılır.','Basamak burunlarında kontrast renkli kaydırmaz profil bulunur.','Kaçış merdiveninin genişliği, eğimi ve bağlandığı çıkışlar yangın yönetmeliğine göre belirlenir.'],tg:['yangın merdiveni','çelik','ızgara']}
 );
 
 const door=(o={})=>[
