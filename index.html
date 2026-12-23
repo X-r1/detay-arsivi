@@ -2629,12 +2629,25 @@ function extras(d){
 $('drel').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 $('bsd').addEventListener('click',()=>{SADE=!SADE;try{localStorage.setItem('detay-sade',SADE?'1':'0')}catch(e){};extras(cur)});
 $('bpdf').addEventListener('click',()=>{$('dml').open=true;dlg.scrollTop=0;setTimeout(()=>{try{window.print()}catch(e){$('msg').textContent=lng==='en'?'Printing is blocked here; open the site in a browser tab.':'Burada yazdırma engelli; siteyi tarayıcı sekmesinde açın.'}},50)});
+// İndirme: Claude içinde downloads yetkisi, dışarıda (GitHub Pages) tarayıcı bağlantısı
+const DNP=(typeof window.claude==='object'&&window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+const zip1=(name,txt)=>{const enc=new TextEncoder(),d=enc.encode(txt),nm=enc.encode(name),c=CRC(d),L=new Uint8Array(30+nm.length+d.length),C=new Uint8Array(46+nm.length),E=new Uint8Array(22);
+ const w=(a,o,v,n)=>{for(let i=0;i<n;i++)a[o+i]=(v>>>(8*i))&255};
+ w(L,0,0x04034b50,4);w(L,4,20,2);w(L,8,0,2);w(L,14,c,4);w(L,18,d.length,4);w(L,22,d.length,4);w(L,26,nm.length,2);L.set(nm,30);L.set(d,30+nm.length);
+ w(C,0,0x02014b50,4);w(C,4,20,2);w(C,6,20,2);w(C,16,c,4);w(C,20,d.length,4);w(C,24,d.length,4);w(C,28,nm.length,2);w(C,42,0,4);C.set(nm,46);
+ w(E,0,0x06054b50,4);w(E,8,1,2);w(E,10,1,2);w(E,12,C.length,4);w(E,16,L.length,4);
+ const o=new Uint8Array(L.length+C.length+E.length);o.set(L,0);o.set(C,L.length);o.set(E,L.length+C.length);return o};
+async function saveFile(name,txt,type){const dn=await DNP,en=lng==='en';
+ if(dn){let fn=name,data=txt;if(/\.dxf$/i.test(name)){fn=name.replace(/\.dxf$/i,'.zip');data=zip1(name,txt)}
+  try{await dn.save({filename:fn,data});return fn===name?(en?'Saved.':'Kaydedildi.'):(en?'Saved as ZIP (DXF inside).':'ZIP olarak kaydedildi (içinde DXF var).')}catch(e){return e&&e.code==='declined'?(en?'Download cancelled.':'İndirme iptal edildi.'):(en?'Download is not available here.':'Burada indirme kullanılamıyor.')}}
+ return dl(name,txt,type)?(en?'Downloaded.':'İndirildi.'):(en?'Download blocked here.':'Burada indirme engelli.')}
 const dl=(name,txt,type)=>{try{const b=new Blob([txt],{type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return true}catch(e){return false}};
 $('bcsv').addEventListener('click',()=>{const d=cur,en=lng==='en',ml=matList(d),sep=';';
  const head=d.g?[en?'Material':'Malzeme',en?'Code':'Kod',en?'Section area (cm2)':'Kesit alanı (cm2)',en?'Volume per m (m3)':'1 m için hacim (m3)']:[en?'Layer':'Katman',en?'Code':'Kod',en?'Thickness (mm)':'Kalınlık (mm)',en?'Volume per m2 (m3)':'1 m2 için hacim (m3)'];
  const rows=ml.map(r=>[T(r.n||M[r.m].n),code(r.m),d.g?(r.a/100).toFixed(1):r.t,r.v.toFixed(5)]);
  const csv='\ufeff'+[head,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(sep)).join('\r\n');
- $('msg').textContent=dl(d.id+'-malzeme.csv',csv,'text/csv')?(en?'CSV downloaded.':'CSV indirildi.'):(en?'Download blocked here.':'Burada indirme engelli.')});
+ saveFile(d.id+'-malzeme.csv',csv,'text/csv').then(m=>$('msg').textContent=m)});
 function toDXF(d){const L=[],E=[],lay=new Set(['ETIKET']),num=v=>(+v).toFixed(2);
  const poly=(pts,ly)=>{lay.add(ly);E.push('0','POLYLINE','8',ly,'66','1','70','1');for(const[x,y]of pts)E.push('0','VERTEX','8',ly,'10',num(x),'20',num(-y));E.push('0','SEQEND','8',ly)};
  const text=(x,y,h,t,ly='ETIKET')=>{lay.add(ly);E.push('0','TEXT','8',ly,'10',num(x),'20',num(-y),'40',num(h),'1',t)};
@@ -2647,7 +2660,7 @@ function toDXF(d){const L=[],E=[],lay=new Set(['ETIKET']),num=v=>(+v).toFixed(2)
  const H=['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','TABLES','0','TABLE','2','LAYER','70',String(lay.size)];
  for(const l of lay)H.push('0','LAYER','2',l,'70','0','62','7','6','CONTINUOUS');H.push('0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES');
  return [...H,...E,'0','ENDSEC','0','EOF'].join('\r\n')}
-$('bdxf').addEventListener('click',()=>{const en=lng==='en';$('msg').textContent=dl(cur.id+'.dxf',toDXF(cur),'application/dxf')?(en?'DXF downloaded: one layer per material, units mm.':'DXF indirildi: her malzeme ayrı katmanda, birim mm.'):(en?'Download blocked here.':'Burada indirme engelli.')});
+$('bdxf').addEventListener('click',()=>{const en=lng==='en';saveFile(cur.id+'.dxf',toDXF(cur),'application/dxf').then(m=>$('msg').textContent=m+' '+(en?'One layer per material, units mm.':'Her malzeme ayrı katmanda, birim mm.'))});
 
 function favBtn(){$('bfav').textContent=u(fav.has(cur.id)?'favOn':'favAdd')}
 function route(){const h=location.hash.slice(1);if(D.some(d=>d.id===h))open(h);else if(dlg.open)dlg.close()}
