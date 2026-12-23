@@ -797,6 +797,82 @@ const pn04Ex=TT=>{const X=SX(TT),o=[];
  o.push(X.brk([-5,-200],[305,-200]),X.brk([128,485],[152,485]),X.brk([232,330],[242,330]),X.tx([-35,520],'1:5','start'));
  return o.join('')};
 
+
+// ===== Çelik birleşimler, tam pafta =====
+const AX=(TT,a,b,l)=>{const A=TT(a),B=TT(b),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,cx=B[0]+ux*14,cy=B[1]+uy*14;
+ return `<path d="M${A[0]},${A[1]}L${B[0]},${B[1]}" stroke="currentColor" stroke-width=".6" stroke-dasharray="16 3 2 3"/>`+(l?`<circle cx="${cx}" cy="${cy}" r="11" fill="var(--bg)" stroke="currentColor" stroke-width=".8"/><text x="${cx}" y="${cy+4}" font-size="11" font-family="Inter,sans-serif" font-weight="600" fill="currentColor" text-anchor="middle">${l}</text>`:'')};
+const WS=(TT,q,t,d=1)=>{const[x,y]=TT(q),x1=x+26*d,y1=y-26,x2=x1+86*d;
+ return `<path d="M${x},${y}L${x1},${y1}H${x2}" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M${x+3*d},${y-3}l${4*d},-1l-1,4z" fill="currentColor"/><path d="M${x1+10*d},${y1}v-9l${9*d},9z" fill="currentColor"/><text x="${x1+(d>0?24:-24)}" y="${y1-4}" font-size="11" font-family="Inter,sans-serif" fill="currentColor" text-anchor="${d>0?'start':'end'}">${t}</text>`};
+const clX={
+ 'cl-01':TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[0,-760],[0,450],'A'));
+  o.push(X.dH([-220,-185,185,220],470,['35','370','35']),X.ln([-220,-40],[-220,480],.4),X.ln([220,-40],[220,480],.4));
+  o.push(X.dH([-145,145],-730,['290']),X.ln([-145,-700],[-145,-740],.4),X.ln([145,-700],[145,-740],.4));
+  o.push(X.dV([-70,0],-260,['70']),X.ln([-220,-70],[-270,-70],.4));
+  o.push(X.dV([0,368],320,['≥ 360'],14),X.ln([210,368],[330,368],.4));
+  o.push(X.kot(-470,0,'±0,00'),X.kot(250,-70,'+0,07'));
+  o.push(WS(TT,[-128,-74],'a6 ◺ ',-1));
+  o.push(X.brk([-500,-10],[-500,430]),X.brk([500,-10],[500,430]),X.brk([-145,-700],[145,-700]),X.tx([-540,490],'1:10','start'));
+  return o.join('')},
+ 'cl-02':TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[-150,-560],[-150,540],'1'),AX(TT,[-330,0],[770,0],'B'));
+  o.push(X.dV([-270,-235,-155,155,235,270],-360,['35','80','310','80','35']),X.ln([0,-270],[-370,-270],.4),X.ln([0,270],[-370,270],.4));
+  o.push(X.dV([-200,200],700,['400'],14),X.ln([650,-200],[710,-200],.4),X.ln([650,200],[710,200],.4));
+  o.push(X.dH([0,25],-560,['25']),X.ln([0,-270],[0,-570],.4),X.ln([25,-270],[25,-570],.4));
+  o.push(WS(TT,[34,-190],'CJP',1),WS(TT,[30,60],'a7 ◺◸',1));
+  o.push(X.brk([-300,-500],[0,-500]),X.brk([-300,500],[0,500]),X.brk([650,-210],[650,210]),X.tx([-400,560],'1:10','start'));
+  return o.join('')},
+ 'cl-03':TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[0,-280],[0,250],'C'));
+  o.push(X.dV([-150,-110,-50,10,50],-170,['40','60','60','40']),X.ln([5,-150],[-180,-150],.4),X.ln([5,50],[-180,50],.4));
+  o.push(X.dH([5,80,130],120,['75','50']),X.ln([5,50],[5,130],.4),X.ln([130,50],[130,130],.4));
+  o.push(X.dH([15,110],-260,['95']),X.dV([-225,-160],140,['65'],14),X.ln([110,-160],[150,-160],.4));
+  o.push(X.kot(620,-225,'±0,00',-1));
+  o.push(WS(TT,[10,30],'a5 ◺◸',1));
+  o.push(X.brk([-95,225],[95,225]),X.brk([700,-235],[700,85]),X.tx([-220,160],'1:5','start'));
+  return o.join('')},
+ 'cl-04':TT=>{const X=SX(TT),c=Math.SQRT1_2,R=([u,v])=>[u*c-v*c,u*c+v*c],XR=SX(q=>TT(R(q))),o=[];
+  o.push(AX(TT,[-150,-450],[-150,840],'2'),AX(TT,[-340,-200],[960,-200],'C'),AX(TT,[0,0],R([980,0]),''));
+  o.push(XR.dH([170,230,310,390],-80,['60','80','80']));
+  o.push(X.dH([0,380],-440,['380']),X.ln([0,-400],[0,-450],.4),X.ln([380,0],[380,-450],.4));
+  o.push(X.dV([0,380],-340,['380']),X.ln([-300,0],[-350,0],.4),X.ln([0,380],[-350,380],.4));
+  o.push(WS(TT,[-4,300],'a6 ◺◸',-1));
+  o.push(X.brk([-300,800],[0,800]),X.brk([900,-410],[900,10]),X.tx([-350,840],'1:10','start'));
+  return o.join('')},
+ 'cl-05':TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[-830,0],[920,0],'D'));
+  o.push(X.dH([-320,-260,-120,120,260,320],-330,['60','140','240','140','60']),X.ln([-320,-268],[-320,-340],.4),X.ln([320,-268],[320,-340],.4));
+  o.push(X.dV([-180,-120,-40,40,120,180],300,['60','80','80','80','60'],14),X.ln([220,-180],[310,-180],.4),X.ln([220,180],[310,180],.4));
+  o.push(X.dV([-250,250],870,['500'],14),X.ln([800,-250],[880,-250],.4),X.ln([800,250],[880,250],.4));
+  o.push(X.ln([0,262],[0,330],.5),X.tx([0,350],lng==='en'?'Erection gap 10 mm':'Montaj boşluğu 10 mm'));
+  o.push(X.brk([-800,-260],[-800,260]),X.brk([800,-260],[800,260]),X.tx([-850,370],'1:10','start'));
+  return o.join('')},
+ 'cl-06':TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[0,-170],[0,470],'E'));
+  o.push(X.dV([-130,-60,0],-540,['70','60']),X.ln([-500,-130],[-550,-130],.4),X.ln([-500,0],[-550,0],.4));
+  o.push(X.dV([-110,3],60,['100'],14),X.ln([17,-110],[70,-110],.4));
+  o.push(X.dV([3,400],150,['400'],14),X.ln([90,400],[160,400],.4));
+  o.push(X.dH([-90,90],425,['180'],14));
+  o.push(X.brk([-500,-140],[-500,10]),X.brk([500,-140],[500,10]),X.brk([-5,250],[5,250]),X.tx([-580,450],'1:5','start'));
+  return o.join('')},
+ 'cl-07':TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[-320,0],[740,0],'F'));
+  o.push(X.dV([-200,-150,150,200],-350,['50','300','50']),X.ln([0,-200],[-360,-200],.4),X.ln([0,200],[-360,200],.4));
+  o.push(X.dV([-100,-60,0,60,100],175,['40','60','60','40'],14),X.ln([150,-100],[185,-100],.4),X.ln([150,100],[185,100],.4));
+  o.push(X.dH([-200,0],-340,['≥ 160']),X.ln([-200,-160],[-200,-350],.4),X.ln([0,-300],[0,-350],.4));
+  o.push(WS(TT,[26,-90],'a6 ◺◸',1));
+  o.push(X.brk([-300,-300],[0,-300]),X.brk([-300,300],[0,300]),X.brk([700,-160],[700,160]),X.tx([-400,320],'1:5','start'));
+  return o.join('')},
+ 'cl-08':TT=>{const X=SX(TT),o=[];
+  o.push(AX(TT,[5,-300],[5,260],'G'));
+  o.push(X.dV([-200,0],130,['200'],14),X.ln([80,-200],[140,-200],.4),X.ln([14,0],[140,0],.4));
+  o.push(X.dV([-100,-50],-70,['50']),X.ln([0,-100],[-80,-100],.4),X.ln([0,-50],[-80,-50],.4));
+  o.push(X.dV([-284,-200],-330,['84']),X.ln([-300,-284],[-340,-284],.4),X.ln([-300,-200],[-340,-200],.4));
+  o.push(X.dV([0,240],340,['240'],14),X.ln([300,0],[350,0],.4),X.ln([300,240],[350,240],.4));
+  o.push(WS(TT,[-6,-6],'a4 ◺',-1));
+  o.push(X.brk([-300,-290],[-300,245]),X.brk([300,-290],[300,245]),X.tx([-360,270],'1:5','start'));
+  return o.join('')}};
+
 D.push(
  {id:'pn-01',c:'Pencere',t:'Pencere denizlik detayı',s:'1:5',T:300,Tn:'Duvar',io:1,g:winFull(),sheet:1,ex:winEx,bb:[-60,-350,360,350],nt:['Kasa, yalıtım hattı içinde (duvar dış yüzüne yakın) konumlanır.','Dış denizlik kasanın altına girer; yan söveler denizlik uç kapağının üstüne biner.','İç bant hava ve buhar sızdırmaz, dış bant suya karşı korur ama buhara açıktır.'],tg:['pencere','denizlik','RAL montaj']},
  {id:'pn-02',c:'Pencere',t:'Pencere lento detayı',s:'1:5',T:300,Tn:'Duvar',io:1,g:[...fl(winJ({wm:'bet',wn:'Betonarme lento',ws:'Duvar kalınlığında',drip:1})),...lntP()],sheet:1,ex:pn02Ex,bb:[-40,-255,355,380],nt:['Mantolama lento altında söveye dönülerek ısı köprüsü kesilir.','Damlalıklı köşe profili suyun lento altından kasaya akmasını önler.','Panjur kutusu varsa yalıtımlı kutu tipi seçilir.'],tg:['pencere','lento','söve']},
@@ -1156,16 +1232,18 @@ const colE=(x0,x1,y0,y1,n)=>[{m:'cel',r:1,p:Q(x0,y0,x0+19,y1),...(n?{n:'Kolon ba
 const beamE=(x0,x1,yt,h,tf,n,fn)=>[{m:'cel',p:Q(x0,yt,x1,yt+tf),...(fn?{n:fn,at:[x1-80,yt+tf/2]}:{})},{m:'gov',p:Q(x0,yt+tf,x1,yt+h-tf),...(n?{n:n,at:[x1-120,yt+h/2]}:{})},{m:'cel',p:Q(x0,yt+h-tf,x1,yt+h)}];
 const deck=(()=>{const p=[[-500,-60]];for(const c of[-400,-200,0,200,400])p.push([c-70,-60],[c-50,0],[c+50,0],[c+70,-60]);p.push([500,-60]);return p})();
 D.push(
- {id:'cl-01',c:'Çelik',t:'Kolon ayağı, ankraj bulonlu',s:'1:10',T:30,Tn:'Taban plakası',g:[
+ {id:'cl-01',c:'Çelik',t:'Kolon ayağı, ankraj bulonlu',s:'1:10',T:30,Tn:'Taban plakası',sheet:1,ex:clX['cl-01'],bb:[-560,-790,560,500],g:[
   {m:'bet',p:Q(-500,0,500,420),n:'Betonarme temel',at:[-350,250]},
   {m:'sap',p:Q(-220,-40,220,0),n:'Rötresiz dolgu harcı',s:'Grout, 40 mm',at:[-60,-20]},
   {m:'cel',p:Q(-220,-70,220,-40),n:'Taban plakası',s:'30 mm, S355',at:[-60,-55]},
   ...colE(-145,145,-700,-70,'Kolon (HEA 300)'),
   {m:'cel',p:[[-220,-70],[-145,-70],[-145,-260]],n:'Berkitme levhası',s:'15 mm',at:[-165,-110]},{m:'cel',p:[[220,-70],[145,-70],[145,-260]]},
   wd(-126,-70,12,-12,{n:'Köşe kaynağı',s:'Kolon-taban plakası, a=6 mm'}),wd(126,-70,-12,-12),
-  ...[-185,185].flatMap((x,i)=>[{m:'blt',r:1,p:Q(x-12,-115,x+12,360),...(i?{}:{n:'Ankraj bulonu',s:'M24, 8.8, temele gömülü',at:[x,200]})},{m:'blt',p:Q(x-22,-108,x+22,-70),...(i?{}:{n:'Somun ve rondela',at:[x,-90]})},{m:'blt',p:Q(x-35,360,x+35,376),...(i?{}:{n:'Ankraj plakası',s:'Bulon ucunda',at:[x,368]})}])
+  ...[-185,185].flatMap((x,i)=>[{m:'blt',r:1,p:Q(x-12,-115,x+12,360),...(i?{}:{n:'Ankraj bulonu',s:'M24, 8.8, temele gömülü',at:[x,200]})},{m:'blt',p:Q(x-22,-108,x+22,-70),...(i?{}:{n:'Somun ve rondela',at:[x,-90]})},{m:'blt',p:Q(x-35,360,x+35,376),...(i?{}:{n:'Ankraj plakası',s:'Bulon ucunda',at:[x,368]})}]),
+  {m:'sap',p:Q(-70,0,70,90),n:'Takoz yuvası dolgusu',s:'Rötresiz harç',at:[-50,60]},{m:'cel',p:Q(-50,-40,50,80),n:'Kesme takozu',s:'Plakaya kaynaklı, yatay yükü aktarır',at:[30,40]},
+  ...(()=>{const g=[];RBR(g,-490,490,130,395,'Temel donatısı','Ø16/20, örnek',200);return g})()
  ],nt:['Ankraj bulonları temel betonundan önce şablonla yerleştirilir; plaka deliği bulondan 6–8 mm büyük açılır.','Kolon somunlarla terazilendikten sonra plaka altı rötresiz harçla boşluk kalmayacak şekilde doldurulur.','Taban plakası kalınlığı ve bulon sayısı mesnet tepkilerine göre statik hesapla belirlenir.'],tg:['kolon ayağı','taban plakası','ankraj']},
- {id:'cl-02',c:'Çelik',t:'Alın levhalı kiriş-kolon moment birleşimi',s:'1:10',T:25,Tn:'Alın levhası',g:[
+ {id:'cl-02',c:'Çelik',t:'Alın levhalı kiriş-kolon moment birleşimi',s:'1:10',T:25,Tn:'Alın levhası',sheet:1,ex:clX['cl-02'],bb:[-420,-600,800,580],g:[
   ...colE(-300,0,-500,500,'Kolon (HEB 300)'),
   {m:'cel',p:Q(-281,-208,-19,-193),n:'Kolon süreklilik levhası',s:'Kiriş başlığı hizasında',at:[-150,-200]},{m:'cel',p:Q(-281,193,-19,208)},
   {m:'cel',r:1,p:Q(0,-270,25,270),n:'Alın levhası',s:'25 mm, uzatılmış',at:[12,-250]},
@@ -1173,16 +1251,16 @@ D.push(
   wd(25,-200,14,-14,{n:'Tam nüfuziyetli kaynak',s:'Başlık-alın levhası'}),wd(25,200,14,14),
   ...[-235,-155,155,235].flatMap((y,i)=>bH(-19,25,y,i===0?{n:'Öngermeli bulon',s:'M20 10.9 HV',hn:'Bulon başı'}:{}))
  ],nt:['Bulonlar öngermeli (HV) olarak kalibre tork veya açı yöntemiyle sıkılır.','Kolon gövdesinde kiriş başlıkları hizasına süreklilik levhaları konur.','Alın levhası kiriş başlıklarına tam nüfuziyetli, gövdeye çift taraflı köşe kaynağıyla bağlanır.'],tg:['moment birleşimi','alın levhası','HV bulon']},
- {id:'cl-03',c:'Çelik',t:'Kayma levhalı tali kiriş birleşimi',s:'1:5',T:10,Tn:'Levha',g:[
+ {id:'cl-03',c:'Çelik',t:'Kayma levhalı tali kiriş birleşimi',s:'1:5',T:10,Tn:'Levha',sheet:1,ex:clX['cl-03'],bb:[-230,-300,760,170],g:[
   {m:'cel',p:Q(-95,-225,95,-211),n:'Ana kiriş (IPE 450), kesit',at:[-60,-218]},{m:'cel',p:Q(-5,-211,5,211)},{m:'cel',p:Q(-95,211,95,225)},
   {m:'cel',p:Q(110,-225,700,-214),n:'Tali kiriş üst başlığı',at:[500,-220]},
   {m:'gov',p:[[110,-214],[700,-214],[700,64],[15,64],[15,-160],[110,-160]],n:'Tali kiriş (IPE 300), kertikli',at:[450,-40]},
   {m:'cel',p:Q(15,64,700,75)},
-  {m:'cel',p:Q(5,-130,130,110),n:'Kayma levhası',s:'10 mm, ana kirişe kaynaklı',at:[30,-100]},
-  {m:'kyn',r:1,p:Q(5,-130,11,110),n:'Çift taraflı köşe kaynağı',at:[8,80]},
-  ...[-80,0,80].map((y,i)=>({m:'blt',p:hx(80,y),...(i===1?{n:'Bulon',s:'M20 8.8, 3 adet, kesmeli',at:[80,0]}:{})}))
+  {m:'cel',p:Q(5,-150,130,50),n:'Kayma levhası',s:'10 mm, ana kirişe kaynaklı',at:[30,-130]},
+  {m:'kyn',r:1,p:Q(5,-150,11,50),n:'Çift taraflı köşe kaynağı',at:[8,30]},
+  ...[-110,-50,10].map((y,i)=>({m:'blt',p:hx(80,y),...(i===1?{n:'Bulon',s:'M20 8.8, 3 adet, kesmeli',at:[80,y]}:{})}))
  ],nt:['Tali kiriş üst başlığı ana kiriş başlığıyla aynı kotta kalacak şekilde kertilir; kertik köşesi yuvarlatılır.','Mafsallı birleşimde bulonlar yalnız kesme taşır; levha dönmeye izin verecek kadar ince seçilir.'],tg:['mafsal','kayma levhası','tali kiriş']},
- {id:'cl-04',c:'Çelik',t:'Guse levhalı çapraz bağlantısı',s:'1:10',T:15,Tn:'Guse',g:[
+ {id:'cl-04',c:'Çelik',t:'Guse levhalı çapraz bağlantısı',s:'1:10',T:15,Tn:'Guse',sheet:1,ex:clX['cl-04'],bb:[-370,-480,1000,860],g:[
   ...colE(-300,0,-400,800,'Kolon (HEB 300)'),
   ...beamE(0,900,-400,400,14,'Kiriş (IPE 400)'),
   {m:'cel',p:[[0,0],[380,0],[380,40],[40,380],[0,380]],n:'Guse levhası',s:'15 mm',at:[90,90]},
@@ -1190,7 +1268,7 @@ D.push(
   ...rot([{m:'cel',p:Q(170,-45,1000,45),n:'Çapraz çubuk',s:'2L 80×8, sırt sırta',at:[800,0]},
    ...[230,310,390].map((u,i)=>({m:'blt',p:hx(u,0,14),...(i===1?{n:'Bulon',s:'M20 8.8, 3 adet',at:[u,0]}:{})}))],45)
  ],nt:['Çapraz ekseni, kolon ve kiriş eksenlerinin kesiştiği noktadan geçecek şekilde konumlanır.','Guse levhasında çapraz ucunda 2t serbest çizgi bırakılarak levhanın burkulmadan eğilmesi sağlanır.'],tg:['çapraz','guse','stabilite']},
- {id:'cl-05',c:'Çelik',t:'Bulonlu kiriş eki',s:'1:10',T:18,Tn:'Ek levhası',g:[
+ {id:'cl-05',c:'Çelik',t:'Bulonlu kiriş eki',s:'1:10',T:18,Tn:'Ek levhası',sheet:1,ex:clX['cl-05'],bb:[-870,-400,990,390],g:[
   ...beamE(-800,-5,-250,500,16,'Kiriş (IPE 500)','Kiriş başlığı'),
   ...beamE(5,800,-250,500,16),
   {m:'cel',p:Q(-320,-268,320,-250),n:'Başlık ek levhası',s:'18 mm, üst ve alt',at:[-250,-259]},{m:'cel',p:Q(-320,250,320,268)},
@@ -1198,7 +1276,7 @@ D.push(
   ...[-260,-120,120,260].flatMap((x,i)=>[...bV(x,-268,-234,i===0?{n:'Başlık bulonu',s:'M22 10.9 HV'}:{}),...bV(x,234,268)]),
   ...[-150,-60,60,150].flatMap(x=>[-120,-40,40,120].map((y,j)=>({m:'blt',p:hx(x,y),...(x===60&&j===2?{n:'Gövde bulonu',s:'M20 10.9 HV',at:[x,y]}:{})})))
  ],nt:['Ek, momentin küçük olduğu bölgede (açıklığın yaklaşık 1/4–1/5’i) yapılır.','Kiriş uçları arasında 5–10 mm montaj boşluğu bırakılır.','Sürtünme birleşiminde temas yüzeyleri boyasız ve kumlanmış bırakılır.'],tg:['ek','splice','HV bulon']},
- {id:'cl-06',c:'Çelik',t:'Kompozit döşeme, kayma çivisi',s:'1:5',T:130,Tn:'Döşeme',g:[
+ {id:'cl-06',c:'Çelik',t:'Kompozit döşeme, kayma çivisi',s:'1:5',T:130,Tn:'Döşeme',sheet:1,ex:clX['cl-06'],bb:[-600,-190,560,500],g:[
   {m:'bet',p:[[-500,-130],[500,-130],...deck.slice().reverse()],n:'Beton döşeme',s:'C30, toplam 130 mm',at:[-300,-100]},
   {m:'alu',p:[...deck,...deck.slice().reverse().map(([x,y])=>[x,y+3])],n:'Trapez sac',s:'0,9 mm, kalıp ve donatı işlevli',at:[-250,1]},
   ...[-480,-380,-280,-180,-80,20,120,220,320,420].map((x,i)=>({m:'blt',p:C(x+30,-100,5,12),...(i===3?{n:'Çelik hasır',s:'Q188, üst bölgede',at:[x+30,-100]}:{})})),
@@ -1208,7 +1286,7 @@ D.push(
   {m:'cel',r:1,p:Q(-5,17,5,386),n:'Kiriş gövdesi (IPE 400), kesit',at:[0,250]},
   {m:'cel',p:Q(-90,386,90,400)}
  ],nt:['Kayma çivileri sacın içinden kiriş başlığına ark kaynağıyla çakılır; sac oluk ortasına denk getirilir.','Çivi boyu, sac oluk derinliğinden en az 35 mm uzun olmalıdır.','Beton dökümünde sac, gerekiyorsa geçici dikmelerle desteklenir.'],tg:['kompozit','trapez sac','stud']},
- {id:'cl-07',c:'Çelik',t:'Betonarme perdeye çelik kiriş bağlantısı',s:'1:5',T:20,Tn:'Ankraj plakası',g:[
+ {id:'cl-07',c:'Çelik',t:'Betonarme perdeye çelik kiriş bağlantısı',s:'1:5',T:20,Tn:'Ankraj plakası',sheet:1,ex:clX['cl-07'],bb:[-420,-380,760,340],g:[
   {m:'bet',r:1,p:Q(-300,-300,0,300),n:'Betonarme perde',at:[-150,200]},
   {m:'cel',r:1,p:Q(0,-200,20,200),n:'Ankraj plakası',s:'20 mm',at:[10,-170]},
   ...[-150,150].flatMap((y,i)=>[{m:'blt',p:Q(-200,y-8,20,y+8),...(i?{}:{n:'Kimyasal ankraj',s:'M16, 8.8, en az 160 mm gömülü',at:[-100,y]})},{m:'blt',p:Q(20,y-16,36,y+16)}]),
@@ -1217,7 +1295,7 @@ D.push(
   {m:'kyn',r:1,p:Q(20,-100,26,100),n:'Köşe kaynağı',at:[23,70]},
   ...[-60,0,60].map((y,i)=>({m:'blt',p:hx(105,y),...(i===1?{n:'Bulon',s:'M20 8.8',at:[105,0]}:{})}))
  ],nt:['Ankraj donatıya çarpmayacak şekilde, donatı tarayıcıyla kontrol edilerek delinir.','Kenar ve aralık mesafeleri ankraj üreticisinin onaylı değerlerine uyar.','Plaka arkasındaki boşluk rötresiz harçla doldurulur.'],tg:['ankraj plakası','betonarme','kimyasal ankraj']},
- {id:'cl-08',c:'Çelik',t:'Aşık-makas bağlantısı',s:'1:5',T:200,Tn:'Aşık',g:[
+ {id:'cl-08',c:'Çelik',t:'Aşık-makas bağlantısı',s:'1:5',T:200,Tn:'Aşık',sheet:1,ex:clX['cl-08'],bb:[-380,-320,400,290],g:[
   {m:'alu',p:Q(-300,-284,300,-280)},
   {m:'pur',p:Q(-300,-280,300,-204),n:'Sandviç çatı paneli',s:'Aşığa vidalı',at:[-200,-242]},
   {m:'alu',p:Q(-300,-204,300,-200)},

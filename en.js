@@ -1239,5 +1239,11 @@ window.EN={
 "Sarma mili": "Roller shaft",
 "Sıva köşe profili": "Render corner bead",
 "Taşıyıcı ve ara takozlar": "Load-bearing and spacer blocks",
-"Kutu-lento birleşiminde": "At the box-to-lintel joint"
+"Kutu-lento birleşiminde": "At the box-to-lintel joint",
+"Takoz yuvası dolgusu": "Shear key pocket grout",
+"Rötresiz harç": "Non-shrink grout",
+"Kesme takozu": "Shear key",
+"Plakaya kaynaklı, yatay yükü aktarır": "Welded to the plate, transfers horizontal load",
+"Temel donatısı": "Foundation reinforcement",
+"Ø16/20, örnek": "Ø16 at 200, sample"
 };
