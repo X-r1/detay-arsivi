@@ -262,6 +262,7 @@ const M={
  ser:{n:'Seramik / kaplama',p:'ser',l:1.3,ts:'SN53'},
  alp:{n:'Alçıpan',p:'alp',l:.25,bs:'2.203'},
  ahs:{n:'Ahşap / OSB',p:'ahs',l:.13,ts:'SN22'},
+ ahe:{n:'Ahşap, enine lifli',p:'ahe',l:.13,ts:'SN21'},
  mem:{n:'Su yalıtım membranı',p:'mem',l:0,ts:'SN58'},
  fol:{n:'Folyo / keçe',p:'fol',l:0,bs:'2.201'},
  cak:{n:'Çakıl',p:'cak',l:null,ts:'SN4'},
@@ -512,9 +513,9 @@ const kp02=()=>{const g=[];
  g.push({m:'tug',cut:1,p:Q(20,0,120,120),n:'Tuğla bölme duvar',s:'100 mm',at:[70,70]});
  g.push({m:'kop',p:Q(4,-10,136,0),n:'Montaj köpüğü',s:'Kasa takozlanarak doldurulur',at:[110,-5]});
  g.push({m:'ahs',p:Q(30,-10,48,0),n:'Ayar takozu',s:'Ahşap kama, köpükten önce',at:[39,-5]});
- g.push({m:'ahs',cut:1,p:[[0,-10],[0,-28],[90,-28],[90,-40],[140,-40],[140,-10]],n:'Sarma kasa',s:'MDF veya masif, 18 mm, dişli',at:[20,-19]});
+ g.push({gr:'e',m:'ahs',cut:1,p:[[0,-10],[0,-28],[90,-28],[90,-40],[140,-40],[140,-10]],n:'Sarma kasa',s:'MDF veya masif, 18 mm, dişli',at:[20,-19]});
  g.push({m:'blt',r:1,p:Q(37,-26,41,45),n:'Kasa montaj vidası',s:'Takoz hizasından, dübelli',at:[39,30]});
- g.push({m:'ahs',cut:1,r:1,p:Q(-14,-30,0,42),n:'Pervaz',s:'70×14 mm, iki yüzde, kasaya geçmeli',at:[-7,20]},{m:'ahs',cut:1,r:1,p:Q(140,-30,154,42),ref:'Pervaz'});
+ g.push({gr:'e',m:'ahs',cut:1,r:1,p:Q(-14,-30,0,42),n:'Pervaz',s:'70×14 mm, iki yüzde, kasaya geçmeli',at:[-7,20]},{gr:'e',m:'ahs',cut:1,r:1,p:Q(140,-30,154,42),ref:'Pervaz'});
  g.push({m:'ahs',r:1,p:Q(50,-170,54,-30),ref:'Kanat yüzeyi'},{m:'ahs',r:1,p:Q(86,-170,90,-30),n:'Kanat yüzeyi',s:'HDF 4 mm, iki yüzde',at:[88,-120]});
  g.push({m:'ahs',cut:1,p:Q(54,-62,86,-30),n:'Kanat çerçevesi',s:'Masif ahşap kayıt',at:[70,-46]});
  g.push({m:'hav',p:Q(54,-170,86,-62),n:'Petek dolgu',s:'Kâğıt petek, kanat 40 mm',at:[70,-120]});
@@ -641,17 +642,18 @@ const kp08=()=>{const g=[];
  g.push({m:'mem',p:Q(-244,50,-236,74),n:'Kanat tamponu',s:'Cep sonunda, kauçuk',at:[-470,62]});
  g.push({m:'ahs',cut:1,r:1,p:Q(0,-12,18,29),n:'Cep ağzı kasası',s:'Masif, iki yanda',at:[9,10]},{m:'ahs',cut:1,r:1,p:Q(0,96,18,137),ref:'Cep ağzı kasası'});
  g.push({m:'mem',p:Q(18,29,24,40),n:'Fırça conta',s:'Cep ağzında, toz ve ses',at:[21,35]},{m:'mem',p:Q(18,85,24,96),ref:'Fırça conta'});
- g.push({m:'ahs',cut:1,r:1,p:Q(500,-12,518,137),n:'Karşı kasa',s:'Kanadın dayandığı dikme',at:[509,120]});
+ g.push({gr:'e',m:'ahs',cut:1,r:1,p:Q(500,-12,518,137),n:'Karşı kasa',s:'Kanadın dayandığı dikme',at:[509,120]});
  g.push({m:'mem',p:Q(494,50,500,74),n:'Karşı kasa contası',at:[497,62]});
  g.push({m:'alp',cut:1,p:Q(518,0,700,25),ref:'Çift kat alçıpan'},{m:'alp',cut:1,p:Q(518,100,700,125),ref:'Çift kat alçıpan'});
  g.push({m:'tas',p:Q(518,25,700,100),n:'Bölme duvar, taşyünü dolgulu',at:[650,62]});
  g.push({m:'cel',p:[[560,25],[600,25],[600,29],[564,29],[564,96],[600,96],[600,100],[560,100]],n:'Bölme duvar dikmesi',s:'C75 profil',at:[562,62]});
  return g};
 const kp08Ex=TT=>{const X=SX(TT),o=[];
- o.push(X.dV([0,25,100,125],740,['25','75','25'],14),X.ln([700,0],[750,0],.4),X.ln([700,125],[750,125],.4));
- o.push(X.tx([-130,165],lng==='en'?'Pocket':'Cep'),X.tx([260,165],lng==='en'?'Opening':'Geçiş'));
- o.push(X.brk([-260,-10],[-260,135]),X.brk([700,-10],[700,135]),X.tx([-290,185],'1:5','start'));
+ o.push(X.dV([0,25,100,125],440,['25','75','25'],14),X.ln([400,0],[450,0],.4),X.ln([400,125],[450,125],.4));
+ o.push(X.tx([-80,170],lng==='en'?'Pocket':'Cep'),X.tx([110,170],lng==='en'?'Opening':'Geçiş'));
+ o.push(X.brk([-110,-10],[-110,135]),X.brk([-60,-20],[-60,145]),X.brk([100,-20],[100,145]),X.brk([400,-10],[400,135]),X.tx([-140,190],'1:5','start'));
  return o.join('')};
+const kp08f=x=>x<=-210?x+150:x<-60?-60:x>=400?x-300:x>100?100:x,kp08c=()=>kp08().map(p=>({...p,p:p.p.map(([x,y])=>[kp08f(x),y]),...(p.at?{at:[kp08f(p.at[0]),p.at[1]]}:{})}));
 
 // KP-09 çelik daire giriş kapısı, plan 1:2
 const kp09=()=>{const g=[];
@@ -663,7 +665,7 @@ const kp09=()=>{const g=[];
  g.push({m:'cel',cut:1,p:Q(120,-75,200,-60),n:'Kasa dişi',at:[170,-68]});
  g.push({m:'mem',p:Q(124,-74,134,-64),n:'Kauçuk conta',s:'Kasa dişinde sürekli',at:[129,-69]});
  g.push({m:'cel',p:CC(124,-84,5,8),n:'Menteşe',s:'Ayarlı, sökülme korumalı',at:[124,-84]});
- g.push({m:'ahs',cut:1,r:1,p:Q(-28,-64,-12,40),n:'Ahşap pervaz',s:'İki yüzde',at:[-20,0]},{m:'ahs',cut:1,r:1,p:Q(212,-64,228,40),ref:'Ahşap pervaz'});
+ g.push({gr:'e',m:'ahs',cut:1,r:1,p:Q(-28,-64,-12,40),n:'Ahşap pervaz',s:'İki yüzde',at:[-20,0]},{gr:'e',m:'ahs',cut:1,r:1,p:Q(212,-64,228,40),ref:'Ahşap pervaz'});
  g.push({m:'ahs',r:1,p:Q(44,-400,52,-77),n:'MDF kaplama',s:'8 mm, iç ve dış yüzde',at:[48,-330]},{m:'ahs',r:1,p:Q(112,-400,120,-77),ref:'MDF kaplama'});
  g.push({m:'cel',cut:1,r:1,p:Q(52,-400,55,-77),n:'Kanat sacı',s:'Çift yüz çelik sac',at:[53.5,-260]},{m:'cel',cut:1,r:1,p:Q(109,-400,112,-77),ref:'Kanat sacı'});
  g.push({m:'pur',r:1,p:Q(55,-400,109,-77),n:'Kanat dolgusu',s:'Poliüretan veya taşyünü',at:[82,-330]});
@@ -1382,7 +1384,7 @@ D.push(
  {id:'kp-05',c:'Kapı',t:'Dış kapı yan kasa detayı (plan)',s:'1:5',T:300,Tn:'Duvar',io:1,g:door(),sheet:1,ex:kp05Ex,bb:[-45,-440,330,215],nt:['Kasa mantolama hattına yakın konumlanır; söve yalıtımı kasanın ısı kesici hizasına kadar bindirilir.','Kasa duvara en fazla 70 cm aralıklı ayarlı ankrajlarla bağlanır, köpük taşıyıcı değildir.','İçte hava sızdırmaz, dışta buhara açık bant kullanılır.'],tg:['dış kapı','yan kasa','ısı kesici']},
  {id:'kp-06',c:'Kapı',t:'Dış kapı lento detayı',s:'1:5',T:300,Tn:'Duvar',io:1,g:[...fl(door({wm:'bet',wn:'Betonarme lento',ws:'Duvar kalınlığında',drip:1})),...lnt()],sheet:1,ex:kp06Ex,bb:[-45,-215,330,450],nt:['Lento altında mantolama söveye dönülür; damlalıklı profil suyun kasa üstüne akmasını önler.','Giriş kapısı saçak veya sundurma ile korunmuyorsa üst kasaya ayrıca su atım profili eklenir.'],tg:['dış kapı','lento','damlalık']},
  {id:'kp-07',c:'Kapı',t:'İç kapı altı kaplama geçişi',s:'1:2',T:222,Tn:'Döşeme',io:['Oda (parke)','Banyo (seramik)'],g:kp07(),sheet:1,ex:kp07Ex,bb:[-470,-460,440,210],nt:['İki kaplamanın bitmiş kotları aynı tutulur; fark şap kalınlığıyla dengelenir.','Islak hacim kapısının altında havalandırma için 15–20 mm boşluk bırakılır veya kanada menfez açılır.','Parke ile seramik arasında şap da ayrılır, çünkü ahşap ve seramik farklı genleşir.'],tg:['iç kapı','eşiksiz','geçiş profili']},
- {id:'kp-08',c:'Kapı',t:'Gömme sürme kapı (plan)',s:'1:5',T:125,Tn:'Duvar',g:kp08(),sheet:1,ex:kp08Ex,bb:[-300,-30,780,195],nt:['Ray ve askı tertibatı üst kasada, sökülebilir kapak altından ulaşılacak şekilde yerleştirilir.','Cep içinde kanadın ezilmemesi için cep bölgesine asılı dolap veya vida ile tespit yapılmaz.','Kanadın altında zemine gömülü kılavuz, kanadın sallanmasını önler.'],tg:['sürme kapı','cep kasa','alçıpan']},
+ {id:'kp-08',c:'Kapı',t:'Gömme sürme kapı (plan)',s:'1:5',T:125,Tn:'Duvar',g:kp08c(),sheet:1,ex:kp08Ex,bb:[-150,-40,480,200],nt:['Ray ve askı tertibatı üst kasada, sökülebilir kapak altından ulaşılacak şekilde yerleştirilir.','Cep içinde kanadın ezilmemesi için cep bölgesine asılı dolap veya vida ile tespit yapılmaz.','Kanadın altında zemine gömülü kılavuz, kanadın sallanmasını önler.'],tg:['sürme kapı','cep kasa','alçıpan']},
  {id:'kp-09',c:'Kapı',t:'Çelik daire giriş kapısı (plan)',s:'1:2',T:200,Tn:'Duvar',g:kp09(),sheet:1,ex:kp09Ex,bb:[-70,-450,255,210],nt:['Hırsızlık direnç sınıfı kanat, kasa, kilit ve menteşenin birlikte testine bağlıdır.','Kasa duvara en az 6 noktadan ankrajlanır, boşluğu harçla tam doldurulur.','Ses yalıtımı için kasa dişinde sürekli conta ve kanat altında düşen conta kullanılır.'],tg:['çelik kapı','daire kapısı','güvenlik']},
  {id:'kp-10',c:'Kapı',t:'Zemin menteşeli cam kapı',s:'1:2',T:240,Tn:'Döşeme',g:kp10(),sheet:1,ex:kp10Ex,bb:[-470,-640,440,215],nt:['Kutu yuvası şap dökülmeden önce bırakılır; kutu terazide ve kapı ekseninde oturtulur.','Kanat ile kaplama arasında 8–10 mm boşluk bırakılır.','Kaçış yolu üzerindeki cam kapılarda panik bar ve kaçış yönünde açılma şartı aranır.'],tg:['cam kapı','zemin menteşesi','giriş']},
  {id:'kp-11',c:'Kapı',t:'Akustik kapı, otomatik düşen conta',s:'1:2',T:242,Tn:'Döşeme',io:['Oda','Koridor'],g:kp11(),sheet:1,ex:kp11Ex,bb:[-470,-545,440,260],nt:['Düşen conta eşiksiz geçiş sağlarken kapı altındaki ses köprüsünü kapatır.','Kapı ses değeri kasa contası, kasa-duvar birleşimi ve kanat birlikte sağlanır; kasa boşluğu tamamen doldurulur.','Yüzer şap kapı altında kesilir ki iki oda arasında darbe sesi köprüsü oluşmasın.'],tg:['akustik kapı','düşen conta','eşiksiz']}
@@ -1480,8 +1482,8 @@ const ahX={};
 D.push(
  {id:'ah-01',c:'Ahşap',t:'Zıvanalı geçme, kavelalı',s:'1:2',T:120,Tn:'Kolon',sheet:1,bb:[-140,-340,540,380],g:[
   {m:'ahs',cut:1,r:1,p:Q(-60,-300,60,300),n:'Kolon',s:'120×120 mm, masif',at:[-40,-200]},
-  {m:'ahs',cut:1,p:Q(60,-100,400,100),n:'Kiriş',s:'100×200 mm, masif veya lamine',at:[300,40]},
-  {m:'ahs',cut:1,p:Q(-20,-70,60,70),n:'Zıvana dili',s:'Kiriş kalınlığının 1/3’ü, 80 mm derin',at:[10,40]},
+  {gr:'l',m:'ahs',cut:1,p:Q(60,-100,400,100),n:'Kiriş',s:'100×200 mm, masif veya lamine',at:[300,40]},
+  {gr:'l',m:'ahs',cut:1,p:Q(-20,-70,60,70),n:'Zıvana dili',s:'Kiriş kalınlığının 1/3’ü, 80 mm derin',at:[10,40]},
   {m:'hav',p:Q(-23,-70,-20,70),n:'Uç boşluğu',s:'2–3 mm, rötre payı',at:[-21.5,-40]},
   {m:'ahs',cut:1,p:C(20,0,10),n:'Ahşap kavela',s:'Ø20 meşe, 2 mm kaçık delikle sıkıştırır',at:[20,0]}
  ],ex:TT=>{const X=SX(TT),o=[];
@@ -1493,8 +1495,8 @@ D.push(
   nt:['Zıvana kalınlığı kirişin yaklaşık 1/3’ü, omuzlar en az 25–30 mm bırakılır.','Kavela deliği zıvanada 2 mm kaçık açılır; kavela çakılınca omuzlar sıkıca oturur.','Kuru ahşap (nem %15 altı) kullanılır; dış ortamda zıvana tepesi su toplamayacak şekilde korunur.'],tg:['zıvana','kavela','geleneksel']},
  {id:'ah-02',c:'Ahşap',t:'Kırlangıç kuyruklu kiriş geçmesi (plan)',s:'1:2',T:120,Tn:'Ana kiriş',sheet:1,bb:[-150,-340,470,340],g:[
   {m:'ahs',cut:1,r:1,p:Q(-60,-300,60,300),n:'Ana kiriş',s:'120×240 mm',at:[-40,-200]},
-  {m:'ahs',cut:1,p:Q(60,-50,400,50),n:'Tali kiriş',s:'100×160 mm',at:[300,0]},
-  {m:'ahs',cut:1,p:[[60,-35],[0,-50],[0,50],[60,35]],n:'Kırlangıç kuyruğu',s:'1:6 eğim, 60 mm derin',at:[30,-25]},
+  {gr:'l',m:'ahs',cut:1,p:Q(60,-50,400,50),n:'Tali kiriş',s:'100×160 mm',at:[300,0]},
+  {gr:'l',m:'ahs',cut:1,p:[[60,-35],[0,-50],[0,50],[60,35]],n:'Kırlangıç kuyruğu',s:'1:6 eğim, 60 mm derin',at:[30,-25]},
   {m:'hav',p:Q(-3,-50,0,50),n:'Uç boşluğu',s:'2–3 mm, rötre payı',at:[-1.5,20]},
   {m:'blt',p:CC(30,10,5,10),n:'Güvenlik vidası',s:'Ø8 tam dişli, üstten, kuyruğu tutar',at:[30,10]}
  ],ex:TT=>{const X=SX(TT),o=[];
@@ -2363,7 +2365,83 @@ D.push(
   nt:['Harçlı taş kaplamada taban betonunda ve kaplamada 3–4 m arayla hareket derzi bırakılır.','Don bölgelerinde drenajlı harç ve trass katkılı derz harcı kullanılır; taş don dayanımlı seçilir.','Yol enine %1,5–2 eğimle çim alana doğru suyu atar; kenar bordürü taşların kaymasını önler.'],tg:['doğal taş','yürüyüş yolu','harçlı kaplama']}
 );
 
+// TS 5319: enine kesilmiş (kompakt) ahşap parçalar SN21, boyuna olanlar SN22
+// DV-01 / CT-01 tam pafta
+const dv01=()=>{const g=[];
+ g.push({m:'tug',cut:1,p:Q(20,-700,210,100),n:'Tuğla duvar',s:'190 mm, yatay delikli',at:[115,-400]});
+ g.push({m:'mem',p:Q(20,100,210,115),n:'Yatay nem kesici',s:'İlk tuğla sırası altında, bitümlü bant',at:[115,108]});
+ g.push({m:'bet',cut:1,p:[[-500,115],[210,115],[210,900],[20,900],[20,265],[-500,265]],n:'Betonarme temel hatılı ve zemin döşemesi',s:'Döşeme 150 mm',at:[115,600]});
+ g.push({m:'siv',r:1,p:Q(0,-700,20,-12),n:'İç sıva',s:'20 mm',at:[10,-400]});
+ g.push({m:'mer',r:1,p:Q(-10,-90,0,0),n:'Süpürgelik',at:[-5,-50]});
+ g.push({m:'ser',cut:1,p:Q(-500,0,20,10),n:'Döşeme kaplaması',s:'Seramik 10 mm',at:[-300,5]});
+ g.push({m:'sap',p:Q(-500,10,14,60),n:'Şap',s:'50 mm',at:[-300,35]});
+ g.push({m:'fol',r:1,p:Q(14,10,20,110),n:'Kenar bandı',s:'Şabı duvardan ayırır',at:[17,40]});
+ g.push({m:'xps',cut:1,p:Q(-500,60,14,110),n:'Döşeme yalıtımı',s:'XPS 50 mm',at:[-300,85]});
+ g.push({m:'mem',p:Q(-500,110,20,115),n:'Nem yalıtımı',s:'Döşeme üstünde, duvar altı bantla bindirmeli',at:[-300,112]});
+ g.push({m:'grb',cut:1,p:Q(-500,265,20,315),n:'Grobeton',s:'50 mm',at:[-300,290]});
+ g.push({m:'cak',p:Q(-500,315,20,515),n:'Blokaj',s:'Sıkıştırılmış, 200 mm',at:[-300,415]});
+ g.push({m:'top',p:Q(-500,515,20,900),n:'Doğal zemin',at:[-300,700]});
+ RBR(g,-490,190,140,240,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',160);
+ g.push({m:'blt',p:band([[45,250],[45,880],[185,880],[185,250]],7),n:'Hatıl donatısı',s:'Etriyeli, örnek',at:[45,700]});
+ for(const y of[300,500,700,860])g.push({m:'blt',p:CC(60,y,5),ref:'Hatıl donatısı'},{m:'blt',p:CC(170,y,5),ref:'Hatıl donatısı'});
+ g.push({m:'har',r:1,p:Q(210,-700,215,115),n:'Yapıştırma harcı',s:'Kenar ve noktasal',at:[212,-300]});
+ g.push({m:'eps',cut:1,r:1,p:Q(215,-700,295,-150),n:'EPS mantolama',s:'80 mm',at:[255,-450]});
+ g.push({m:'xps',cut:1,r:1,p:Q(215,-150,295,650),n:'Kaide (subasman) yalıtımı',s:'XPS 80 mm, zeminin 500 mm altına iner',at:[255,300]});
+ g.push({m:'mem',r:1,p:Q(210,115,215,650),n:'Bitümlü su yalıtımı',s:'Toprak altı beton yüzünde',at:[212,400]});
+ g.push({m:'siv',r:1,p:Q(295,-700,300,-150),n:'File donatılı ince sıva ve son kat',s:'ETICS sistemi',at:[297,-450]});
+ g.push({m:'siv',r:1,p:Q(295,-150,302,200),n:'Kaide sıvası',s:'Suya dayanıklı, mozaik veya polimer',at:[298,0]});
+ g.push({m:'drn',r:1,p:Q(295,200,305,650),n:'Kabarcıklı drenaj levhası',s:'Yalıtımı dolgu sırasında korur',at:[300,450]});
+ g.push({m:'fol',p:Q(305,446,605,450),n:'Filtre keçe',at:[450,448]});
+ g.push({m:'cak',p:Q(305,150,605,446),n:'Çakıl şerit',s:'300 mm, sıçrayan suyu keser',at:[450,300]});
+ g.push({m:'top',p:[[605,150],[760,150],[760,900],[305,900],[305,450],[605,450]],n:'Dolgu toprağı',at:[650,650]});
+ for(const[y,xx,i]of[[-560,90,0],[-330,90,1],[0,140,2]])g.push({m:'blt',p:Q(xx,y-3,296,y+3),...(i?{ref:'Mantolama dübeli'}:{n:'Mantolama dübeli',s:'Tablalı, tuğlaya en az 50 mm',at:[250,y]})},{m:'blt',r:1,p:Q(292,y-18,297,y+18),ref:'Mantolama dübeli'});
+ return g};
+const dv01Ex=TT=>{const X=SX(TT),o=[];
+ o.push(X.dH([0,20,210,215,295,300],-730,['20','190','5','80','5'],14),X.ln([0,-700],[0,-740],.4),X.ln([300,-700],[300,-740],.4));
+ o.push(X.dV([-150,150],720,['≥ 300']),X.ln([300,-150],[730,-150],.4),X.dV([150,650],720,['500']),X.ln([305,650],[730,650],.4));
+ o.push(X.kot(-450,0,'±0,00'),X.kot(690,150,'-0,15'),X.tx([500,-200],lng==='en'?'Splash zone':'Su sıçrama bölgesi'));
+ o.push(X.brk([-10,-700],[310,-700]),X.brk([-500,-10],[-500,890]),X.brk([20,900],[210,900]),X.brk([760,140],[760,890]),X.tx([-510,930],'1:10','start'));
+ return o.join('')};
+const ct01t=x=>-60+(x-120)*.02;
+const ct01=()=>{const g=[],t=ct01t,L=(x0,x1,a,b)=>[[x0,t(x0)+a],[x1,t(x1)+a],[x1,t(x1)+b],[x0,t(x0)+b]];
+ g.push({m:'bet',cut:1,p:Q(-300,0,800,150),n:'Betonarme döşeme',s:'150 mm',at:[300,75]});
+ g.push({m:'siv',p:Q(-300,150,800,165),n:'Tavan sıvası',at:[300,158]});
+ RBR(g,-290,790,15,135,'Döşeme donatısı','Ø10/15 alt ve üst, örnek',200);
+ g.push({m:'sap',p:[[0,-60],[120,-60],[800,t(800)],[800,0],[0,0]],n:'Eğim şapı',s:'Kapıdan uzağa en az %2',at:[520,-25]});
+ g.push({m:'mem',p:band([[800,t(800)-2],[120,-62],[0,-62]],4),n:'Su yalıtım membranı',s:'Bitümlü, 2 kat, tam yapışık',at:[800,t(800)-2]});
+ g.push({m:'mem',p:band([[200,t(200)-6],[118,-66],[118,-280],[0,-280]],4),n:'Membran yukarı dönüşü',s:'Eşik profili altına kadar',at:[118,-200]});
+ g.push({m:'pur',cut:1,p:Q(0,-278,116,-64),n:'Eşik altı yalıtım takozu',s:'Yük taşıyan PUR, ısı köprüsünü keser',at:[58,-170]});
+ g.push({m:'xps',cut:1,p:L(122,800,-108,-8),n:'XPS',s:'100 mm, gevşek serme',at:[520,t(520)-58]});
+ g.push({m:'fol',p:L(122,800,-110,-108),n:'Geotekstil keçe',s:'200 g/m²',at:[650,t(650)-109]});
+ g.push({m:'cak',p:L(330,800,-160,-110),n:'Çakıl koruma tabakası',s:'16/32, 50 mm',at:[520,t(520)-135]});
+ g.push({m:'pvc',p:[[134,-214],[140,-214],[140,-176],[320,-176],[320,-214],[326,-214],[326,-170],[134,-170]],n:'Kapı önü drenaj kanalı',s:'Alçak profilli, çakıl ile aynı kotta',at:[230,-174]});
+ g.push({m:'izg',p:Q(130,-222,330,-214),n:'Kanal ızgarası',s:'Paslanmaz, sökülebilir',at:[230,-218]});
+ g.push({m:'alu',cut:1,p:Q(4,-302,116,-280),n:'Isı yalıtımlı eşik profili',s:'İç döşemeden en fazla 20 mm yüksek',at:[60,-291]});
+ g.push({m:'kop',p:Q(116,-300,124,-280),n:'Eşik mastiği',s:'Elastik, kalıcı',at:[120,-290]});
+ g.push({m:'alu',cut:1,p:Q(14,-380,106,-302),n:'Kapı kasası',s:'Isı yalıtımlı alüminyum',at:[60,-341]});
+ g.push({m:'alu',cut:1,r:1,p:Q(22,-560,98,-390),n:'Kapı kanadı',at:[40,-520]});
+ g.push({m:'cam',r:1,p:Q(52,-560,68,-470),n:'Isıcam',at:[60,-300]});
+ g.push({m:'mem',p:Q(30,-390,90,-382),n:'Kanat alt contası',at:[60,-386]});
+ g.push({m:'ser',cut:1,p:Q(-300,-280,-2,-270),n:'Döşeme kaplaması',s:'10 mm',at:[-300,-275]});
+ g.push({m:'sap',p:Q(-300,-270,-2,-210),n:'Şap',s:'60 mm',at:[-300,-240]});
+ g.push({m:'fol',r:1,p:Q(-2,-280,0,-190),n:'Kenar bandı',at:[-1,-235]});
+ g.push({m:'tas',p:Q(-300,-210,-2,-190),n:'Darbe sesi yalıtımı',s:'20 mm',at:[-300,-200]});
+ g.push({m:'grb',cut:1,p:Q(-300,-190,0,0),n:'Tesviye dolgusu',s:'Hafif beton',at:[-300,-95]});
+ return g};
+const ct01Ex=TT=>{const X=SX(TT),o=[],t=ct01t;
+ o.push(X.dV([t(800)-160,0,150],830,['200','150'],14),X.ln([800,150],[840,150],.4),X.ln([800,t(800)-160],[840,t(800)-160],.4));
+ o.push(X.dV([-280,0],-330,['280']),X.ln([-300,-280],[-340,-280],.4),X.ln([-300,0],[-340,0],.4));
+ o.push(X.dV([-280,-218],380,['≥ 50']),X.ln([116,-280],[390,-280],.4),X.ln([330,-218],[390,-218],.4));
+ o.push(X.kot(-240,-280,'±0,00'),X.kot(520,t(520)-160,'-0,07'),X.tx([560,-300],lng==='en'?'≥ 2% fall →':'%2 eğim →'));
+ o.push(X.tx([-150,-400],lng==='en'?'Interior':'İç mekân'),X.tx([520,-400],lng==='en'?'Roof terrace':'Teras'));
+ o.push(X.brk([-300,-290],[-300,175]),X.brk([800,-230],[800,175]),X.brk([10,-560],[110,-560]),X.tx([-310,200],'1:10','start'));
+ return o.join('')};
+{const d1=D.find(d=>d.id==='dv-01'),c1=D.find(d=>d.id==='ct-01');
+Object.assign(d1,{g:dv01(),ex:dv01Ex,sheet:1,T:300,Tn:'Duvar',io:1,bb:[-520,-760,780,950],t:'Mantolamalı tuğla dış duvar, kaide birleşimi',nt:['Mantolama zeminden en az 300 mm yukarıya kadar suya dayanıklı XPS ve kaide sıvasıyla yapılır; bu bölgede EPS kullanılmaz.','Kaide yalıtımı zeminin altına inerek temel hatılındaki ısı köprüsünü azaltır; toprak altında drenaj levhasıyla korunur.','Yatay nem kesici ilk tuğla sırasının altında, döşeme nem yalıtımıyla bindirmeli olur.','Dübel sayısı rüzgâr yüküne ve bina yüksekliğine göre belirlenir.']});
+Object.assign(c1,{g:ct01(),ex:ct01Ex,sheet:1,T:360,Tn:'Toplam',io:['İç','Dış'],bb:[-360,-600,880,215],t:'Ters teras çatı, kapı eşiği birleşimi',nt:['Eğim en az %2, kapıdan uzağa ve süzgeçlere doğru verilir.','Membran, teras kaplamasının en az 150 mm üstüne kaldırılır; kapı önünde drenaj kanalı varsa bu yükseklik 50 mm’ye inebilir (Alman düz çatı yönetmeliği uygulaması).','XPS su yalıtımının üstünde kaldığı için membranı ısıl ve mekanik etkilerden korur.','Eşik altı takozu yük taşıyan yalıtım malzemesidir; betondan eşik kaidesi ısı köprüsü oluşturur.']})}
+D.forEach(d=>{if(d.g)d.g.forEach(p=>{if(p.m!=='ahs'||!p.cut||p.gr==='l')return;const xs=p.p.map(q=>q[0]),ys=p.p.map(q=>q[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),a=Math.max(w,h),b=Math.min(w,h);if(p.gr==='e'||(b>=15&&a<=400&&a/b<=3.5))p.m='ahe'})});
 D.forEach(d=>{
+ if(d.g&&d.k&&d.u){let R=d.u;for(const[m,t]of d.k){const l=M[m].l;if(l)R+=t/1000/l}d.U=1/R}
  if(d.g){const lb=d.g.filter(p=>p.n);lb.forEach(p=>{p.at=p.at||[p.p.reduce((s,q)=>s+q[0],0)/p.p.length,p.p.reduce((s,q)=>s+q[1],0)/p.p.length]});
   lb.sort((a,b)=>a.at[1]-b.at[1]);lb.forEach((p,i)=>p.li=i);d.g.forEach(p=>{if(p.ref&&!p.n){const t=lb.find(q=>q.n===p.ref);if(t)p.li=t.li}});d.L=lb.map(p=>({n:p.n,s:p.s||'',m:p.m}));return}
  d.L=d.k.map(([m,t,n])=>({m,t,n:n||M[m].n}));d.T=d.L.reduce((s,x)=>s+x.t,0);d.Tn='Toplam';
@@ -2387,6 +2465,7 @@ const P={
  ser:'<path d="M0 .5H12" stroke-width=".8"/><rect x="3" y="3" width="6" height="4" fill="currentColor" fill-opacity=".75" stroke="none"/>|12|10',
  alp:'<path d="M0 0V12" stroke-width=".7"/>|9|12',
  ahs:'<path d="M0 1.5H40M0 4.5H40M0 10H40" stroke-width=".55"/>|40|12',
+ ahe:'<path d="M0 5L5 0M-1 1L1-1M4 6L6 4" stroke-width=".5"/>|5|5',
  mem:'<rect width="5" height="5" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M0 5L5 0M0 0L5 5" stroke-width=".7"/>|5|5',
  fol:'<path d="M0 2H8" stroke-width="1.3"/>|8|4',
  cak:'<path d="M0 .5H24" stroke-width=".6"/><path d="M4 4q2-2 4 0t-1 4q-3 1-3-4zM15 6q2-2 4 0t-1 4q-3 1-3-4z" stroke-width=".6" fill="none"/>|24|12',
@@ -2483,6 +2562,7 @@ const REG={
  jp:{n:['Japonya','Japan'],std:'JIS A 0150',pre:'JIS A 0150 · ',st:['JIS metni ücretli; tablo, JIS A 0150’ye dayanan Saga Valiliği tasarım belgesinden alındı.','The JIS text is paid; the table is taken from a Saga Prefecture design document based on JIS A 0150.'],src:[['佐賀県 別記6 材料構造表示記号','https://www.pref.saga.lg.jp/kiji00369014/3_69014_389507_up_y6tvgkpv.pdf']],
   m:{bet:['kr_rc','コンクリート'],grb:['kr_rc','コンクリート'],tug:['kr_brick','れんが'],dtg:['kr_brick','れんが'],gaz:['jp_alc','ALC'],bms:['kr_block','コンクリートブロック'],eps:['kr_ins','保温吸音材'],xps:['kr_ins','保温吸音材'],tas:['kr_ins','保温吸音材'],pur:['kr_ins','保温吸音材'],kop:['kr_ins','保温吸音材'],mem:['cn_wp','アスファルト防水層'],ahs:['kr_woodf','木材 化粧材'],cak:['kr_sand','砂利・砂'],top:['kr_ground','地盤'],dlg:['kr_rub','割ぐり'],mer:['kr_stone','石材'],siv:['hav','左官仕上'],alc:['hav','左官仕上'],sap:['hav','左官仕上'],har:['hav','左官仕上'],alu:['alu','鉄骨'],blt:['alu','鉄骨'],cel:['hav','鉄骨']}}
 };
+for(const r in REG){const m=REG[r].m;if(m.ahs&&!m.ahe)m.ahe=m.ahs}
 for(const k in M){const m=M[k];REG.tr.m[k]=[m.p,m.ts?'TS 5319 · '+m.ts:m.bs?'BS 1192-3 · '+m.bs:null];REG.iso.m[k]=[/^(hav|gov)$/.test(k)?'hav':/^(mem|fol|alu|blt|kyn)$/.test(k)?'alu':'iso','ISO 128-3']}
 let rg='tr',lng='tr';try{rg=localStorage.getItem('detay-rg')||'tr';lng=localStorage.getItem('detay-lng')||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en')}catch(e){}
 if(!REG[rg])rg='tr';if(lng!=='en')lng='tr';
