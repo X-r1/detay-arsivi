@@ -1225,5 +1225,19 @@ window.EN={
 "Yük taşıyan PUR, ısı köprüsünü keser": "Load-bearing PUR, breaks the thermal bridge",
 "Çok noktalı, silindir korumalı": "Multi-point, cylinder guard",
 "Ø8/15, örnek": "Ø8 at 150, sample",
-"Şabı eşikten ayırır": "Separates the screed from the threshold"
+"Şabı eşikten ayırır": "Separates the screed from the threshold",
+"Söve köşesinde": "At the reveal corner",
+"Hava sızdırmaz bant": "Airtight tape",
+"Tablalı, duvara 50 mm": "With plate, 50 mm into the wall",
+"Lamel çıkışında, rüzgâr ve toz": "At the slat outlet, against wind and dust",
+"Ø8, köşelerden 150 mm, aralar en fazla 700 mm": "Ø8, 150 mm from corners, at most 700 mm apart",
+"20 mm, kasaya 10 mm bindirilir": "20 mm, lapped 10 mm onto the frame",
+"PU, 10 mm derz": "PU, 10 mm joint",
+"Kılavuz fırçası": "Guide brush",
+"Çelik boru, motorlu veya kayışlı": "Steel tube, motor or strap driven",
+"Alttan açılır, contalı": "Opens from below, sealed",
+"Sarma mili": "Roller shaft",
+"Sıva köşe profili": "Render corner bead",
+"Taşıyıcı ve ara takozlar": "Load-bearing and spacer blocks",
+"Kutu-lento birleşiminde": "At the box-to-lintel joint"
 };
