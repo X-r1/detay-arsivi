@@ -182,6 +182,15 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 .ib[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
 .db{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;padding:16px}
 .db .dw{background:var(--sheet);border:1px solid var(--line);padding:10px;align-self:start}
+.dw.sade .fine{display:none}
+#drel{margin-top:14px}#drel h3{font-size:15px;margin:0 0 8px}#drel .rl{display:flex;flex-wrap:wrap;gap:6px}#drel button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:6px 10px;cursor:pointer;text-align:left}#drel button:hover{border-color:var(--acc)}#drel button b{color:var(--acc);margin-right:6px}
+#dml{margin-top:14px}#dml summary{cursor:pointer;font-weight:600}#dml td,#dml th{font-size:13px}
+#pant{display:none}
+@media print{body>*:not(dialog):not(#defs){display:none!important}dialog .dh{position:static!important}dialog{position:static!important;max-width:none!important;width:100%!important;max-height:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}dialog::backdrop{display:none}
+ .dh .ib,.acts,#msg,#drel,#dml summary~button{display:none!important}#dml{display:block}#dml[open] summary,#dml summary{list-style:none}
+ .db{display:block!important;padding:0!important}.db .dw{border:1px solid #000;break-inside:avoid}.db .dw svg{display:block;max-height:150mm;width:100%;height:auto}dialog{inset:auto!important;margin:0!important;transform:none!important}html,body{height:auto!important;overflow:visible!important}
+ #pant{display:grid!important;grid-template-columns:2fr 1fr 1fr 1fr;border:1px solid #000;border-top:0;font-size:11px}#pant div{padding:6px 8px;border-left:1px solid #000}#pant div:first-child{border-left:0}#pant b{display:block;font-size:13px}
+ @page{size:A4 landscape;margin:10mm}}
 .db.wide{grid-template-columns:minmax(0,1fr)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -212,15 +221,20 @@ tbody tr{cursor:default}tbody tr:hover,tbody tr.on{background:var(--accs)}
     <button class="ib" id="cl" aria-label="Kapat">✕</button>
   </div>
   <div class="db">
-    <div class="dw" id="ddraw"></div>
+    <div class="dw" id="ddraw"></div><div id="pant"></div>
     <div>
       <div class="kv" id="dkv"></div>
       <div id="dtw" style="overflow-x:auto"><table><thead><tr><th>No</th><th data-en="Layer">Katman</th><th id="dth">Kalınlık</th></tr></thead><tbody id="dtb"></tbody></table></div>
       <h3 style="font-size:17px;margin-top:18px" data-en="Site notes">Uygulama notları</h3>
       <ul id="dnt"></ul>
+      <details id="dml"><summary data-en="Material schedule (approx.)">Malzeme listesi (yaklaşık)</summary><div style="overflow-x:auto"><table><thead><tr><th data-en="Material">Malzeme</th><th id="dmh1"></th><th id="dmh2"></th></tr></thead><tbody id="dmb"></tbody></table></div><button class="btn o" id="bcsv" style="margin-top:8px" data-en="Download CSV">CSV indir</button></details>
       <div class="tags" id="dtg"></div>
+      <div id="drel"></div>
       <div class="acts">
         <button class="btn" id="bfav">☆ Favorilere ekle</button>
+        <button class="btn o" id="bsd"></button>
+        <button class="btn o" id="bpdf" data-en="Print / PDF">Yazdır / PDF</button>
+        <button class="btn o" id="bdxf" data-en="Download DXF (CAD)">DXF indir (CAD)</button>
         <button class="btn o" id="bcp" data-en="Copy layer list">Katman listesini kopyala</button>
         <button class="btn o" id="bsv" data-en="Copy SVG code">SVG kodunu kopyala</button>
       </div>
@@ -2382,6 +2396,7 @@ const u=(k,o)=>{let s=(UI[k]||[k,k])[lng==='en'?1:0];if(o)for(const x in o)s=s.r
 const T=s=>lng==='en'?((window.EN||{})[s]??s):s;
 // Kesit çizimi. a = katman ekseni, c = enine eksen
 let uid=0;
+const FINE=new Set(['blt','kyn','kop','hav']),ARE=p=>Math.abs(p.reduce((a,[x,y],i)=>{const[q,r]=p[(i+1)%p.length];return a+x*r-q*y},0))/2;
 function drawG(d,lab){
  const SH=lab===true,NL=d.g.filter(p=>p.n).length,W=SH?1120:600,H=SH?Math.max(640,NL*36+40,d.H||0):lab?420:400,lc=SH?720:550,all=d.g.flatMap(p=>p.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
  let bx=Math.min(...xs),by=Math.min(...ys),bw=Math.max(...xs)-bx,bh=Math.max(...ys)-by;if(SH&&d.bb)[bx,by,bw,bh]=[d.bb[0],d.bb[1],d.bb[2]-d.bb[0],d.bb[3]-d.bb[1]];
@@ -2393,7 +2408,8 @@ function drawG(d,lab){
   if(SPEC.has(kp)){const sc=p.p.map(TT),X=sc.map(q=>q[0]),Y=sc.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),cid='z'+(uid++);
    const ls=p.r?spec(kp,x1-x0,y1-y0).map(l=>l.map(([a,b])=>[x0+b,y0+a])):spec(kp,y1-y0,x1-x0).map(l=>l.map(([a,b])=>[x0+a,y0+b]));
    z=`<clipPath id="${cid}"><polygon points="${pp}"/></clipPath><g clip-path="url(#${cid})">${ls.map(l=>`<polyline points="${l.map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`).join('')}</g>`;f='fill="none"'}
-  s+=`<polygon points="${pp}" fill="var(--bg)"/>${z}<polygon points="${pp}" ${f} stroke="currentColor" stroke-width="${SH?(p.cut?1.8:.7):.9}" stroke-linejoin="round"/>${p.li!=null?`<polygon class="hl" data-i="${p.li}" points="${pp}" fill="transparent"/>`:''}`}
+  const fine=FINE.has(p.m)||ARE(p.p)<120;
+  s+=`<g${fine?' class="fine"':''}><polygon points="${pp}" fill="var(--bg)"/>${z}<polygon points="${pp}" ${f} stroke="currentColor" stroke-width="${SH?(p.cut?1.8:.7):.9}" stroke-linejoin="round"/></g>${p.li!=null?`<polygon class="hl" data-i="${p.li}" points="${pp}" fill="transparent"/>`:''}`}
  if(lab){
   if(d.io){const y=20,[l,r]=Array.isArray(d.io)?d.io.map(T):[u('İç'),u('Dış')];s+=`<text x="${ax}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6">${l}</text><text x="${ax+aw}" y="${y}" font-size="15" font-family="Inter,sans-serif" fill="currentColor" opacity=".6" text-anchor="end">${r}</text>`}
   const lb=d.g.filter(p=>p.n).sort((a,b)=>a.li-b.li),n=lb.length,st=(H-40)/n;
@@ -2478,7 +2494,7 @@ function drawS(d){
  let a=g.a0;const st0=[];
  d.L.forEach((x,i)=>{const p=pk(x.m);st0.push(a);s+=`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="var(--bg)"/>`+(SPEC.has(p)?spec(p,sz[i],g.c1-g.c0+40).map(l=>`<polyline points="${l.map(([uu,vv])=>pt(a+vv,g.c0-20+uu)).join(' ')}" fill="none" stroke="currentColor" stroke-width=".9"/>`).join(''):`<rect ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="url(#p-${p}-${V?'v':'h'})"/>`)+`<rect class="hl" data-i="${i}" ${R(a,g.c0-20,sz[i],g.c1-g.c0+40)} fill="transparent"/>`;
   if(i)s+=`<path d="M${pt(a,g.c0-20)}L${pt(a,g.c1+20)}" stroke="currentColor" stroke-width="1"/>`;a+=sz[i]});st0.push(a);
- {const kk=(g.a1-g.a0)/d.T,C0=g.c0-20,C1=g.c1+20,ln=(a1,c1,a2,c2,w=1,ex='')=>`<path d="M${pt(a1,c1)}L${pt(a2,c2)}" stroke="currentColor" stroke-width="${w}" fill="none"${ex}/>`;
+ s+='<g class="fine">';{const kk=(g.a1-g.a0)/d.T,C0=g.c0-20,C1=g.c1+20,ln=(a1,c1,a2,c2,w=1,ex='')=>`<path d="M${pt(a1,c1)}L${pt(a2,c2)}" stroke="currentColor" stroke-width="${w}" fill="none"${ex}/>`;
   const ahsF=`url(#p-${pk('ahs')}-${V?'v':'h'})`,box=(a1,c1,da,dc)=>`<rect ${R(a1,c1,da,dc)} fill="var(--bg)"/><rect ${R(a1,c1,da,dc)} fill="${ahsF}" stroke="currentColor" stroke-width="1.2"/>`;
   L.forEach((x,i)=>{const a0=st0[i],a1=st0[i+1],w=sz[i],l=low(x);
    if(isRB(x)&&w>=22){const o=Math.max(5,w*.16);for(const q of[a0+o,a1-o])s+=ln(q,C0,q,C1,2.4);
@@ -2493,7 +2509,7 @@ function drawS(d){
     for(const f of[.25,.75]){const c=g.c0+(g.c1-g.c0)*f,base=st0[j+1];s+=ln(base,c,pa,c,2.6)+ln(base,c,base,c+16,2.6)+ln(base-Math.min(40*kk,sz[j]*.35),c+8,base,c+8,1.8)}}}}
    if(!V&&/askı/.test(l)){for(let c=g.c0+40;c<g.c1;c+=110)s+=ln(a0,c,a1,c,1.6)+ln(a1-2,c-8,a1-2,c+8,2.4)}
    if(!V&&/çıta/.test(l)){const bw=Math.max(8,50*kk),sp=Math.max(30,330*kk);for(let c=g.c0+20;c<g.c1;c+=sp)s+=box(a0+w/2,c,w/2,bw)}
-  })}
+  })}s+='</g>';
  s+=`</g>`;
  const ext=c=>[[g.a0-8,c],...edge(c).slice(1,-1),[g.a1+8,c]].map(p=>pt(p[0],p[1])).join(' ');
  s+=`<polyline points="${ext(g.c0)}" fill="none" stroke="currentColor" stroke-width=".8"/><polyline points="${ext(g.c1)}" fill="none" stroke="currentColor" stroke-width=".8"/>`;
@@ -2585,9 +2601,54 @@ function open(id){
  $('dth').textContent=u(d.g?'Malzeme':'Kalınlık');
  $('dnt').innerHTML=d.nt.map(t=>`<li>${esc(T(t))}</li>`).join('');
  $('dtg').innerHTML=d.tg.map(t=>`<span>${esc(T(t))}</span>`).join('');
- favBtn();$('msg').textContent='';
+ favBtn();$('msg').textContent='';extras(d);
  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
 }
+
+// ===== Pafta araçları: ilgili detaylar, sade görünüm, malzeme listesi, PDF, DXF =====
+let SADE=false;try{SADE=localStorage.getItem('detay-sade')==='1'}catch(e){}
+const words=t=>new Set(t.toLocaleLowerCase('tr').split(/[^a-zçğıöşü0-9]+/).filter(w=>w.length>=5));
+function related(d){const tg=new Set(d.tg),tw=words(d.t);
+ return D.filter(x=>x!==d).map(x=>{let sc=x.tg.filter(t=>tg.has(t)).length*3+(x.c===d.c?1:0);for(const w of words(x.t))if(tw.has(w))sc+=2;return[sc,x]}).filter(a=>a[0]>=3).sort((a,b)=>b[0]-a[0]).slice(0,5).map(a=>a[1])}
+function matList(d){const R=new Map();
+ if(d.g){for(const p of d.g){if(p.m==='hav')continue;const a=ARE(p.p);R.set(p.m,(R.get(p.m)||0)+a)}return[...R].sort((a,b)=>b[1]-a[1]).map(([m,a])=>({m,a,v:a/1e6}))}
+ return d.L.map(x=>({m:x.m,n:x.n,t:x.t,v:x.t/1000}))}
+function extras(d){
+ const en=lng==='en';
+ $('ddraw').classList.toggle('sade',SADE);
+ $('bsd').textContent=SADE?(en?'Full detail':'Tam ayrıntı'):(en?'Simplified view (1:20)':'Sade görünüm (1:20)');
+ const rel=related(d);
+ $('drel').innerHTML=rel.length?`<h3>${en?'Related details':'İlgili detaylar'}</h3><div class="rl">${rel.map(x=>`<button data-go="${x.id}"><b>${x.id.toUpperCase()}</b>${esc(T(x.t))}</button>`).join('')}</div>`:'';
+ const ml=matList(d);
+ $('dmh1').textContent=d.g?(en?'Section area':'Kesit alanı'):(en?'Thickness':'Kalınlık');
+ $('dmh2').textContent=d.g?(en?'Volume per 1 m length':'1 m boy için hacim'):(en?'Volume per 1 m²':'1 m² için hacim');
+ $('dmb').innerHTML=ml.map(r=>`<tr><td>${esc(T(r.n||M[r.m].n))}${code(r.m)?`<br><span style="color:var(--mut);font-size:12px">${esc(code(r.m))}</span>`:''}</td><td>${d.g?fmt(Math.round(r.a/100)/1)+' cm²':fmt(r.t)+' mm'}</td><td>${(r.v<0.001?r.v.toFixed(5):r.v.toFixed(3)).replace('.',en?'.':',')} m³</td></tr>`).join('');
+ const tday=new Date().toLocaleDateString(en?'en-GB':'tr-TR');
+ $('pant').innerHTML=`<div><b>${esc(T(d.t))}</b>${en?'Detail library':'Detay arşivi'}</div><div><b>${d.id.toUpperCase()}</b>${en?'Sheet':'Pafta'}</div><div><b>${d.s}</b>${en?'Scale':'Ölçek'}</div><div><b>${esc(REG[rg].std.split(' (')[0])}</b>${tday}</div>`;
+}
+$('drel').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+$('bsd').addEventListener('click',()=>{SADE=!SADE;try{localStorage.setItem('detay-sade',SADE?'1':'0')}catch(e){};extras(cur)});
+$('bpdf').addEventListener('click',()=>{$('dml').open=true;dlg.scrollTop=0;setTimeout(()=>{try{window.print()}catch(e){$('msg').textContent=lng==='en'?'Printing is blocked here; open the site in a browser tab.':'Burada yazdırma engelli; siteyi tarayıcı sekmesinde açın.'}},50)});
+const dl=(name,txt,type)=>{try{const b=new Blob([txt],{type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return true}catch(e){return false}};
+$('bcsv').addEventListener('click',()=>{const d=cur,en=lng==='en',ml=matList(d),sep=';';
+ const head=d.g?[en?'Material':'Malzeme',en?'Code':'Kod',en?'Section area (cm2)':'Kesit alanı (cm2)',en?'Volume per m (m3)':'1 m için hacim (m3)']:[en?'Layer':'Katman',en?'Code':'Kod',en?'Thickness (mm)':'Kalınlık (mm)',en?'Volume per m2 (m3)':'1 m2 için hacim (m3)'];
+ const rows=ml.map(r=>[T(r.n||M[r.m].n),code(r.m),d.g?(r.a/100).toFixed(1):r.t,r.v.toFixed(5)]);
+ const csv='\ufeff'+[head,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(sep)).join('\r\n');
+ $('msg').textContent=dl(d.id+'-malzeme.csv',csv,'text/csv')?(en?'CSV downloaded.':'CSV indirildi.'):(en?'Download blocked here.':'Burada indirme engelli.')});
+function toDXF(d){const L=[],E=[],lay=new Set(['ETIKET']),num=v=>(+v).toFixed(2);
+ const poly=(pts,ly)=>{lay.add(ly);E.push('0','POLYLINE','8',ly,'66','1','70','1');for(const[x,y]of pts)E.push('0','VERTEX','8',ly,'10',num(x),'20',num(-y));E.push('0','SEQEND','8',ly)};
+ const text=(x,y,h,t,ly='ETIKET')=>{lay.add(ly);E.push('0','TEXT','8',ly,'10',num(x),'20',num(-y),'40',num(h),'1',t)};
+ const asc=t=>T(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/İ/g,'I').replace(/[^\x20-\x7e]/g,'');
+ if(d.g){for(const p of d.g)poly(p.p,p.m.toUpperCase());const lb=d.g.filter(p=>p.n).sort((a,b)=>a.li-b.li);
+  const xs=d.g.flatMap(p=>p.p.map(q=>q[0])),ys=d.g.flatMap(p=>p.p.map(q=>q[1])),x1=Math.max(...xs)+120,y0=Math.min(...ys);
+  lb.forEach((p,i)=>{text(p.at[0],p.at[1],12,String(i+1));text(x1,y0+i*40,14,`${i+1}  ${asc(p.n)}${p.s?'  -  '+asc(p.s):''}`)})}
+ else{let a=0;const V=d.o==='v';d.L.forEach((x,i)=>{const r=V?Q(a,0,a+x.t,1000):Q(0,a,1000,a+x.t);poly(r,x.m.toUpperCase());text(V?a+x.t/2:1050,V?-40-(i%2)*30:a+x.t/2,12,`${i+1} ${asc(x.n)} ${x.t} mm`);a+=x.t})}
+ text(0,(d.g?Math.max(...d.g.flatMap(p=>p.p.map(q=>q[1]))):1000)+120,20,`${d.id.toUpperCase()}  ${asc(d.t)}  ${d.s}`);
+ const H=['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','TABLES','0','TABLE','2','LAYER','70',String(lay.size)];
+ for(const l of lay)H.push('0','LAYER','2',l,'70','0','62','7','6','CONTINUOUS');H.push('0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES');
+ return [...H,...E,'0','ENDSEC','0','EOF'].join('\r\n')}
+$('bdxf').addEventListener('click',()=>{const en=lng==='en';$('msg').textContent=dl(cur.id+'.dxf',toDXF(cur),'application/dxf')?(en?'DXF downloaded: one layer per material, units mm.':'DXF indirildi: her malzeme ayrı katmanda, birim mm.'):(en?'Download blocked here.':'Burada indirme engelli.')});
+
 function favBtn(){$('bfav').textContent=u(fav.has(cur.id)?'favOn':'favAdd')}
 function route(){const h=location.hash.slice(1);if(D.some(d=>d.id===h))open(h);else if(dlg.open)dlg.close()}
 addEventListener('hashchange',route);

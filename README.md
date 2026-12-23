@@ -32,3 +32,15 @@ Derleme gerekmez; `index.html` dosyasını tarayıcıda açmak yeterli. GitHub P
 ## Not
 
 Katman kalınlıkları, λ değerleri ve uygulama notları tipik örnek değerlerdir. Uygulamada proje hesabı, üretici verisi ve yürürlükteki yönetmeliklere (ör. TS 825) göre doğrulanmalıdır. Çizimler şematiktir ve ekranda ölçeksizdir.
+
+## Pafta araçları
+
+- **İlgili detaylar:** Her paftanın altında etiket ve başlık benzerliğine göre ilgili detaylar listelenir.
+- **Sade görünüm (1:20):** Bulon, vida, conta, donatı ve çok ince parçalar gizlenir; ayar tarayıcıda hatırlanır.
+- **Malzeme listesi (yaklaşık):** Parça çizimlerinde 1 m boy için kesit alanı ve hacim, katman kesitlerinde 1 m² için hacim; CSV olarak indirilebilir.
+- **Yazdır / PDF:** Antetli A4 yatay çıktı (başlık, pafta no, ölçek, standart, tarih). Tarayıcının "PDF olarak kaydet" seçeneğiyle PDF alınır.
+- **DXF indir:** Çizim, her malzeme ayrı katmanda ve mm biriminde DXF (R12) olarak iner; AutoCAD, BricsCAD, LibreCAD ve QCAD ile açılır. Ölçü zincirleri ve taramalar aktarılmaz.
+
+## Kategoriler
+
+Duvar, Çatı, Döşeme, Bodrum, Pencere, Kapı, Merdiven, Balkon, Çelik, Ahşap, Yangın, Engelsiz erişim, Islak hacim, Peyzaj — toplam 126 detay.
